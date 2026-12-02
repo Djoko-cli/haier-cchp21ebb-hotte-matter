@@ -458,6 +458,12 @@ Diagnostic (09 et 10/11) :
 | 10/11/2026 | 9.5 désarmement seul (30 s) | annonce reçue : oui ; puis `non armee` : oui | — | `arme_max_s` remis à 600 |
 | 10/11/2026 | 9.6 fin | GPIO7 au repos : non remesuré (0,03 V au §9.1 ; la sonde voit ensuite la LIGNE au repos haut) | — | `injection monte 0` envoyé : oui ; `seuils 1 5000` ; par l'UDP, `injection regle` et `injection monte` : `interdite` |
 | 10/11/2026 | 9.6 démontage, USB débranchés | étage d'injection démonté : oui | — | `TP_Dp` → broche 7, deux sens : OL / 4 110 kΩ (plus de 100 kΩ), mesuré depuis la LIGNE (J13), reliée à `TP_Dp` par le fil blanc |
+| 02/12/2026 | 9.1 refus, étage soudé (1er passage) | `non montee`, `non armee` | — | GPIO7 0,002 V, LIGNE 4,369 V |
+| 02/12/2026 | 9.2 × 10, étage soudé (1er passage) | `ok` : 10 / 10, mais **aucune durée relue** | — | annonce du firmware « aucun front relu » ; cause : pont d'étain froid L04-L05 (côté soudures) entre l'émetteur de Q2 et la masse (« Montage du 02/12 ») |
+| 02/12/2026 | 9.2 × 10, étage soudé (après réparation) | `ok` : 10 / 10 ; 7 durées relues sur 7 ; écart max relu − émis : 4 µs | — | identique au 10/11 |
+| 02/12/2026 | 9.3 collision × 10, étage soudé | `collision` : 10 / 10 | bas le plus long : 500 µs à chaque essai | identique au 10/11 |
+| 02/12/2026 | 9.4, 9.5, 9.6, étage soudé | `delai` ; désarmement seul après 30 s ; `injection monte 0` | — | conformes |
+| 02/12/2026 | 9.6 démontage, USB débranchés | R3 et R5 retirées : oui | — | `TP_Dp` → tulipe Q01 (broche 7), deux sens : OL / OL |
 
 Montage du 10/11 : étage d'injection sur la plaque d'essai (§9 le permet ;
 les contacts de l'étage soudé n'étaient pas encore reçus), Q2 en G18-G20, 10k
@@ -469,6 +475,20 @@ de Q2 par un grippe-fil. Pièces mesurées : R_pu 9,96 kΩ, base-émetteur
 sens, base de Q2 vers GPIO7 d'environ 4,7 kΩ (conformes, valeurs non notées) ;
 GPIO7 vers GPIO6 : 478 / 200 kΩ (aucun pont). L'étage soudé (FABRICATION §6.7)
 reste à poser avant l'étape 7.
+
+Montage du 02/12 : étage d'injection **soudé sur le boîtier** (FABRICATION §6.7,
+« Pose du 02/12/2026 »), R3 (4,723 kΩ) et R5 (471 Ω) dans leurs contacts tulipe
+pour la séance ; breadboard en variante 1, générateur sur la grosse C6, fil blanc
+vers `TP_Dp`, fil marron vers `TP−`. Contrôles hors tension : masse C6 → `TP−`
+0 Ω ; broche 7 → base de Q3 4,692 kΩ ; 5V → LIGNE 9,5 kΩ (variante 1) ; LIGNE →
+`TP−` 47,70 kΩ, puis 47,75 kΩ dans les deux sens avec R3 et R5. Premier passage :
+injections émises mais jamais relues. Diagnostic : Q2 sain sur ses pattes (mode
+diode 0,696 V aux deux jonctions, témoin Q3 0,682 V), émetteur sans masse (patte
+L02 → `TP−` : OL) ; pont d'étain froid L04-L05 refait, puis L02 → `TP−` 0 Ω et
+base → `TP−` 0,685 V (mode diode). Ce pont avait lu 0 Ω à la pose : il se fermait
+sous la pression de la pointe, la plaque reposant sur des pattes non coupées
+(coupées depuis). Les ports USB des deux C6 changent d'un branchement à l'autre :
+identifier chaque carte (`info`) avant toute commande.
 
 ### Critère 6 : consommation de la sonde
 

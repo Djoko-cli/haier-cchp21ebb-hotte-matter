@@ -468,6 +468,15 @@ bon état vaut environ 215 kΩ au moins dans un sens (`R1`, puis `R6` et `R7` ;
 calculé, non mesuré) : OL dans un sens et des MΩ dans l'autre y signalent une
 base déconnectée ou un diviseur absent. **Retirer une seule pièce à la fois.**
 
+**Banc du 02/12** ([BANC.md §7](BANC.md#critère-5--collision-tâche-24), « Montage du 02/12 ») : le pont
+L04-L05 (côté soudures) de la colonne d'émetteur était froid, alors qu'il avait lu
+0 Ω. Refait, l'étage injecte comme sur la plaque d'essai. Leçons : **tester chaque
+transistor en mode diode avant de le souder** (base → émetteur et base →
+collecteur environ 0,65 V, sens inverses OL) ; faire h) **en mode diode** (base
+→ `TP−` environ 0,65 V : en mode Ω, `R4` lit 10 kΩ même émetteur coupé) ;
+**couper les pattes à ras** une fois les ponts faits, pour que la plaque repose à
+plat pendant les mesures.
+
 ## 7. Câble de sortie
 
 | Fil | Nœud | Couleur | Adaptateur | Fiche XH 4 br. | Boîtier (`X1`) |

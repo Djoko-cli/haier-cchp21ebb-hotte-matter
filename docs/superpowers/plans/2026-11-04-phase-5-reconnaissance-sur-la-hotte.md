@@ -69,6 +69,8 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   (venu de la phase 4, tâche 5 ; banc 24 fait le 10/11 avec l'étage sur la plaque
   d'essai, BANC.md §7, « Montage du 10/11 ») : posé et contrôlé le 02/12
   (FABRICATION.md §6.7, « Pose du 02/12/2026 »)
+- [x] Banc d'injection rejoué avec l'étage soudé (BANC.md §9) : 10 / 10 injections relues
+  (écart max 4 µs), 10 / 10 collisions, après réparation d'un pont froid (02/12)
 - [ ] Injection 20 sur 20, voyants qui suivent
 
 ### Tâche 12 : Mesure M1 pour le produit : radio comparative, hotte débranchée
