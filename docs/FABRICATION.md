@@ -434,6 +434,40 @@ la broche du milieu.
 c'est le démontage. Plus rien ne relie GPIO7 à `D`, et le contrôle c) le prouve
 (**OL**).
 
+**Pose du 02/12/2026** (repères imprimés). Les supports de `R_be`, `R3`, `R6`
+et `R7` étaient déjà passés des chutes de barrette femelle aux contacts tulipe.
+Côté composants : contacts tulipe de `R5` en G03 et K03 (la 470 Ω enfichée
+pendant la soudure), `Q2` (BC547) en K02-L02-M02, face plate vers la rangée 01,
+`R4` 10k couchée de L01 à H01. Côté soudures : N03-N02, M02-M01, M01-L01,
+L02 à L05, rail S07 à S03 et pont S03-R03. **Ordre suivi : les pièces d'abord,
+les ponts ensuite** (un pont soudé vers un trou vide peut boucher le trou d'une
+tulipe) ; ponts à l'étain seul, sans fil nu. En Q01 (côté soudures), la patte de
+`R4` est couchée sur le fil de masse et soudée avec lui.
+
+Mesures hors tension, sonde et fiche XH retirées, `R3` et `R5` retirées :
+
+- pendant la pose : Q01 (côté soudures) vers la masse 0,0 Ω ; M01 (côté
+  soudures) vers la masse 9,98 kΩ ; L02 vers la masse 0 Ω ; L01 vers la masse
+  10 kΩ ; N03-N02 0 Ω ; R03-S07 0 Ω ; R03-N03 OL ; R03 vers la masse 73 kΩ ;
+- d) support de `R_be`, K06-K05 (côté composants), mesuré avec `R_be` **et**
+  `R7` retirées : OL / 14 MΩ, puis OL / 17 MΩ par des fils Dupont enfoncés dans
+  les tulipes ; K06 vers la patte de `R1` en K07 : 0 Ω ; d) support de `R7`,
+  J11-J10 : OL / 17 MΩ. Aucun pont ;
+- g) K10 → L10 : 53 kΩ ; e) `TP_Dp` / `TP−` : 73 kΩ, les cinq autres paires OL ;
+- h) M01 vers `TP−` : 10 kΩ ; K03 vers M01 : OL / 15 MΩ ;
+- a) R02-R01 : OL ; c) `TP_Dp` vers R01 : OL ; 13 : `TP_Dp` vers R02 :
+  OL / 11 MΩ ;
+- 14 : Q01 vers R01 : 0 Ω ; R02 vers le collecteur de `Q1` (M08) : 0 Ω ;
+  15 : `Q1` face plate vers la colonne L, `Q2` vers la rangée 01.
+
+Avec le multimètre à calibre automatique de Djoko, une jonction dans le sens
+passant se lit de 10 à 17 MΩ : les « environ 90 kΩ » et « plus de 100 kΩ » de la
+ligne 13 viennent d'un autre multimètre ; le critère qui fait foi est « OL dans
+un sens au moins ». Pour d) sur le support de `R_be`, `R6` et `R7` en place, le
+bon état vaut environ 215 kΩ au moins dans un sens (`R1`, puis `R6` et `R7` ;
+calculé, non mesuré) : OL dans un sens et des MΩ dans l'autre y signalent une
+base déconnectée ou un diviseur absent. **Retirer une seule pièce à la fois.**
+
 ## 7. Câble de sortie
 
 | Fil | Nœud | Couleur | Adaptateur | Fiche XH 4 br. | Boîtier (`X1`) |
