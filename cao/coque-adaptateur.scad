@@ -57,7 +57,9 @@ fil_y = [-jeu, H + jeu]; // encoche des fils, cote gauche, sur toute la largeur 
 poteau_d = 2.4;
 // Jamais sur une pastille de pont (rangees 18, 16, 14, 12 : l'etain peut remonter cote composants) :
 // deux dans la marge du bord haut, deux sur la rangee 13 (libre), loin de XH3 et de la fenetre de J1.
-poteaux = [[16.0, H - 1.8], [X(7) + 0.4, H - 1.8], [X(4), Y(13)], [X(7), Y(13)]];
+// 03/12 : etain remonte cote composants en F18, F16, F12, G12, G13 ; le poteau de H13 est
+// decale vers le bord (x = 25,0) pour garder plus de 1 mm de G13.
+poteaux = [[16.0, H - 1.8], [X(7) + 0.4, H - 1.8], [X(4), Y(13)], [25.0, Y(13)]];
 
 // --- clips (milieu des deux grands cotes, en y = 0 et y = H) ---
 // 03/12 : premier essai mal imprime (bosse et trou de 0,5 a 0,8 mm, bande de 0,85 mm sous le
