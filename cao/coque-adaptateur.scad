@@ -31,8 +31,8 @@ function X(col) = xA + col * pas;           // col : 0 = A ... 7 = H
 function Y(rang) = H - (v18 + (18 - rang) * pas);
 j1_c = [X(3), (Y(16) + Y(15)) / 2];         // J1 en D16-D15
 xh_c = [X(6), Y(16)];                       // XH3 en G17-G16-G15 (centre sur G16)
-j1_t = [5.0, 8.0];      // fenetre J1 (x, y)
-xh_t = [8.5, 11.5];     // fenetre XH3 : contour de l'embase et marge pour la fiche et son verrou
+j1_t = [2.55 + 1.0, 5.14 + 1.0];   // fenetre J1 : cavalier mesure 2,55 x 5,14 (03/12), 0,5 mm de jeu par cote
+xh_t = [8.5 - 2.15 + 1.0, 11.5 - 1.5 + 1.0];  // XH3 : corps 6,35 x 10,0 deduit de l'essai du 03/12, 0,5 mm de jeu par cote
 
 // --- bac ---
 jeu = 0.4;              // jeu entre la carte et la paroi (valeur du plateau)
