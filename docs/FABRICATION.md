@@ -538,10 +538,12 @@ plat pendant les mesures.
 
 ### 8.2 Préparer la fiche `CN3` (le gabarit)
 
-1. **Couper le câble XH 3 broches en nappe en son milieu** : on obtient deux
-   fiches précâblées, contacts déjà en place. L'une va sur `CN3`, l'autre
-   sert de seconde fiche pour le contrôle d). Chacune garde au moins 6 cm de
-   fil.
+1. **Câble XH 3 broches en nappe, fiche d'un côté, fils dénudés de l'autre**
+   (pièces du 03/12) : contacts déjà en place. Longueur : de `CN3` au colson
+   de sortie du boîtier (environ 8 cm), plus 5 cm, soit environ 15 cm ; la
+   présenter à la hotte, débranchée, le long du câble du panneau, et marquer
+   la coupe 5 cm après le colson. Câbles de 30 cm, dix en main : un second,
+   préparé à l'identique, sert de fiche témoin au contrôle d).
 2. **Repérer les cavités au feutre** (fils tous gris) : poser la fiche à côté
    de celle du panneau, détrompeur du même côté. La cavité en face du fil noir
    du panneau est `−`, celle du blanc est `D`, celle du rouge est `+`. Marquer
