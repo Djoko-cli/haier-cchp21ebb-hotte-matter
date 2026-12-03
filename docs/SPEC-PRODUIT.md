@@ -201,12 +201,12 @@ Source : RECONNAISSANCE.md, étape −1 (tableau et chronologie de la vidéo
 | armée | Vx | Vx, le moteur démarre | observé (7,6 s ; 21,6 s) |
 | Vx | Vy | Vy directement | observé (9,8 s ; 11,5 s ; 24,0 s ; 25,8 s) |
 | Vx | Vx (active) | armée : moteur arrêté, ⏻ fixe | observé en V3 (12,9 s) ; supposé identique en V1 et V2 (NV, Q30), codé comme observé (§5.2) |
-| Vx | marche | prolongée-Vx | observé en V3 (27,7 s) ; supposé identique en V1 et V2 (NV, Q30), codé comme observé (§5.2) |
-| prolongée-Vx | Vx (active) | armée | observé (31,2 s) |
-| prolongée-Vx | fin des 15 min | **inconnu** | ajout (a) à la reconnaissance (Q2) |
-| prolongée-Vx | marche | **inconnu** | ajout (a) (Q2) |
-| prolongée-Vx | Vy | **inconnu** | ajout (a) (Q2) |
-| tout état | lumière | la lampe bascule, indépendante de la marche | observé (16,7 s ; 18,6 s ; 20,9 s ; 33,6 s) |
+| Vx | marche | prolongée-Vx | observé en V3 (27,7 s), puis en V2 et de nouveau en V3 (étape −1b, 03/12) ; supposé identique en V1 (NV, Q30), codé comme observé (§5.2) |
+| prolongée-Vx | Vx (active) | armée | observé en V3 (31,2 s) et en V2 (étape −1b, ligne 12, 03/12) |
+| prolongée-Vx | fin des 15 min | éteinte, **lampe éteinte aussi**, un bip | observé en V2, lampe allumée avant (étape −1b, ligne 11, 03/12 : fin à 14 min 58,8 s). La trame de la fin sur `D` reste à voir (Q2, test 6) |
+| prolongée-Vx | marche | éteinte | observé en V2 et en V3 (étape −1b, lignes 13 et 14, 03/12) |
+| prolongée-Vx | Vy | Vy en marche normale (⏻ fixe), le moteur ne s'arrête pas | observé de V2 vers V3 (étape −1b, ligne 14, 03/12) |
+| tout état | lumière | la lampe bascule, indépendante de la marche (sauf la fin de la prolongation, qui l'éteint) | observé (16,7 s ; 18,6 s ; 20,9 s ; 33,6 s) |
 | tout état | coupure secteur | éteinte, lampe éteinte, un bip au retour | réponse de l'utilisateur (ligne 9) |
 
 Autres faits :
@@ -1109,7 +1109,8 @@ d'état (§5.7, Q1) :**
   `Presume`. L'état publié ne change pas ; un événement est journalisé ; et
   aucune séquence n'est planifiée sur un état périmé (si la fin laisse la hotte
   « armée », appuyer Vx pour l'« arrêter » la redémarrerait).
-- À la fin, le nœud publie ce qu'on a lu : probablement « éteinte » (Q2) ; avec
+- À la fin, le nœud publie ce qu'on a lu : « éteinte », lampe éteinte aussi
+  (observé à l'étape −1b, ligne 11, le 03/12) ; avec
   la lecture annexe seule, moteur arrêté et ⏻ inconnu, ce qui suffit à C1.
 - Pendant la prolongation, un ordre de Maison suit le §5.3 : « éteindre » passe
   par Vx ⇒ armée ⇒ marche ; un autre palier, par Vx ⇒ armée ⇒ Vy. Un ordre égal
@@ -2011,7 +2012,7 @@ l'amendement du 28/09 au soir ; les numéros ne sont pas réattribués.
 | # | Question | Quand, comment | Ce que ça décide |
 |---|---|---|---|
 | Q1 | La carte émet-elle son état sur `D`, et le répète-t-elle au repos ? | étapes 5 et 6, ajout (c) : captures de 60 s (7c1, 7c2), `analyse.py` | source d'état (§5.1), mode, `fraicheur_ms`, lecture annexe (§6.4) |
-| Q2 | Que fait la hotte à la fin des 15 min, sur « marche » ou sur une autre vitesse pendant la prolongation ? **La fin laisse-t-elle une trame sur `D` ?** | étape −1b (lignes 11 à 14) ; étape 5 (7b1 à 7b5) ; test 6 de l'étape 6 | table du §5.2, suites depuis prolongée (§5.3), lecture de la fin (§5.9), `prolongee_max_ms` |
+| Q2 | Que fait la hotte à la fin des 15 min, sur « marche » ou sur une autre vitesse pendant la prolongation ? **La fin laisse-t-elle une trame sur `D` ?** | **En partie répondue le 03/12** (étape −1b, lignes 11 à 14) : la fin, à 15 min, éteint tout, lampe comprise ; « marche » éteint ; Vy passe en Vy, marche normale. Reste la trame de la fin sur `D` : étape 5 (7b1 à 7b5) ; test 6 de l'étape 6 | table du §5.2, suites depuis prolongée (§5.3), lecture de la fin (§5.9), `prolongee_max_ms` |
 | Q3 | A, B ou C ? | étape 6, règle du §4 de SPEC-RECONNAISSANCE.md | pilote réel, étages (§6.3), repli |
 | Q4 | Tension du `+` de `CN3` ? | 3b, multimètre, dans toutes les situations (veille, marche, lampe, V1 à V3, appui) | chaîne vers la broche `5V` montée ou non (§6.5), pont, seuils de l'essai de 24 h |
 | Q5 | Valeurs d'injection, délai moteur, attente entre appuis, délai de réponse de la carte, réaction des voyants ? | avenant de l'étape 6 ; réaction mesurée à l'étape 7 | paramètres du §4.2, budget du §3.7 |
@@ -2037,7 +2038,7 @@ l'amendement du 28/09 au soir ; les numéros ne sont pas réattribués.
 | Q26 | « Tout s'éteint » : la lampe reste-t-elle hors de l'arrêt du ventilateur ? | **Tranchée le 29/09 :** non, la lampe reste hors de l'arrêt du ventilateur (accessoire séparé ; pour tout couper : « éteins la hotte et sa lumière », ou une scène) | §3.3, V7 ; si non, « éteindre » ajoute la lampe |
 | Q27 | `reboot` autorisé à distance (écart à la ScreenBar) ? Sinon, quel repli pour V4 : (a) redémarrages programmés par l'USB avant le montage (`essai reboot <n> <min>`, qui s'arrêtent seuls) ; (b) build de validation qui l'autorise, remplacé après V4 (une ouverture de plus) ? Une coupure du module seul, hotte débranchée, ne teste pas un redémarrage hotte en marche | **Tranchée le 29/09 :** `reboot` autorisé à distance, protégé par la clé H1 (écart assumé à la ScreenBar) | liste blanche du §7.5 ; sans « oui » ni repli, V4 n'a pas de méthode, et le critère de sortie 2 non plus |
 | Q29 | Le RMT finit-il sa transaction au niveau de repos si le processeur plante, y compris pendant l'écriture du core dump, qui précède le redémarrage ? Faut-il le couplage capacitif de Q2 ? | au banc de la sonde (générateur et analyseur) : panique provoquée pendant une émission, core dump actif ; durée de `D` basse et délai avant le redémarrage, à l'analyseur ; décision au second plan | garde-fous 4 et 5 du §4.3 ; limite matérielle |
-| Q30 | Vx sur Vx active, et marche moteur tournant, font-ils en V1 et V2 ce qu'ils font en V3 ? D'ici là, ces lignes sont codées comme observées (§5.2) | captures de l'étape 5, puis V1 et V2 de la validation | table du §5.2 |
+| Q30 | Vx sur Vx active, et marche moteur tournant, font-ils en V1 et V2 ce qu'ils font en V3 ? D'ici là, ces lignes sont codées comme observées (§5.2) | marche moteur tournant vue en V2 le 03/12 (étape −1b) ; le reste : captures de l'étape 5, puis V1 et V2 de la validation | table du §5.2 |
 | Q31 | Le degré de pollution 3 vaut-il encore dans l'édition en vigueur de la CEI 60335-2-31 ? (lu dans une reprise indienne de 2009) | on ne l'achète pas : la conception retient d'office le cas le plus sévère (PD3, 8 mm), qui couvre aussi le PD2 | aucun changement, quelle que soit la réponse |
 | Q32 | Liste exacte des codes d'appairage interdits | à l'implémentation de l'identité (premier plan) : lue dans la validation de la pile (`SetupPayload` de CHIP) ; le code tiré est vérifié par un test | code d'appairage retenu |
 | Q33 | Pull-up et résistance série de `D` (`R13` 4,7 kΩ, `R1` 1 kΩ) ? | étapes 2b et 3c | étages d'écoute et d'injection ; courant de `D` vers le module (§6.7, règle 9) |

@@ -121,7 +121,11 @@ Complète les lignes 3 et 4 de l'étape −1 : les transitions de la marche
 prolongée que la vidéo du 27/09 n'a pas montrées. L'étape 5 (lignes 7b1 à 7b5)
 en capturera les trames.
 
-**Date :**
+**Date :** 03/12/2026 (quatre vidéos de l'utilisateur, une par ligne, gardées
+hors du dépôt ; lues image par image et au son : bips à 4,1 kHz, souffle du
+moteur entre 150 et 900 Hz, luminosité de chaque voyant 10 fois par seconde).
+Les instants sont comptés depuis l'appui sur « marche » qui lance la
+prolongation ; les appuis des lignes 12 à 14 sont venus vers 7 s, pas 5 s.
 
 **Conditions :** hotte en usage normal, fermée (l'adaptateur peut être en place,
 `J1` fermé) ; un téléphone filme le panneau, avec le son ; chronomètre. On ne
@@ -134,13 +138,15 @@ lignes :** vitesse active, moteur arrêté (⏻ fixe), puis « marche ».
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 11 | fin de la prolongation, **lampe allumée avant le départ**, sans rien toucher ; vidéo de 14 min 30 à 16 min après l'appui | chronomètre ; vidéo | fin vers 15 min (ligne 3) ; état final inconnu | fin à ____ min ____ s ; moteur : ____ ; ⏻ : ☐ éteint ☐ fixe ☐ clignote ; voyant de vitesse : ____ ; lampe : ☐ allumée ☐ éteinte ; bip à la fin : ☐ oui ☐ non | transition « prolongée → fin » de l'automate. Pas de fin à 16 min : on filme jusqu'à la fin, 30 min au plus après l'appui, puis on éteint au panneau et on le note |
-| 12 | vitesse active (V2), 5 s après le début de la prolongation | vidéo | état armé : moteur arrêté, ⏻ fixe (vidéo du 27/09, 31,2 s) | | confirme la ligne 3 |
-| 13 | « marche », 5 s après le début de la prolongation | vidéo | inconnu : éteinte (sur la CDA, un 2e appui arrête : brief §1.2, ligne 25), état armé, prolongation relancée, ou rien | moteur : ____ ; ⏻ : ____ ; bip : ☐ oui ☐ non | transition de l'automate |
-| 14 | autre vitesse (V3), 5 s après le début de la prolongation | vidéo | inconnu : V3 en marche normale (⏻ fixe), prolongation poursuivie en V3 (⏻ clignote), ou rien | moteur : ____ ; ⏻ : ____ ; bip : ☐ oui ☐ non | transition de l'automate |
+| 11 | fin de la prolongation, **lampe allumée avant le départ**, sans rien toucher ; vidéo de 14 min 30 à 16 min après l'appui | chronomètre ; vidéo | fin vers 15 min (ligne 3) ; état final inconnu | fin à **14 min 58,8 s** (± 0,1 s : bip de l'appui, puis bip de la fin) ; moteur : **arrêté** (le souffle tombe en 0,5 s) ; ⏻ : ☒ éteint ☐ fixe ☐ clignote ; voyant de vitesse : V2 allumé jusqu'à la fin, **éteint** après ; lampe : ☐ allumée ☒ **éteinte**, au même instant que le moteur ; bip à la fin : ☒ oui ☐ non (un seul, aucune main sur le panneau) | transition « prolongée → **éteinte, lampe comprise** » : la fin éteint aussi la lampe, seule exception connue à « lampe indépendante » (étape −1) ; durée mesurée : 15 min, pour `prolongee_max_ms` ; reste la trame de la fin sur `D` (étape 5, ligne 7b2 ; test 6) |
+| 12 | vitesse active (V2), 5 s après le début de la prolongation | vidéo | état armé : moteur arrêté, ⏻ fixe (vidéo du 27/09, 31,2 s) | V2 à 7,3 s : bip ; moteur **arrêté** ; V2 éteint ; ⏻ passe du clignotement au **fixe** : **armée**. Puis « marche » : tout s'éteint | confirme la ligne 3, cette fois en V2 (le 27/09 : en V3) |
+| 13 | « marche », 5 s après le début de la prolongation | vidéo | inconnu : éteinte (sur la CDA, un 2e appui arrête : brief §1.2, ligne 25), état armé, prolongation relancée, ou rien | « marche » à 7,1 s : moteur : **arrêté** ; ⏻ : **éteint** (aucun clignotement ensuite) ; V2 éteint ; bip : ☒ oui ☐ non. **Éteinte d'un seul appui**, comme la CDA. Vu une seconde fois à la fin de la ligne 14, depuis une prolongation en V3 | transition « prolongée → éteinte » sur « marche » |
+| 14 | autre vitesse (V3), 5 s après le début de la prolongation | vidéo | inconnu : V3 en marche normale (⏻ fixe), prolongation poursuivie en V3 (⏻ clignote), ou rien | V3 à 6,7 s : moteur : **passe en V3** sans s'arrêter (souffle plus fort) ; ⏻ : **fixe** (la prolongation est annulée) ; V3 allumé, V2 éteint ; bip : ☒ oui ☐ non. **V3 en marche normale.** Ensuite, « marche » relance une prolongation en V3 (⏻ clignote), et un second « marche » éteint tout (ligne 13) | transition « prolongée-Vx → Vy » directe : à confronter aux trames de l'étape 5 (ligne 7b5) avant de simplifier la séquence « Vx ⇒ armée ⇒ Vy » du produit (SPEC-PRODUIT §5.3) |
 
 **Sortie :**
-- [ ] les lignes 11 à 14 sont remplies ; l'automate du sous-projet 2 reprend ces transitions.
+- [x] les lignes 11 à 14 sont remplies (03/12) ;
+- [ ] l'automate du sous-projet 2 reprend ces transitions (table du §5.2 de
+  SPEC-PRODUIT.md mise à jour le 03/12 ; code de `hotte_etat` : à faire).
 
 ## Étape 0 : photos, inventaire et cheminements
 

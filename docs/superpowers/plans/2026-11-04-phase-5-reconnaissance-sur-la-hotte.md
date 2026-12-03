@@ -9,7 +9,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 ### Tâche 1 : Étapes −1 et −1b : observation d'usage
 
 - [x] Étape −1 : tableau des comportements rempli (27/09)
-- [ ] Étape −1b : lignes 11 à 14 de la marche prolongée
+- [x] Étape −1b : lignes 11 à 14 de la marche prolongée (03/12)
 
 ### Tâche 2 : Étape 0 : photos, inventaire et cheminements
 
