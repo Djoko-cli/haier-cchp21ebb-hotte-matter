@@ -145,8 +145,9 @@ lignes :** vitesse active, moteur arrêté (⏻ fixe), puis « marche ».
 
 **Sortie :**
 - [x] les lignes 11 à 14 sont remplies (03/12) ;
-- [ ] l'automate du sous-projet 2 reprend ces transitions (table du §5.2 de
-  SPEC-PRODUIT.md mise à jour le 03/12 ; code de `hotte_etat` : à faire).
+- [x] l'automate du sous-projet 2 reprend ces transitions (table du §5.2 de
+  SPEC-PRODUIT.md et code de `hotte_etat`, avec ses tests, le 03/12 ; la hotte
+  simulée du banc, `PiloteSimule`, garde ses anciennes hypothèses réglables : à aligner).
 
 ## Étape 0 : photos, inventaire et cheminements
 
