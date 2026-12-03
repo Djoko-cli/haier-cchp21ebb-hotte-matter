@@ -218,8 +218,8 @@ static bool lireEtatHotte(char *s, sim::EtatHotte *e) {
 }
 
 static const char kUsageSimu[] =
-    "usage : simu [mode repete|changements|appuis | annexe 0|1 | latence|periode|prolongee <ms> | fin eteinte|armee"
-    " | inconnues rien|direct | appui <touche> | coupure | illisible|sans_effet|perdu|delai <n> | collision <n> [prend]"
+    "usage : simu [mode repete|changements|appuis | annexe 0|1 | latence|periode|prolongee <ms>"
+    " | appui <touche> | coupure | illisible|sans_effet|perdu|delai <n> | collision <n> [prend]"
     " | refuse 0|1 | hs 0|1 | apres_demarrage <etat> [lampe] | auto <s>]";
 
 static Resultat faireSimu(char *args) {
@@ -268,10 +268,6 @@ static Resultat faireSimu(char *args) {
     r.periodeMs = n;
   } else if (!strcmp(args, "prolongee") && lireU32(valeur, &n)) {
     r.prolongeeMs = n;
-  } else if (!strcmp(args, "fin") && (!strcmp(valeur, "eteinte") || !strcmp(valeur, "armee"))) {
-    r.finArmee = !strcmp(valeur, "armee");
-  } else if (!strcmp(args, "inconnues") && (!strcmp(valeur, "rien") || !strcmp(valeur, "direct"))) {
-    r.inconnues = !strcmp(valeur, "direct") ? sim::Inconnues::Direct : sim::Inconnues::Rien;
   } else if ((!strcmp(args, "illisible") || !strcmp(args, "sans_effet") || !strcmp(args, "perdu") ||
               !strcmp(args, "delai") || !strcmp(args, "collision")) &&
              lireU32(valeur, &n) && n <= 255) {
@@ -312,11 +308,9 @@ static void afficherSimu() {
                 p.horsService() ? ", pilote HORS SERVICE" : "");
   if (produitSimuAutoS()) Serial.printf(", endurance : un appui toutes les %lu s", (unsigned long)produitSimuAutoS());
   Serial.println();
-  Serial.printf("  mode %s, annexe %s, latence %lu ms, periode %lu ms, trame %lu ms, prolongee %lu ms (fin %s), "
-                "inconnues %s\n",
+  Serial.printf("  mode %s, annexe %s, latence %lu ms, periode %lu ms, trame %lu ms, prolongee %lu ms\n",
                 hotte::texte(r.mode), r.annexe ? "oui" : "non", (unsigned long)r.latenceMs, (unsigned long)r.periodeMs,
-                (unsigned long)r.trameMs, (unsigned long)r.prolongeeMs, r.finArmee ? "armee" : "eteinte",
-                sim::texte(r.inconnues));
+                (unsigned long)r.trameMs, (unsigned long)r.prolongeeMs);
   ligne::Diagnostic d;
   p.diagnostic(&d);
   Serial.printf("  emis %lu, refus %lu, collisions %lu, delais %lu, etats lus %lu, annexe %lu, anomalies %lu, "

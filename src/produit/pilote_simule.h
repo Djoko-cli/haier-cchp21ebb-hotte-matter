@@ -5,7 +5,7 @@
 //  Une hotte modele derriere l'interface ligne::Pilote. Elle suit la table du
 //  5.2 : latence de la carte, trois modes d'etat (etat repete au repos, etat
 //  aux changements, appuis seuls), lecture annexe (moteur et lampe), marche
-//  prolongee de 15 min, transitions inconnues reglables. Pannes a la demande :
+//  prolongee de 15 min (transitions relevees a l'etape -1b). Pannes a la demande :
 //  trame d'etat illisible, appui sans effet, appui perdu sur le fil,
 //  collision, pas de silence, carte qui refuse tout (B3), pilote hors
 //  service. Il porte les garde-fous 6 et 7 du pilote reel.
@@ -22,10 +22,6 @@
 
 namespace sim {
 
-// Transitions de la prolongation jamais observees (Q2) : la carte ne fait
-// rien, ou elle agit directement (marche : eteinte ; autre vitesse : Vy).
-enum class Inconnues : uint8_t { Rien, Direct };
-
 struct Reglages {
   hotte::ModeEtat mode = hotte::ModeEtat::Repete;
   bool annexe = false;
@@ -34,8 +30,6 @@ struct Reglages {
   uint32_t trameMs = 60;          // duree d'une trame d'appui sur le fil
   uint32_t annexeMs = 200;        // periode de la lecture annexe
   uint32_t prolongeeMs = 900000;  // duree de la marche prolongee (15 min, etape -1)
-  bool finArmee = false;          // fin de la prolongation : armee au lieu d'eteinte (Q2)
-  Inconnues inconnues = Inconnues::Rien;
   uint32_t delaiMoteurMs = 3000;  // garde-fou 7 : celui de l'automate
 };
 
@@ -50,7 +44,6 @@ struct EtatHotte {
   bool lampe = false;
 };
 bool etatHotteValide(const EtatHotte &e);  // marche connue, jamais eteinte moteur tournant
-const char *texte(Inconnues i);            // rien, direct
 // Etat de la hotte simulee compacte pour la NVS (simu_dem) et la memoire RTC.
 uint16_t versMot(const EtatHotte &e);
 bool depuisMot(uint16_t v, EtatHotte *out);  // faux si mal forme ou invalide

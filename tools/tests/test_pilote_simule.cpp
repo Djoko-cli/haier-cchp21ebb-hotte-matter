@@ -203,29 +203,27 @@ static void testProlongee() {
   sim::EtatHotte h;
   h.marche = Marche::Prolongee;
   h.moteur = Moteur::V2;
+  h.lampe = true;
   VERIF(sim::etatHotteValide(h));
   p.poserHotte(h, t);  // sans evenement
   avancer(p, j, t, 100);
   VERIF(j.ev.empty());
   avancer(p, j, t, 900000);
-  VERIF(p.hotte().marche == Marche::Eteinte && p.hotte().moteur == Moteur::Arret);  // Q2 : eteinte par defaut
+  // Fin : tout s'eteint, lampe comprise (etape -1b, ligne 11).
+  VERIF(p.hotte().marche == Marche::Eteinte && p.hotte().moteur == Moteur::Arret && !p.hotte().lampe);
   VERIF(j.nb(Evenement::EtatLu) == 1);
-  // Fin en armee ; transitions inconnues directes.
-  r.finArmee = true;
-  r.inconnues = sim::Inconnues::Direct;
-  p.regler(r);
+  // Autre vitesse : Vy en marche normale, la prolongation s'arrete (ligne 14).
   p.poserHotte(h, t);
   p.appuiPanneau(Touche::V3, t);
   avancer(p, j, t, 500);
-  VERIF(p.hotte().marche == Marche::Prolongee && p.hotte().moteur == Moteur::V3);
-  avancer(p, j, t, 900000);
-  VERIF(p.hotte().marche == Marche::Armee && p.hotte().moteur == Moteur::Arret);
-  r.inconnues = sim::Inconnues::Rien;
-  p.regler(r);
+  VERIF(p.hotte().marche == Marche::Armee && p.hotte().moteur == Moteur::V3 && p.hotte().lampe);
+  avancer(p, j, t, 900000);  // plus de prolongation : rien ne s'arrete seul
+  VERIF(p.hotte().marche == Marche::Armee && p.hotte().moteur == Moteur::V3);
+  // Marche : eteinte d'un seul appui (ligne 13).
   p.poserHotte(h, t);
   p.appuiPanneau(Touche::Marche, t);
   avancer(p, j, t, 500);
-  VERIF(p.hotte().marche == Marche::Prolongee);  // la carte ne fait rien
+  VERIF(p.hotte().marche == Marche::Eteinte && p.hotte().moteur == Moteur::Arret);
   // Coupure : eteinte, lampe eteinte.
   p.appuiPanneau(Touche::Lumiere, t);
   avancer(p, j, t, 500);
@@ -235,7 +233,6 @@ static void testProlongee() {
   faux.marche = Marche::Eteinte;
   faux.moteur = Moteur::V1;
   VERIF(!sim::etatHotteValide(faux));
-  VERIF_EGAL_STR(sim::texte(sim::Inconnues::Direct), "direct");
 }
 
 static void testReglages() {

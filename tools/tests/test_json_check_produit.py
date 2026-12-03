@@ -50,7 +50,7 @@ VALIDES = {
     ("config", None): msg(
         "config", automate=AUTOMATE, surveillance=SURV, ligne={"pilote": "simule", "mode": "repete", "annexe": False},
         simu={"latence_ms": 150, "periode_ms": 500, "trame_ms": 60, "annexe_ms": 200, "prolongee_ms": 900000,
-              "fin": "eteinte", "inconnues": "rien", "refuse": False, "hors_service": False}),
+              "refuse": False, "hors_service": False}),
     ("etat", "hotte"): msg("etat", "hotte", **BOOT, marche="armee", moteur=2, lampe=True, confiance="confirme",
                            source="fil", age_ms=120),
     ("etat", "automate"): msg("etat", "automate", **BOOT, mode="repete", annexe=False, pilote=True,

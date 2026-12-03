@@ -15,12 +15,10 @@ bool etatHotteValide(const EtatHotte &e) {
   return !(e.marche == Marche::Prolongee && e.moteur == Moteur::Arret);
 }
 
-const char *texte(Inconnues i) { return i == Inconnues::Direct ? "direct" : "rien"; }
-
 bool reglagesValides(const Reglages &r) {
   return (uint8_t)r.mode <= (uint8_t)hotte::ModeEtat::AppuisSeuls && r.latenceMs <= 5000 && r.periodeMs >= 100 &&
          r.periodeMs <= 60000 && r.trameMs >= 10 && r.trameMs <= 1000 && r.annexeMs >= 50 && r.annexeMs <= 5000 &&
-         r.prolongeeMs >= 60000 && r.prolongeeMs <= 3600000 && (uint8_t)r.inconnues <= (uint8_t)Inconnues::Direct &&
+         r.prolongeeMs >= 60000 && r.prolongeeMs <= 3600000 &&
          r.delaiMoteurMs >= 1000 && r.delaiMoteurMs <= 60000;
 }
 
@@ -179,11 +177,9 @@ void PiloteSimule::carte(Touche t, uint32_t nowMs) {
           debutProlMs_ = nowMs;
         }
         break;
-      case Marche::Prolongee:
-        if (r_.inconnues == Inconnues::Direct) {
-          h_.marche = Marche::Eteinte;
-          h_.moteur = Moteur::Arret;
-        }
+      case Marche::Prolongee:  // eteinte d'un seul appui (etape -1b, ligne 13)
+        h_.marche = Marche::Eteinte;
+        h_.moteur = Moteur::Arret;
         break;
       case Marche::Inconnue: break;
     }
@@ -196,7 +192,8 @@ void PiloteSimule::carte(Touche t, uint32_t nowMs) {
         if (h_.moteur == v) {
           h_.marche = Marche::Armee;
           h_.moteur = Moteur::Arret;
-        } else if (r_.inconnues == Inconnues::Direct) {
+        } else {  // Vy en marche normale, la prolongation s'arrete (etape -1b, ligne 14)
+          h_.marche = Marche::Armee;
           h_.moteur = v;
         }
         break;
@@ -342,10 +339,11 @@ void PiloteSimule::poll(uint32_t nowMs) {
       pousser(ev);
     }
   }
-  // Fin de la marche prolongee (15 min) : eteinte, ou armee (Q2).
+  // Fin de la marche prolongee (15 min) : tout s'eteint, lampe comprise (etape -1b, ligne 11).
   if (h_.marche == Marche::Prolongee && nowMs - debutProlMs_ >= r_.prolongeeMs) {
-    h_.marche = r_.finArmee ? Marche::Armee : Marche::Eteinte;
+    h_.marche = Marche::Eteinte;
     h_.moteur = Moteur::Arret;
+    h_.lampe = false;
     changement(nowMs);
   }
   if (r_.mode == hotte::ModeEtat::Repete && nowMs - dernierEtatMs_ >= r_.periodeMs) emettreEtat(nowMs);

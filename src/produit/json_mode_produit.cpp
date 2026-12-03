@@ -331,8 +331,6 @@ static void config(uint8_t o, uint32_t now) {
   sW.u32("trame_ms", r.trameMs);
   sW.u32("annexe_ms", r.annexeMs);
   sW.u32("prolongee_ms", r.prolongeeMs);
-  sW.str("fin", r.finArmee ? "armee" : "eteinte");
-  sW.str("inconnues", sim::texte(r.inconnues));
   sW.boolean("refuse", produitSimu().refuse());
   sW.boolean("hors_service", produitSimu().horsService());
   sW.end();

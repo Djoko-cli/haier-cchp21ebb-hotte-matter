@@ -441,8 +441,6 @@ SCHEMAS_PRODUIT = {
                         "trame_ms": Int(10, 1000),
                         "annexe_ms": Int(50, 5000),
                         "prolongee_ms": Int(60000, 3600000),
-                        "fin": Enum("eteinte", "armee"),
-                        "inconnues": Enum("rien", "direct"),
                         "refuse": BOOL,
                         "hors_service": BOOL,
                     }
