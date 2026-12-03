@@ -521,6 +521,29 @@ plat pendant les mesures.
 
 ![Adaptateur, vue côté soudures](fabrication/adaptateur-soudures.svg)
 
+**Repères imprimés (03/12).** La plaque de l'adaptateur porte les mêmes
+repères imprimés que celle du boîtier : lettres A à X en haut, chiffres 18 à 01
+à gauche, trou A18 au coin de repère (en haut à gauche, côté composants). Le
+morceau est pris dans ce coin : colonnes A à H (la colonne I, restée entière à
+la découpe du 03/12, reste vide), rangées 18 à 12. Le plan ci-dessous garde ses
+noms d'origine (rangées A à G, colonnes 1 à 8) ; **on soude d'après la colonne
+« imprimé »** :
+
+| Plan | Imprimé | Plan | Imprimé |
+|---|---|---|---|
+| rangée A (`−`) | rangée 18 | colonne 1 (fiche `CN3`) | colonne A |
+| rangée C (`D_panneau`) | rangée 16 | colonne 2 (câble) | colonne B |
+| rangée E (`D_carte`) | rangée 14 | colonne 4 (`J1`) | colonne D |
+| rangée G (`+`) | rangée 12 | colonne 7 (`XH3`) | colonne G |
+
+Trous utilisés : `XH3` en G17 (`−`), G16 (`D`), G15 (`+`) ; `J1` en D16-D15 ;
+fiche `CN3` en A18 (`−`), A14 (`D`), A12 (`+`), A16 vide ; câble en B18 (noir),
+B16 (gris), B14 (marron), B12 (rouge). Ponts, côté soudures : rangée 18,
+A18-B18, fil nu B18 → G18, pont G18-G17 ; rangée 16, fil nu B16 → D16 → G16,
+soudé aux trois ; rangée 14, A14-B14, fil nu B14 → D14, pont D14-D15 ;
+rangée 12, A12-B12, un seul fil nu B12 → G12, plié en G12, qui monte la
+colonne G jusqu'à G15, sans étain en G13 ni G14.
+
 - **Une rangée par nœud** : A pour `−`, C pour `D_panneau`, E pour `D_carte`, G
   pour `+`. Les rangées B, D et F, vides, les séparent.
 - **Les 7 fils arrivent par le bord gauche** : fiche `CN3` en colonne 1, câble
