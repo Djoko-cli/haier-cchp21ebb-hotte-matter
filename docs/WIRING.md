@@ -115,7 +115,7 @@ Couleurs retenues (fil commandé le 27/09, noté dans `RECONNAISSANCE.md`) :
 |---|---|---|---|---|
 | 1 | `−` | noir | 1 | `TP−` |
 | 2 | `+` | rouge | 2 | `TP+` |
-| 3 | `D_panneau` | gris (au lieu de blanc, 03/12) | 3 | `TP_Dp` |
+| 3 | `D_panneau` | blanc (très clair, presque gris) | 3 | `TP_Dp` |
 | 4 | `D_carte` | marron | 4 | `TP_Dc` |
 
 ## 4. Boîtier de mesure
@@ -400,7 +400,7 @@ sur le boîtier ou sur la plaque d'essai.
 | Adaptateur | barrette mâle 2 broches 2,54 mm et cavalier (`J1`) | 1 |
 | Adaptateur | coin de plaque à pastilles 5 × 7 cm, pastilles isolées : 8 × 7 trous, découpé | 1 |
 | Adaptateur | coque imprimée (PETG ou ASA) sur Kapton, à défaut de gaine thermorétractable d'environ 25 mm (2 × 4 cm) ; ruban Kapton, colle chaude, un collier | — |
-| Câble de sortie | fil UL1007 ou UL1015, au moins 300 V, 4 couleurs (noir, rouge, gris, marron) | 4 × environ 2,80 m (2,50 m à l'étape 0, plus la marge) |
+| Câble de sortie | fil UL1007 ou UL1015, au moins 300 V, 4 couleurs (noir, rouge, blanc, marron) | 4 × environ 2,80 m (2,50 m à l'étape 0, plus la marge) |
 | Câble de sortie | ruban Kapton à demi-recouvrement dans la hotte et au passage (ou gaine VW-1, ou thermo en deux épaisseurs) ; gaine tressée d'environ 10 mm | Kapton sur environ 50 cm ; tresse sur toute la longueur |
 | Câble de sortie | colliers | selon le cheminement |
 | Câble de sortie | fiche XH 4 broches précâblée (moitié d'un câble XH 4 broches en nappe, essayée sur `X1` le 03/12), côté boîtier de mesure ; gaine thermorétractable de 3 mm pour les soudures | 1 |

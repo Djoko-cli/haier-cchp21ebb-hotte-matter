@@ -48,7 +48,7 @@ D'après [WIRING.md §11](WIRING.md#11-nomenclature) et les plans.
 
 | Pièce | Quantité | Remarque |
 |---|---|---|
-| fil UL1007 (ou UL1015), au moins 300 V : noir, rouge, gris, marron | 4 × environ 2,80 m | 22 AWG, 5 m par couleur en main ; gris au lieu de blanc (03/12) |
+| fil UL1007 (ou UL1015), au moins 300 V : noir, rouge, blanc, marron | 4 × environ 2,80 m | 22 AWG, 5 m par couleur en main ; le blanc est très clair, presque gris |
 | ruban Kapton (en main) | environ 50 cm de faisceau, à demi-recouvrement | règle 5 : seconde isolation dans la hotte et au passage |
 | gaine tressée d'environ 10 mm, extensible (en main) | toute la longueur | protection contre les frottements |
 | fiche XH 4 broches et 4 fils sertis | 1 | côté boîtier de mesure |
@@ -484,7 +484,7 @@ plat pendant les mesures.
 |---|---|---|---|---|---|
 | 1 | `−` | noir | A2 | contact 1 | trou J1 → `TP−` |
 | 2 | `+` | rouge | G2 | contact 2 | I1 → `TP+` |
-| 3 | `D_panneau` | gris | C2 | contact 3 | H1 → `TP_Dp` |
+| 3 | `D_panneau` | blanc | C2 | contact 3 | H1 → `TP_Dp` |
 | 4 | `D_carte` | marron | E2 | contact 4 | G1 → `TP_Dc` |
 
 1. **Couper les 4 fils** à la longueur de l'étape 0 (ligne 6b), plus une marge.
@@ -497,7 +497,7 @@ plat pendant les mesures.
    avant les soudures de la fiche.
 3. **Repérer l'ordre de la fiche** : l'enficher sur `X1` (vide ou déjà
    garnie) et marquer au feutre la cavité qui tombe sur le trou J1 : c'est
-   celle du noir (`−`). Puis rouge (I1), gris (H1), marron (G1). Contacts
+   celle du noir (`−`). Puis rouge (I1), blanc (H1), marron (G1). Contacts
    livrés à part : les pousser dans cet ordre jusqu'au déclic, languette vers
    la fenêtre, et tirer doucement pour vérifier.
 4. **Bout boîtier** : enfiler 4 bouts de gaine fine, **avant de souder**.
@@ -538,7 +538,7 @@ noms d'origine (rangées A à G, colonnes 1 à 8) ; **on soude d'après la colon
 
 Trous utilisés : `XH3` en G17 (`−`), G16 (`D`), G15 (`+`) ; `J1` en D16-D15 ;
 fiche `CN3` en A18 (`−`), A14 (`D`), A12 (`+`), A16 vide ; câble en B18 (noir),
-B16 (gris), B14 (marron), B12 (rouge) : ces repères sont ceux de la **face
+B16 (blanc), B14 (marron), B12 (rouge) : ces repères sont ceux de la **face
 composants**.
 
 **La face soudures a ses propres lettres, en miroir** : A↔X, B↔W, D↔U, G↔R
@@ -560,7 +560,7 @@ R15, sans étain en R13 ni R14.
 | Pièce | Trous | Remarque |
 |---|---|---|
 | fils de la fiche `CN3` | `−` A1, `D` (`D_carte`) E1, `+` G1 (fils gris de la nappe, repérés au feutre) | C1 reste **vide** : le `D` de `CN3` va en E1 |
-| fils du câble | 1 noir A2, 3 gris (`D_panneau`) C2, 4 marron (`D_carte`) E2, 2 rouge G2 | |
+| fils du câble | 1 noir A2, 3 blanc (`D_panneau`) C2, 4 marron (`D_carte`) E2, 2 rouge G2 | |
 | `J1` | C4 (`D_panneau`), D4 (`D_carte`) | cavalier fermé ; ne jamais ponter C4 et D4 |
 | `XH3` | `−` B7, `D` C7, `+` D7 | son corps couvre en partie les colonnes 6 et 8 : rien n'y est soudé |
 
@@ -599,7 +599,7 @@ R15, sans étain en R13 ni R14.
 2. **`J1`** (C4-D4), cavalier fermé.
 3. **Les 3 fils de la fiche `CN3`**, colonne 1, entrés côté composants : `−`
    en A1, `D` en E1, `+` en G1 (repères au feutre).
-4. **Les 4 fils du câble**, colonne 2 : noir en A2, gris en C2, marron en E2,
+4. **Les 4 fils du câble**, colonne 2 : noir en A2, blanc en C2, marron en E2,
    rouge en G2.
 5. **Ponts et fils nus**, côté soudures, rangée par rangée :
 
@@ -685,7 +685,7 @@ ouvert.
 | 6 | `J1` fermé : `TP_Dp` (H4) → `TP_Dc` (C4) | environ 0 Ω |
 | 7 | `J2` ouvert : `TP+` (O4) → I24 (broche 5V) | OL |
 | 8 | fiche `CN3` : `−`, `D`, `+` (feutre), dans l'ordre de la fiche du panneau | visuel |
-| 9 | fiche XH 4 broches : noir sur le trou J1 de `X1`, puis rouge, gris, marron | visuel |
+| 9 | fiche XH 4 broches : noir sur le trou J1 de `X1`, puis rouge, blanc, marron | visuel |
 | 10 | fiche XH 4 broches retirée : `TP−` → contact `−` de la fiche `CN3` ; `TP_Dp` → C7 | OL ; remettre la fiche |
 
 **Contrôles de l'adaptateur :**
@@ -693,7 +693,7 @@ ouvert.
 - a) `J1` ouvert : `TP_Dp` vers `TP_Dc` (ou C7 vers le contact `D` de la fiche
   `CN3`) : **OL**. Puis `J1` fermé : environ 0.
 - b) `J1` ouvert : `TP_Dc` vers le contact `D` de la fiche `CN3` : environ 0 ;
-  `TP_Dp` vers C7 : environ 0. Sinon, le fil `D` de `CN3` et le gris du câble
+  `TP_Dp` vers C7 : environ 0. Sinon, le fil `D` de `CN3` et le blanc du câble
   sont intervertis.
 - c) Pas de court-circuit entre B7, C7 et D7 (à refaire après chaque retouche).
   Câble débranché du boîtier : OL partout. Câble enfiché : `−` / `+` et `D` /
