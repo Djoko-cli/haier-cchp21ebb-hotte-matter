@@ -96,9 +96,12 @@ Transition appliquer(const Etat &avant, Touche t) {
         // V3 ; suppose identique en V1 et V2, code comme observe : Q30).
         a.marche = m == Moteur::Arret ? Marche::Eteinte : Marche::Prolongee;
         return r;
-      case Marche::Prolongee:  // inconnu (Q2)
-        a.marche = Marche::Inconnue;
-        r.observee = false;
+      case Marche::Prolongee:
+        // Eteinte d'un seul appui (etape -1b, ligne 13, lampe eteinte). Lampe
+        // allumee : son sort n'a pas ete observe, la transition non plus.
+        a.marche = Marche::Eteinte;
+        a.moteur = Moteur::Arret;
+        r.observee = !(avant.lampeConnue && avant.lampe);
         return r;
       case Marche::Inconnue:
         r.observee = false;
@@ -120,9 +123,10 @@ Transition appliquer(const Etat &avant, Touche t) {
         a.moteur = Moteur::Arret;
         return r;
       }
-      a.marche = Marche::Inconnue;  // autre vitesse pendant la prolongation : inconnu (Q2)
+      // Autre vitesse : Vy en marche normale, la prolongation s'arrete
+      // (etape -1b, ligne 14 : de V2 vers V3, moteur sans arret, voyant fixe).
+      a.marche = Marche::Armee;
       a.moteur = v;
-      r.observee = false;
       return r;
     case Marche::Inconnue:
       if (m != Moteur::Arret && m == v) {  // armee comme prolongee vont a armee
@@ -130,7 +134,11 @@ Transition appliquer(const Etat &avant, Touche t) {
         a.moteur = Moteur::Arret;
         return r;
       }
-      if (m != Moteur::Arret) a.moteur = v;  // armee : Vy ; prolongee : inconnu
+      if (m != Moteur::Arret) {  // armee comme prolongee vont a Vy, en marche normale
+        a.marche = Marche::Armee;
+        a.moteur = v;
+        return r;
+      }
       r.observee = false;
       return r;
   }

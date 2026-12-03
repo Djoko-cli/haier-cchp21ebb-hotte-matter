@@ -204,7 +204,7 @@ Source : RECONNAISSANCE.md, étape −1 (tableau et chronologie de la vidéo
 | Vx | marche | prolongée-Vx | observé en V3 (27,7 s), puis en V2 et de nouveau en V3 (étape −1b, 03/12) ; supposé identique en V1 (NV, Q30), codé comme observé (§5.2) |
 | prolongée-Vx | Vx (active) | armée | observé en V3 (31,2 s) et en V2 (étape −1b, ligne 12, 03/12) |
 | prolongée-Vx | fin des 15 min | éteinte, **lampe éteinte aussi**, un bip | observé en V2, lampe allumée avant (étape −1b, ligne 11, 03/12 : fin à 14 min 58,8 s). La trame de la fin sur `D` reste à voir (Q2, test 6) |
-| prolongée-Vx | marche | éteinte | observé en V2 et en V3 (étape −1b, lignes 13 et 14, 03/12) |
+| prolongée-Vx | marche | éteinte | observé en V2 et en V3, lampe éteinte (étape −1b, lignes 13 et 14, 03/12). Lampe allumée : non observé, codé comme transition non observée |
 | prolongée-Vx | Vy | Vy en marche normale (⏻ fixe), le moteur ne s'arrête pas | observé de V2 vers V3 (étape −1b, ligne 14, 03/12) |
 | tout état | lumière | la lampe bascule, indépendante de la marche (sauf la fin de la prolongation, qui l'éteint) | observé (16,7 s ; 18,6 s ; 20,9 s ; 33,6 s) |
 | tout état | coupure secteur | éteinte, lampe éteinte, un bip au retour | réponse de l'utilisateur (ligne 9) |

@@ -38,13 +38,17 @@ static void testTable() {
     VERIF(donne(etat(Marche::Armee, x), tx, Marche::Armee, Moteur::Arret, true));       // vitesse active
     VERIF(donne(etat(Marche::Armee, x), Touche::Marche, Marche::Prolongee, x, true));   // prolongee
     VERIF(donne(etat(Marche::Prolongee, x), tx, Marche::Armee, Moteur::Arret, true));   // 31,2 s
-    VERIF(!appliquer(etat(Marche::Prolongee, x), Touche::Marche).observee);             // Q2
+    VERIF(donne(etat(Marche::Prolongee, x), Touche::Marche, Marche::Eteinte, Moteur::Arret, true));  // -1b, ligne 13
+    {  // lampe allumee pendant la prolongation, puis marche : non observe (lampe eteinte en -1b)
+      const Transition tl = appliquer(etat(Marche::Prolongee, x, true), Touche::Marche);
+      VERIF(tl.apres.marche == Marche::Eteinte && tl.apres.moteur == Moteur::Arret && tl.apres.lampe && !tl.observee);
+    }
     VERIF(donne(etat(Marche::Inconnue, x), tx, Marche::Armee, Moteur::Arret, true));    // armee ou prolongee
     for (const Moteur y : vitesses) {
       if (y == x) continue;
       VERIF(donne(etat(Marche::Armee, x), toucheDe(y), Marche::Armee, y, true));
-      VERIF(!appliquer(etat(Marche::Prolongee, x), toucheDe(y)).observee);  // Q2
-      VERIF(!appliquer(etat(Marche::Inconnue, x), toucheDe(y)).observee);
+      VERIF(donne(etat(Marche::Prolongee, x), toucheDe(y), Marche::Armee, y, true));  // -1b, ligne 14
+      VERIF(donne(etat(Marche::Inconnue, x), toucheDe(y), Marche::Armee, y, true));   // armee comme prolongee
     }
   }
   VERIF(!appliquer(etat(Marche::Inconnue, Moteur::Arret), Touche::V2).observee);
@@ -212,9 +216,9 @@ static void testConfiance() {
     Action c;
     VERIF(vider(a, 200, Action::Changement, &c) == 1 && c.origine == Origine::Panneau);
     VERIF(a.diagnostic(200).c.appuisPanneau == 1);
-    // Transition inconnue (autre vitesse pendant la prolongation) : Presume.
-    a.surEtatLu(etat(Marche::Prolongee, Moteur::V2), 300);
-    a.surAppui(Touche::V3, Origine::Panneau, 400);
+    // Transition non observee (marche pendant la prolongation, lampe allumee) : Presume.
+    a.surEtatLu(etat(Marche::Prolongee, Moteur::V2, true), 300);
+    a.surAppui(Touche::Marche, Origine::Panneau, 400);
     VERIF(a.etat().confiance == Confiance::Presume && a.diagnostic(400).c.transitionsInconnues == 1);
   }
 }
