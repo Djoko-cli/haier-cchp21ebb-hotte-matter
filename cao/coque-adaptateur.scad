@@ -45,26 +45,37 @@ fil_bas = e;            // paroi gauche arretee au ras du dessus de la carte (so
 
 // --- couvercle ---
 jeu_c = 0.3;            // jeu entre la jupe du couvercle et l'exterieur du bac
-jupe = 1.2;             // epaisseur de la jupe (elle plie au clip)
+jupe = 1.6;             // epaisseur de la jupe (4 lignes de 0,4 ; elle plie au clip)
 toit = 1.2;
 h_int = h_xh + 0.4;     // dessous de la carte -> dessous du toit
-jupe_bas = -1.0;        // la jupe descend jusqu'a z = -1 (recouvre la paroi du bac)
+jupe_bas = -vide - fond; // la jupe descend jusqu'au bas du bac (affleurante)
 fil_h = 4.0;            // hauteur de l'encoche des fils au-dessus de la carte
 fil_y = [1.0, H - 1.0]; // encoche des fils, cote gauche
 
 // --- clips (milieu des deux grands cotes, en y = 0 et y = H) ---
-clip_l = 6.0;           // largeur de la languette
-fente = 0.8;
-fente_h = 5.0;          // hauteur des fentes depuis le bas de la jupe
-bosse = 0.5;            // saillie de la bosse sur le bac
-bosse_z = 0.6;          // hauteur du centre de la bosse
-bosse_h = 1.2;
+// 03/12 : premier essai mal imprime (bosse et trou de 0,5 a 0,8 mm, bande de 0,85 mm sous le
+// trou). Refait sans trou : un bourrelet sur le bac, une levre en bas de la languette du
+// couvercle, tous deux en triangle a 45 degres (imprimables sans support, 6 couches de 0,2).
+clip_l = 8.0;           // largeur de la languette
+fente = 1.0;            // fentes de part et d'autre (2,5 largeurs de buse)
+fente_h = 4.5;          // hauteur des fentes depuis le bas de la jupe
+saillie = 0.45;         // saillie du bourrelet et de la levre (flexion a l'emboitement : 0,6 mm)
+prof_h = 1.2;           // hauteur du triangle (bourrelet et levre)
+levre_z0 = jupe_bas;    // levre : du bas de la jupe ...
+bourrelet_z0 = jupe_bas + prof_h;   // ... le bourrelet juste au-dessus : la levre passe dessous
 
 xi0 = -jeu; xi1 = L + jeu; yi0 = -jeu; yi1 = H + jeu;           // interieur du bac
 xo0 = xi0 - paroi; xo1 = xi1 + paroi; yo0 = yi0 - paroi; yo1 = yi1 + paroi;   // exterieur du bac
 cx0 = xo0 - jeu_c - jupe; cx1 = xo1 + jeu_c + jupe; cy0 = yo0 - jeu_c - jupe; cy1 = yo1 + jeu_c + jupe;
 
 module boite(a, b) { translate(a) cube([b[0] - a[0], b[1] - a[1], b[2] - a[2]]); }
+
+// Triangle a 45 degres, de x0 a x1, pose sur la face y = y0, saillant dans le sens dir (+1 ou -1),
+// de z0 a z0 + prof_h (pointe au milieu).
+module prisme(x0, x1, y0, dir, z0)
+  multmatrix([[0, 0, 1, x0], [1, 0, 0, y0], [0, 1, 0, z0]])
+    linear_extrude(x1 - x0)
+      polygon([[0, 0], [dir * saillie, prof_h / 2], [0, prof_h]]);
 
 module bac() {
   difference() {
@@ -76,11 +87,9 @@ module bac() {
     boite([xi0, yi0, -vide], [xi1, yi1, 0]);
     boite([xi0 + rebord, yi0 + rebord, -vide - 1], [xi1 - rebord, yi1 - rebord, 1]);
   }
-  for (s = [0, 1]) {                                                   // bosses des clips
-    y = s == 0 ? yo0 - bosse : yo1;
-    translate([L / 2 - clip_l / 2 + 0.5, y, bosse_z - bosse_h / 2])
-      cube([clip_l - 1, bosse, bosse_h]);
-  }
+  for (s = [0, 1])                                                     // bourrelets des clips
+    prisme(L / 2 - clip_l / 2 + 0.5, L / 2 + clip_l / 2 - 0.5, s == 0 ? yo0 : yo1, s == 0 ? -1 : 1,
+           bourrelet_z0);
 }
 
 module couvercle() {
@@ -95,10 +104,11 @@ module couvercle() {
       y1 = s == 0 ? yo0 - jeu_c + 0.01 : cy1 + 1;
       for (dx = [-clip_l / 2 - fente, clip_l / 2])                       // fentes de la languette
         boite([L / 2 + dx, y0, jupe_bas - 1], [L / 2 + dx + fente, y1, jupe_bas + fente_h]);
-      boite([L / 2 - clip_l / 2 + 0.3, y0, bosse_z - bosse_h / 2 - 0.15],    // trou de la bosse
-            [L / 2 + clip_l / 2 - 0.3, y1, bosse_z + bosse_h / 2 + 0.15]);
     }
   }
+  for (s = [0, 1])                                                     // levres des languettes
+    prisme(L / 2 - clip_l / 2, L / 2 + clip_l / 2, s == 0 ? yo0 - jeu_c : yo1 + jeu_c,
+           s == 0 ? 1 : -1, levre_z0);
 }
 
 module essai() {                                   // plaque fine : contour de la carte et fenetres
