@@ -49,8 +49,9 @@ jupe = 1.6;             // epaisseur de la jupe (4 lignes de 0,4 ; elle plie au 
 toit = 1.2;
 h_int = h_xh + 0.4;     // dessous de la carte -> dessous du toit
 jupe_bas = -vide - fond; // la jupe descend jusqu'au bas du bac (affleurante)
-fil_h = 4.0;            // hauteur de l'encoche des fils au-dessus de la carte
-fil_y = [1.0, H - 1.0]; // encoche des fils, cote gauche
+fil_h = h_int - e;      // encoche des fils jusqu'au toit : cote gauche ouvert (03/12 : 4 mm
+                        // pincaient les 7 fils croises, le couvercle ne descendait pas)
+fil_y = [-jeu, H + jeu]; // encoche des fils, cote gauche, sur toute la largeur interieure
 // Poteaux sous le toit (03/12 : la carte basculait sur son rebord) : ils appuient sur le dessus
 // de la carte, couvercle ferme, a des endroits libres (pastilles inutilisees, marge du bord haut).
 poteau_d = 2.4;
