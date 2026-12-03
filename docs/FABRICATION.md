@@ -620,6 +620,16 @@ Fil noir en B7 : suivre ce plan. Fil noir en D7 : permuter les rangées A et G
 (noirs de `CN3` et du câble en G1 et G2, rouges en A1 et A2, marquages `−` et
 `+` échangés). Le contrôle d) tranche dans les deux cas.
 
+**Pose du 03/12/2026.** Pièce prise au coin A18 (colonnes A à H, rangées 18 à 12),
+`XH3` en G17-G16-G15 (R17-R16-R15 côté soudures), `J1` en D16-D15 (U16-U15),
+fiche `CN3` (nappe, 15 cm environ) en A18/A14/A12, câble UL1007 (2,80 m, noir,
+blanc, marron, rouge) en B18/B16/B14/B12 ; ponts à l'étain seul. Contrôles, fiche
+témoin dans `XH3`, rien d'autre relié (valeurs annoncées par l'utilisateur comme
+les attendus exacts) : R17↔R16 et R16↔R15 OL avant les fils ; témoin `−`/`D`/`+`
+vers noir/blanc/rouge 0 Ω ; blanc↔marron 0 Ω avec `J1`, OL sans ; rouge↔blanc,
+noir↔rouge, noir↔blanc OL ; cavités `−`/`D`/`+` de la fiche `CN3` vers
+noir/marron/rouge 0 Ω. Reste : Kapton et coque, puis le câble (§7).
+
 ### 8.5 Gaine
 
 1. **Avant** : contrôles a) à d) faits. Ruban Kapton sur toute la face
