@@ -54,7 +54,10 @@ et la fiche du panneau, et sort les quatre nœuds vers le câble de sortie.
 - **Fiche XH 3 broches** enfichée sur `CN3` ; **embase XH 3 broches** qui reçoit
   la fiche du panneau. Les contacts de la fiche sont insérés **dans le même ordre
   que ceux de la fiche du panneau** : noir `−`, blanc `D`, rouge `+` (sérigraphie
-  « - D + »), détrompeur du même côté.
+  « - D + »), détrompeur du même côté. Fiche retenue le 03/12 : moitié d'un câble
+  XH 3 broches en nappe (AWM 300 V, 80 °C, 26 AWG), aux fils tous gris : on les
+  repère au feutre `−`, `D`, `+` par leur cavité. Dans le schéma ci-dessous, les
+  couleurs côté carte désignent ces cavités.
 - **Pas de broches Dupont** dans les fiches du panneau et de `CN3` d'origine :
   leurs contacts XH se desserrent.
 - **`J1`** : barrette 2 broches au pas de 2,54 mm et un cavalier, entre `D_carte`
@@ -89,10 +92,13 @@ et la fiche du panneau, et sort les quatre nœuds vers le câble de sortie.
 **4 fils** (`−`, `+`, `D_panneau`, `D_carte`), conformes à la règle 5 :
 
 - fil d'au moins 300 V, UL1007 ou UL1015, 105 °C de préférence ;
-- glissé **sur toute sa longueur** dans une gaine équivalente à celle d'origine
-  (VW-1 600 V), ou dans deux épaisseurs de gaine thermorétractable (3 à 6 mm) ;
-- posé le long du cheminement choisi à l'étape 0, fixé au câble du panneau par
-  des colliers ; jamais serré contre les fils du moteur ni contre le connecteur
+- **deux isolations dans la hotte et au passage de sortie** : l'isolant du fil,
+  plus une seconde couche continue sur le faisceau (gaine VW-1 600 V, deux
+  épaisseurs de thermo, ou ruban Kapton en spirale à demi-recouvrement qui
+  dépasse de quelques centimètres de chaque côté du passage) ; **gaine tressée
+  sur toute la longueur** (SECURITE.md, règle 5, ajustée le 03/12) ;
+- posé le long du cheminement choisi à l'étape 0 (trou latéral de la hotte, avec
+  un passe-fil, puis le dessus du placard), fixé par des colliers ; jamais serré contre les fils du moteur ni contre le connecteur
   blanc ; pincé ni par le couvercle du boîtier, ni par le filtre ;
 - longueur : celle mesurée à l'étape 0, plus une marge ;
 - terminé, côté boîtier de mesure, par une **fiche XH 4 broches** précâblée :
@@ -107,7 +113,7 @@ Couleurs retenues (fil commandé le 27/09, noté dans `RECONNAISSANCE.md`) :
 |---|---|---|---|---|
 | 1 | `−` | noir | 1 | `TP−` |
 | 2 | `+` | rouge | 2 | `TP+` |
-| 3 | `D_panneau` | blanc | 3 | `TP_Dp` |
+| 3 | `D_panneau` | gris (au lieu de blanc, 03/12) | 3 | `TP_Dp` |
 | 4 | `D_carte` | marron | 4 | `TP_Dc` |
 
 ## 4. Boîtier de mesure
@@ -391,11 +397,12 @@ sur le boîtier ou sur la plaque d'essai.
 | Adaptateur | embase XH 3 broches, droite (entrée par le dessus) | 1 |
 | Adaptateur | barrette mâle 2 broches 2,54 mm et cavalier (`J1`) | 1 |
 | Adaptateur | coin de plaque à pastilles 5 × 7 cm, pastilles isolées : 8 × 7 trous, découpé | 1 |
-| Adaptateur | gaine thermorétractable d'environ 25 mm (2 × 4 cm), ruban Kapton, colle chaude, un collier | — |
-| Câble de sortie | fil UL1007 ou UL1015, au moins 300 V, 4 couleurs (noir, rouge, blanc, marron) | 4 × la longueur de l'étape 0 |
-| Câble de sortie | gaine VW-1, ou gaine thermorétractable de 3 à 6 mm (deux épaisseurs) | toute la longueur |
+| Adaptateur | coque imprimée (PETG ou ASA) sur Kapton, à défaut de gaine thermorétractable d'environ 25 mm (2 × 4 cm) ; ruban Kapton, colle chaude, un collier | — |
+| Câble de sortie | fil UL1007 ou UL1015, au moins 300 V, 4 couleurs (noir, rouge, gris, marron) | 4 × environ 2,80 m (2,50 m à l'étape 0, plus la marge) |
+| Câble de sortie | ruban Kapton à demi-recouvrement dans la hotte et au passage (ou gaine VW-1, ou thermo en deux épaisseurs) ; gaine tressée d'environ 10 mm | Kapton sur environ 50 cm ; tresse sur toute la longueur |
+| Câble de sortie | passe-fil imprimé (PETG ou ASA), au diamètre du passage dans la tôle | 1 |
 | Câble de sortie | colliers | selon le cheminement |
-| Câble de sortie | fiche XH 4 broches précâblée (fils sertis), côté boîtier de mesure ; gaine thermorétractable pour les soudures | 1 |
+| Câble de sortie | fiche XH 4 broches précâblée (moitié d'un câble XH 4 broches en nappe, essayée sur `X1` le 03/12), côté boîtier de mesure ; gaine thermorétractable de 3 mm pour les soudures | 1 |
 | Boîtier de mesure | plaque à pastilles 5 × 7 cm, 18 × 24 trous, pastilles isolées | 1 |
 | Boîtier de mesure | embase XH 4 broches (câble de sortie) | 1 |
 | Boîtier de mesure | picots (barrette mâle 2,54 mm) : `TP−`, `TP+`, `TP_Dp`, `TP_Dc` | 4 |
@@ -458,7 +465,7 @@ encore posé, fiche XH 4 br. du câble de sortie enfichée sur le boîtier de me
 | 5 | `TP_Dc` vers la broche `D` de la fiche ; `TP_Dp` vers la broche `D` de l'embase | 200 Ω | environ 0 Ω |
 | 6 | `J1` fermé : `TP_Dp` vers `TP_Dc` | 200 Ω | environ 0 Ω |
 | 7 | `J2` ouvert : `TP+` vers la broche `5V` des barrettes | le plus élevé | OL |
-| 8 | ordre des contacts de la fiche XH 3 br. identique à celui de la fiche du panneau (noir, blanc, rouge) | visuel | détrompeur du même côté |
+| 8 | ordre des contacts de la fiche XH 3 br. identique à celui de la fiche du panneau (`−`, `D`, `+`, repérés au feutre sur la nappe) | visuel | détrompeur du même côté |
 | 9 | fiche XH 4 br. du câble de sortie : contacts dans l'ordre `−`, `+`, `D_panneau`, `D_carte` (broches 1 à 4), comme l'embase du boîtier (§4) | visuel | détrompeur : elle n'entre que dans un sens |
 | 10 | fiche XH 4 br. retirée de l'embase : `TP−` vers la broche « − » de la fiche qui ira sur `CN3`, puis `TP_Dp` vers la broche `D` de l'embase de l'adaptateur | le plus élevé | OL : le boîtier est bien détaché ; remettre la fiche ensuite |
 

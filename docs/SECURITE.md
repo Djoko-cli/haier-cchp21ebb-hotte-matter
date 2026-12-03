@@ -41,9 +41,18 @@ anomalies : [RECONNAISSANCE.md](RECONNAISSANCE.md).
 5. **Câble de l'adaptateur :**
    - fil d'au moins 300 V (UL1007 ou UL1015, 105 °C de préférence) dans le corps
      de la hotte et au passage de sortie ;
-   - gainé **sur toute sa longueur** : gaine équivalente à celle d'origine
-     (VW-1 600 V), ou deux épaisseurs de gaine thermorétractable ;
-   - fixé au câble du panneau, jamais serré contre les fils du moteur ni contre
+   - **deux isolations dans le corps de la hotte et au passage de sortie** :
+     l'isolant du fil, plus une seconde couche continue sur le faisceau. Gaine
+     équivalente à celle d'origine (VW-1 600 V), deux épaisseurs de gaine
+     thermorétractable, ou **ruban Kapton en spirale à demi-recouvrement**
+     (chaque point couvert deux fois), qui dépasse de quelques centimètres de
+     chaque côté du passage (ajusté le 03/12 avec l'utilisateur) ;
+   - **protégé des frottements sur toute sa longueur** : gaine tressée, ou
+     l'une des gaines ci-dessus ; hors de la hotte, le fil 300 V sous tresse
+     suffit ;
+   - passage de la tôle muni d'un passe-fil (arête jamais nue) ;
+   - fixé par des colliers le long du cheminement de l'étape 0, jamais serré
+     contre les fils du moteur ni contre
      le connecteur blanc ;
    - pincé ni par le couvercle du boîtier, ni par le filtre.
 

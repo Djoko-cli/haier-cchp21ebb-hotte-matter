@@ -36,11 +36,11 @@ D'après [WIRING.md §11](WIRING.md#11-nomenclature) et les plans.
 | Pièce | Repère | Quantité | Remarque |
 |---|---|---|---|
 | coin de plaque à pastilles 5 × 7 cm (pastilles isolées) | — | 8 × 7 trous | découpé dans une seconde plaque (§8.3) |
-| fiche XH 3 broches, 3 fils sertis (noir, blanc, rouge) | `CN3` | 1 | va sur `CN3` ; au moins 6 cm de fil |
+| fiche XH 3 broches précâblée : moitié d'un câble XH 3 broches en nappe (AWM 300 V, 80 °C, 26 AWG) | `CN3` | 1 | va sur `CN3` ; au moins 6 cm de fil ; fils tous gris, repérés au feutre `−`, `D`, `+` par leur cavité. 80 °C au lieu des 105 °C préférés : accepté sur 6 cm (03/12) |
 | embase XH 3 broches **droite** (entrée par le dessus) | `XH3` | 1 | reçoit la fiche du panneau |
 | barrette mâle 2 broches 2,54 mm et cavalier | `J1` | 1 | cavalier fermé |
 | fil nu étamé, ou pattes de résistances coupées | — | 10 cm | ponts et fils nus |
-| gaine thermorétractable d'environ 25 mm | — | 2 × 4 cm | deux couches |
+| coque imprimée (PETG ou ASA), sur Kapton | — | 1 | remplace la gaine thermo d'environ 25 mm, absente (03/12) ; à dessiner |
 | ruban Kapton, colle chaude, un collier | — | — | gaine et arrêt de traction |
 | seconde fiche XH 3 broches, préparée comme la première | — | 1 | conseillée : contrôle d) si les fils de la première sont courts |
 
@@ -48,10 +48,12 @@ D'après [WIRING.md §11](WIRING.md#11-nomenclature) et les plans.
 
 | Pièce | Quantité | Remarque |
 |---|---|---|
-| fil UL1007 (ou UL1015), au moins 300 V : noir, rouge, blanc, marron | 4 × (longueur de l'étape 0 + marge) | 22 AWG, commandé le 27/09 |
-| gaine VW-1, ou gaine thermorétractable de 3 à 6 mm | toute la longueur, deux épaisseurs | règle 5 |
+| fil UL1007 (ou UL1015), au moins 300 V : noir, rouge, gris, marron | 4 × environ 2,80 m | 22 AWG, 5 m par couleur en main ; gris au lieu de blanc (03/12) |
+| ruban Kapton (en main) | environ 50 cm de faisceau, à demi-recouvrement | règle 5 : seconde isolation dans la hotte et au passage |
+| gaine tressée d'environ 10 mm, extensible (en main) | toute la longueur | protection contre les frottements |
+| passe-fil imprimé (PETG ou ASA) | 1 | au diamètre du passage dans la tôle ; à dessiner |
 | fiche XH 4 broches et 4 fils sertis | 1 | côté boîtier de mesure |
-| gaine thermorétractable fine (2 à 3 mm) | 4 × 2 cm | une par soudure de fil |
+| gaine thermorétractable de 3 mm (30 cm en main) | 4 × 2 cm | une par soudure de fil |
 | colliers | selon le cheminement | |
 
 ### Boîtier de mesure
@@ -483,18 +485,20 @@ plat pendant les mesures.
 |---|---|---|---|---|---|
 | 1 | `−` | noir | A2 | contact 1 | trou J1 → `TP−` |
 | 2 | `+` | rouge | G2 | contact 2 | I1 → `TP+` |
-| 3 | `D_panneau` | blanc | C2 | contact 3 | H1 → `TP_Dp` |
+| 3 | `D_panneau` | gris | C2 | contact 3 | H1 → `TP_Dp` |
 | 4 | `D_carte` | marron | E2 | contact 4 | G1 → `TP_Dc` |
 
 1. **Couper les 4 fils** à la longueur de l'étape 0 (ligne 6b), plus une marge.
-2. **Gainer sur toute la longueur** (règle 5), avant de souder les bouts :
-   gaine VW-1, ou deux épaisseurs de gaine thermorétractable (enfiler la
-   première, la rétracter, puis la seconde). Côté adaptateur, la gaine s'arrête
-   à 5 mm du bord de la plaque : celle de l'adaptateur la recouvre. Côté
-   boîtier, elle s'arrête juste avant les soudures de la fiche.
+2. **Isoler et gainer** (règle 5, ajustée le 03/12), avant de souder les bouts :
+   sur les 50 cm qui seront dans la hotte et au passage, enrouler le faisceau
+   des 4 fils de **Kapton en spirale, à demi-recouvrement** (chaque tour couvre
+   la moitié du précédent), en commençant à 5 mm du bord de l'adaptateur et en
+   dépassant de quelques centimètres après le passage de la tôle. Puis enfiler
+   la **gaine tressée** sur toute la longueur. Côté boîtier, elle s'arrête juste
+   avant les soudures de la fiche.
 3. **Repérer l'ordre de la fiche** : l'enficher sur `X1` (vide ou déjà
    garnie) et marquer au feutre la cavité qui tombe sur le trou J1 : c'est
-   celle du noir (`−`). Puis rouge (I1), blanc (H1), marron (G1). Contacts
+   celle du noir (`−`). Puis rouge (I1), gris (H1), marron (G1). Contacts
    livrés à part : les pousser dans cet ordre jusqu'au déclic, languette vers
    la fenêtre, et tirer doucement pour vérifier.
 4. **Bout boîtier** : enfiler 4 bouts de gaine fine, **avant de souder**.
@@ -525,18 +529,22 @@ plat pendant les mesures.
 
 | Pièce | Trous | Remarque |
 |---|---|---|
-| fils de la fiche `CN3` | `−` noir A1, `D` blanc (`D_carte`) E1, `+` rouge G1 | C1 reste **vide** : le blanc de `CN3` va en E1 |
-| fils du câble | 1 noir A2, 3 blanc (`D_panneau`) C2, 4 marron (`D_carte`) E2, 2 rouge G2 | |
+| fils de la fiche `CN3` | `−` A1, `D` (`D_carte`) E1, `+` G1 (fils gris de la nappe, repérés au feutre) | C1 reste **vide** : le `D` de `CN3` va en E1 |
+| fils du câble | 1 noir A2, 3 gris (`D_panneau`) C2, 4 marron (`D_carte`) E2, 2 rouge G2 | |
 | `J1` | C4 (`D_panneau`), D4 (`D_carte`) | cavalier fermé ; ne jamais ponter C4 et D4 |
 | `XH3` | `−` B7, `D` C7, `+` D7 | son corps couvre en partie les colonnes 6 et 8 : rien n'y est soudé |
 
 ### 8.2 Préparer la fiche `CN3` (le gabarit)
 
-1. Insérer les contacts sertis dans la fiche XH 3 broches **dans l'ordre de la
-   fiche du panneau** : noir `−`, blanc `D`, rouge `+`, détrompeur du même côté
-   (WIRING §2 ; contrôle 8, d'après la photo de `CN3` de l'étape 0).
-2. Lui laisser au moins 6 cm de fil : elle servira de gabarit pour `XH3`, puis
-   au contrôle d). Sinon, préparer une seconde fiche à l'identique.
+1. **Couper le câble XH 3 broches en nappe en son milieu** : on obtient deux
+   fiches précâblées, contacts déjà en place. L'une va sur `CN3`, l'autre
+   sert de seconde fiche pour le contrôle d). Chacune garde au moins 6 cm de
+   fil.
+2. **Repérer les cavités au feutre** (fils tous gris) : poser la fiche à côté
+   de celle du panneau, détrompeur du même côté. La cavité en face du fil noir
+   du panneau est `−`, celle du blanc est `D`, celle du rouge est `+`. Marquer
+   `−`, `D`, `+` sur les fils, à 1 cm de la fiche, sur les deux fiches
+   (WIRING §2 ; contrôle 8). Séparer les trois fils de la nappe sur 4 cm.
 
 ### 8.3 Découper le coin de plaque
 
@@ -557,11 +565,10 @@ plat pendant les mesures.
    côté de B7** (vers la rangée A). Marquer au feutre le côté du verrou.
    Retirer la fiche, souder `XH3`, corps plaqué.
 2. **`J1`** (C4-D4), cavalier fermé.
-3. **Les 3 fils de la fiche `CN3`**, colonne 1, entrés côté composants : noir
-   en A1, blanc en E1, rouge en G1.
-4. **Les 4 fils du câble**, colonne 2 : noir en A2, blanc en C2, marron en E2,
-   rouge en G2. Deux fils sont blancs : repérer au feutre, avant de souder,
-   celui de `CN3` (`D_carte`, E1) et celui du câble (`D_panneau`, C2).
+3. **Les 3 fils de la fiche `CN3`**, colonne 1, entrés côté composants : `−`
+   en A1, `D` en E1, `+` en G1 (repères au feutre).
+4. **Les 4 fils du câble**, colonne 2 : noir en A2, gris en C2, marron en E2,
+   rouge en G2.
 5. **Ponts et fils nus**, côté soudures, rangée par rangée :
 
    | Rangée | Nœud | Liaisons |
@@ -588,7 +595,9 @@ Fil noir en B7 : suivre ce plan. Fil noir en D7 : permuter les rangées A et G
    composants.
 2. **Arrêt de traction** : colle chaude sur les isolants, au bord gauche, côté
    composants, jamais sur une soudure nue.
-3. **Deux gaines** d'environ 25 mm, 4 cm chacune, l'une sur l'autre. Chacune
+3. **Sans gaine de 25 mm** (cas du 03/12) : la coque imprimée, posée sur le
+   Kapton, remplace les étapes 3 et 4 ; ses fenêtres laissent `J1` et la bouche
+   de `XH3` libres. Sinon : **deux gaines** d'environ 25 mm, 4 cm chacune, l'une sur l'autre. Chacune
    dépasse de 1 cm sur les fils. Elles se glissent par le côté de `XH3`.
    Rétracter la première avant de poser la seconde.
 4. **Fenêtres** : une fois chaque gaine rétractée, découper au cutter, lame
@@ -636,23 +645,24 @@ ouvert.
 
 | Ligne | Où poser les pointes | Attendu |
 |---|---|---|
-| 1 | fiche `CN3` noir → B7 ; blanc → C7 (`J1` fermé) ; rouge → D7 | environ 0 Ω chacune |
+| 1 | fiche `CN3` : fil `−` → B7 ; fil `D` → C7 (`J1` fermé) ; fil `+` → D7 | environ 0 Ω chacune |
 | 2 | B7, C7, D7 deux à deux | OL ; C7 / B7 (`D` / `−`) : 100 à 200 kΩ (étage d'écoute) |
-| 3 | `TP−` (M1 du boîtier) → contact noir de la fiche `CN3` | environ 0 Ω |
-| 4 | `TP+` (O4) → contact rouge | environ 0 Ω |
-| 5 | `TP_Dc` (C4) → contact blanc de la fiche `CN3` ; `TP_Dp` (H4) → C7 | environ 0 Ω |
+| 3 | `TP−` (M1 du boîtier) → contact `−` de la fiche `CN3` | environ 0 Ω |
+| 4 | `TP+` (O4) → contact `+` | environ 0 Ω |
+| 5 | `TP_Dc` (C4) → contact `D` de la fiche `CN3` ; `TP_Dp` (H4) → C7 | environ 0 Ω |
 | 6 | `J1` fermé : `TP_Dp` (H4) → `TP_Dc` (C4) | environ 0 Ω |
 | 7 | `J2` ouvert : `TP+` (O4) → I24 (broche 5V) | OL |
-| 8 | fiche `CN3` : noir, blanc, rouge, comme la fiche du panneau | visuel |
-| 9 | fiche XH 4 broches : noir sur le trou J1 de `X1`, puis rouge, blanc, marron | visuel |
-| 10 | fiche XH 4 broches retirée : `TP−` → contact noir de la fiche `CN3` ; `TP_Dp` → C7 | OL ; remettre la fiche |
+| 8 | fiche `CN3` : `−`, `D`, `+` (feutre), dans l'ordre de la fiche du panneau | visuel |
+| 9 | fiche XH 4 broches : noir sur le trou J1 de `X1`, puis rouge, gris, marron | visuel |
+| 10 | fiche XH 4 broches retirée : `TP−` → contact `−` de la fiche `CN3` ; `TP_Dp` → C7 | OL ; remettre la fiche |
 
 **Contrôles de l'adaptateur :**
 
-- a) `J1` ouvert : `TP_Dp` vers `TP_Dc` (ou C7 vers le contact blanc de la fiche
+- a) `J1` ouvert : `TP_Dp` vers `TP_Dc` (ou C7 vers le contact `D` de la fiche
   `CN3`) : **OL**. Puis `J1` fermé : environ 0.
-- b) `J1` ouvert : `TP_Dc` vers le contact blanc de la fiche `CN3` : environ 0 ;
-  `TP_Dp` vers C7 : environ 0. Sinon, les deux fils blancs sont intervertis.
+- b) `J1` ouvert : `TP_Dc` vers le contact `D` de la fiche `CN3` : environ 0 ;
+  `TP_Dp` vers C7 : environ 0. Sinon, le fil `D` de `CN3` et le gris du câble
+  sont intervertis.
 - c) Pas de court-circuit entre B7, C7 et D7 (à refaire après chaque retouche).
   Câble débranché du boîtier : OL partout. Câble enfiché : `−` / `+` et `D` /
   `+` : OL ; `D` / `−` : 100 à 200 kΩ ; 55 à 80 kΩ avec `R6` et `R7` en place
