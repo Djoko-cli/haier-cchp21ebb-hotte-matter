@@ -538,11 +538,16 @@ noms d'origine (rangées A à G, colonnes 1 à 8) ; **on soude d'après la colon
 
 Trous utilisés : `XH3` en G17 (`−`), G16 (`D`), G15 (`+`) ; `J1` en D16-D15 ;
 fiche `CN3` en A18 (`−`), A14 (`D`), A12 (`+`), A16 vide ; câble en B18 (noir),
-B16 (gris), B14 (marron), B12 (rouge). Ponts, côté soudures : rangée 18,
-A18-B18, fil nu B18 → G18, pont G18-G17 ; rangée 16, fil nu B16 → D16 → G16,
-soudé aux trois ; rangée 14, A14-B14, fil nu B14 → D14, pont D14-D15 ;
-rangée 12, A12-B12, un seul fil nu B12 → G12, plié en G12, qui monte la
-colonne G jusqu'à G15, sans étain en G13 ni G14.
+B16 (gris), B14 (marron), B12 (rouge) : ces repères sont ceux de la **face
+composants**.
+
+**La face soudures a ses propres lettres, en miroir** : A↔X, B↔W, D↔U, G↔R
+(les chiffres ne changent pas ; le trou A18 se lit X18 côté soudures). Ponts,
+côté soudures, avec les lettres de cette face : rangée 18, pont X18-W18, fil nu
+W18 → R18, pont R18-R17 ; rangée 16, fil nu W16 → U16 → R16, soudé aux trois ;
+rangée 14, pont X14-W14, fil nu W14 → U14, pont U14-U15 ; rangée 12, pont
+X12-W12, un seul fil nu W12 → R12, plié en R12, qui monte la colonne R jusqu'à
+R15, sans étain en R13 ni R14.
 
 - **Une rangée par nœud** : A pour `−`, C pour `D_panneau`, E pour `D_carte`, G
   pour `+`. Les rangées B, D et F, vides, les séparent.
