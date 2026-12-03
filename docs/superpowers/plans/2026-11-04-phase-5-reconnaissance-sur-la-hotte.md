@@ -14,9 +14,9 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 ### Tâche 2 : Étape 0 : photos, inventaire et cheminements
 
 - [x] Connectique de `CN3` : XH (28/09)
-- [ ] Longueurs relevées
-- [ ] Le panneau s'ouvre, ou il est résiné
-- [ ] Cheminement choisi, avec une photo
+- [x] Longueurs relevées (03/12)
+- [-] Le panneau s'ouvre, ou il est résiné : reporté à l'étape 6 (boîtier vissé, pas ouvert ; seulement si C devient nécessaire)
+- [ ] Cheminement choisi, avec une photo : choisi le 03/12 (trou latéral, dessus du placard) ; photo du trou à faire
 
 ### Tâche 3 : Étape 1 : test d'isolation
 

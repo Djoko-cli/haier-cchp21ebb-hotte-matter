@@ -150,9 +150,9 @@ lignes :** vitesse active, moteur arrêté (⏻ fixe), puis « marche ».
 
 ## Étape 0 : photos, inventaire et cheminements
 
-**Date :** 28/09/2026 (vidéos `IMG_9111` et `IMG_9112` de l'utilisateur, 15 h 19 et 15 h 22 ; lignes 1a à 4) ; lignes 5 et 6 : à faire.
+**Date :** 28/09/2026 (vidéos `IMG_9111` et `IMG_9112` de l'utilisateur, 15 h 19 et 15 h 22 ; lignes 1a à 4) ; lignes 5 et 6 : 03/12/2026 (photos et vidéos de l'utilisateur ; celles du dépôt recadrées, sans l'étiquette des relais, et sans métadonnées).
 
-**Conditions :** hotte débranchée depuis 5 min (débranchée à : ____).
+**Conditions :** hotte débranchée depuis 5 min (débranchée à : ____ ; heure non relevée le 03/12).
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
@@ -164,26 +164,27 @@ lignes :** vitesse active, moteur arrêté (⏻ fixe), puis « marche ».
 | 2b | pas de `CN3`, entre les broches extrêmes | règle ou pied à coulisse en plastique | 5,0 mm : JST XH ; 4,0 mm : JST PH | 28/09 : fiche du panneau au pied à coulisse, **8,32 mm** (mesure difficile : la fiche déborde des mâchoires sur la photo) ; embase `CN3` photographiée à côté d'une règle : **environ 10,2 mm** (19,7 px/mm sur la règle, 203 px pour l'embase). Fiches techniques JST, 3 broches : XH = fiche 9,8 mm, embase 9,9 mm ; PH = fiche 7,8 mm, embase 7,9 mm | **JST XH, pas de 2,5 mm** : deux mesures sur photo avec règle concordent, l'embase `CN3` (environ 10,2 mm) et la fiche du panneau posée près de la règle (corps d'environ 10,4 mm, 2e photo du 28/09). Le PH (7,8 à 7,9 mm) est exclu ; la mesure de 8,32 mm au pied à coulisse était fausse. Achats : XH 3P et 4P ; les PH 3P sont inutiles |
 | 3 | accès : comment retirer le filtre, où est le boîtier, comment s'ouvre son couvercle | — | | filtre : on tire la languette avant, il bascule vers le bas et se retire (`IMG_9112`) ; boîtier : plastique noir sous le moteur ; couvercle à charnière côté avant, clipsé côté moteur : on le tire vers soi, il bascule, sans outil (`IMG_9111`, 0 à 3 s) | accès sans outil, filtre retiré |
 | 4 | trajet des fils du condensateur et du connecteur blanc, par rapport à `CN3` et au passage de sortie | photo | | boîtier ouvert, avant toute manipulation (`etape0-fils.jpg`) : condensateur du moteur CBB61 5 µF 450 V à gauche, gros connecteur blanc du moteur en bas à droite, `CN3` en haut à droite de la carte ; les câbles sortent par la droite du boîtier | à revoir avec le cheminement (ligne 6a) |
-| 5a | câble du panneau : longueur libre | mètre | | | |
-| 5b | comment sa fiche peut sortir du boîtier ; ruban et colliers à refaire à l'identique | photo | | | placement de l'adaptateur (WIRING.md §2) |
-| 5c | connecteur intermédiaire sur le câble du panneau ? | visuel | | | |
-| 5d | le panneau se démonte-t-il, sans forcer ? Si oui, référence de la puce tactile | visuel | | | décide si C est possible |
-| 6a | cheminement possible du câble de sortie jusqu'au boîtier de mesure | photo | par exemple le long du câble du panneau vers l'avant, ou au bord du filtre sans pincement | | |
-| 6b | longueur nécessaire du câble de sortie | mètre | | | |
-| 6c | emplacement du boîtier de mesure | — | à côté de la hotte, visible, hors de l'aplomb de la plaque de cuisson | | 28/09 : l'utilisateur confirme le boîtier de mesure **provisoire, dehors**, le temps de la reconnaissance ; le module final ira dans le boîtier électronique de la hotte, en boîtier imprimé 3D (sous-projet 2) |
+| 5a | câble du panneau : longueur libre | mètre |  | **8 cm** de la fiche (sur `CN3`) au colson de sortie du boîtier ; le tube qui enveloppe le câble coulisse un peu dans le colson |  |
+| 5b | comment sa fiche peut sortir du boîtier ; ruban et colliers à refaire à l'identique | photo |  | `etape0-cable.jpg` : le câble du panneau (gaine noire « 105 °C VW-1 ») descend de `CN3` dans un tube noir souple, rejoint le faisceau (fils `12V_LED`, moteur) et sort au coin bas droit du boîtier, serré par un colson blanc. La fiche ne sort qu'en défaisant ce colson ; l'utilisateur en a d'avance pour le refaire | placement de l'adaptateur (WIRING.md §2) : à la sortie du boîtier, colson refait, ou sur le connecteur intermédiaire (5c). À trancher à la tâche 4 |
+| 5c | connecteur intermédiaire sur le câble du panneau ? | visuel |  | **oui**, hors du boîtier électronique (`etape0-jst-sm.jpg`) : 3 voies, boîtier noir à verrou ; 5,6 mm entre les flancs extérieurs des broches extrêmes du mâle, soit un pas de 2,5 mm : **JST SM** très probablement. Femelle côté panneau : noir, blanc, rouge ; mâle : l'inverse ; blanc au milieu, comme `D` sur `CN3` (à confirmer au multimètre) | option pour la tâche 4 : adaptateur JST SM mâle-femelle intercalé ici, sans ouvrir le boîtier électronique ni toucher à `CN3` |
+| 5d | le panneau se démonte-t-il, sans forcer ? Si oui, référence de la puce tactile | visuel |  | module en boîtier plastique gris foncé, vissé sur une équerre en tôle (une grosse vis à rondelle, deux petites vis) ; le câble y entre sous gaine tressée, sans connecteur ; **pas ouvert** | C non tranchée : l'ouverture attend l'étape 6, seulement si C devient nécessaire (démonter la carte tactile risque de changer sa distance à la vitre) |
+| 6a | cheminement possible du câble de sortie jusqu'au boîtier de mesure | photo | par exemple le long du câble du panneau vers l'avant, ou au bord du filtre sans pincement | par un trou déjà percé dans la paroi latérale de la hotte, à côté du boîtier électronique (il passe le câble d'alimentation des rubans LED), puis jusqu'au dessus du placard voisin. Photo du trou vu de l'intérieur : à faire (passe-fil ?). Écarté : une descente en diagonale sur la crédence, au-dessus du foyer arrière droit d'une plaque au gaz |  |
+| 6b | longueur nécessaire du câble de sortie | mètre |  | **1 m** environ du colson au dessus du placard ; **1,50 m** de plus pour descendre le boîtier sur le plan de travail, le long du flanc du placard ; soit **2,50 m** mesurés, marge en plus à la fabrication |  |
+| 6c | emplacement du boîtier de mesure | — | à côté de la hotte, visible, hors de l'aplomb de la plaque de cuisson | 03/12 : **dessus du placard voisin**, hors de l'aplomb de la plaque mais caché (choix de l'utilisateur, boîtier provisoire) ; **posé sur le plan de travail**, à droite de la plaque, pour les séances au multimètre (étape 3) et à l'analyseur (étape 5b). RSSI Wi-Fi de la sonde à relever à cet endroit avant l'étape 5 | 28/09 : l'utilisateur confirme le boîtier de mesure **provisoire, dehors**, le temps de la reconnaissance ; le module final ira dans le boîtier électronique de la hotte, en boîtier imprimé 3D (sous-projet 2) |
 
 **Photos :**
 - [x] Photo IC2, IC3, IC4 (macro) : `docs/photos/etape0-ic.jpg` (image de la vidéo `IMG_9111`, 37 s ; on y voit aussi `CN3`)
 - [x] Photo relais : `docs/photos/etape0-relais.jpg` (`IMG_9111`, 10,5 s : vue d'ensemble de la carte)
-- [ ] Photo `CN3` de près : `docs/photos/etape0-cn3.jpg`
+- [x] Photo `CN3` de près : `docs/photos/etape0-cn3.jpg` (03/12)
+- [x] Photo du connecteur intermédiaire : `docs/photos/etape0-jst-sm.jpg` (03/12)
 - [x] Photo fils du condensateur et connecteur blanc, avant toute manipulation : `docs/photos/etape0-fils.jpg` (`IMG_9111`, 3,1 s)
-- [ ] Photo câble du panneau, sa sortie, ruban et colliers : `docs/photos/etape0-cable.jpg`
-- [ ] Photo cheminement choisi et emplacement du boîtier de mesure : `docs/photos/etape0-cheminement.jpg`
+- [x] Photo câble du panneau, sa sortie, ruban et colliers : `docs/photos/etape0-cable.jpg` (03/12)
+- [ ] Photo cheminement choisi et emplacement du boîtier de mesure : `docs/photos/etape0-cheminement.jpg` (le trou latéral vu de l'intérieur : à faire)
 
 **Sortie :**
-- [ ] le pas de `CN3` et les longueurs sont connus : connectique ☒ XH (28/09) ☐ PH ; longueurs : à relever ;
-- [ ] on sait si le panneau s'ouvre : ☐ oui (C possible) ☐ non, ou résiné ;
-- [ ] le cheminement est choisi, avec une photo.
+- [x] le pas de `CN3` et les longueurs sont connus : connectique ☒ XH (28/09) ☐ PH ; longueurs : 03/12 (5a, 6b) ; connecteur intermédiaire JST SM (5c) ;
+- [-] on sait si le panneau s'ouvre : ☐ oui (C possible) ☐ non, ou résiné. **Reporté à l'étape 6** (03/12) : boîtier vissé, pas ouvert, ouvert seulement si C devient nécessaire ;
+- [ ] le cheminement est choisi, avec une photo : choisi le 03/12 (6a), photo du trou latéral à faire.
 
 ## Étape 1 : test d'isolation
 
