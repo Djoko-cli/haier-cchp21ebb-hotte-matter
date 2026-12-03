@@ -64,7 +64,9 @@ et la fiche du panneau, et sort les quatre nœuds vers le câble de sortie.
   et `D_panneau`. **Fermé par défaut** ; ouvert seulement pour la mesure du
   pull-up (étape 2b) et pour l'architecture B.
 - **Placement :** `J1` doit rester accessible filtre retiré, **sans ouvrir le
-  boîtier** électronique (étape 2b). Si la fiche du panneau peut sortir du boîtier
+  boîtier** électronique (étape 2b). Avec la coque imprimée (03/12), le cavalier se
+  remet par sa fenêtre mais ne se retire qu'en déclipsant le couvercle de la coque,
+  hotte débranchée : choix de l'utilisateur, une ou deux fois en tout. Si la fiche du panneau peut sortir du boîtier
   (étape 0), la plaque se place juste à la sortie, et une fiche précâblée courte
   va jusqu'à `CN3`.
 

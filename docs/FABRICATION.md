@@ -638,6 +638,14 @@ coupés (supposées) : imprimer d'abord `piece="essai"`, une plaque de 1 mm avec
 le contour et les deux fenêtres, et la poser sur l'adaptateur avant le bac et le
 couvercle.
 
+**Coque imprimée et validée le 03/12 :** la carte se cale dans le bac (le Kapton
+fait la cale), le couvercle descend sans pincer les 7 fils, les clips tiennent
+et se déclipsent en tirant, la fiche témoin s'enfiche dans `XH3` jusqu'au clic du
+verrou. Le cavalier de `J1` se remet par sa fenêtre mais ne se retire qu'en ôtant
+le couvercle (accepté : étape 2b seulement). Réglages retenus : clips en
+bourrelet et lèvre à 45°, quatre poteaux hors de l'étain remonté, côté gauche
+ouvert jusqu'au toit.
+
 1. **Avant** : contrôles a) à d) faits. Ruban Kapton sur toute la face
    soudures. Un cordon de colle chaude autour du pied de `XH3`, côté
    composants.
