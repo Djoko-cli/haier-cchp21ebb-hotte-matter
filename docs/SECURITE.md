@@ -50,7 +50,11 @@ anomalies : [RECONNAISSANCE.md](RECONNAISSANCE.md).
    - **protégé des frottements sur toute sa longueur** : gaine tressée, ou
      l'une des gaines ci-dessus ; hors de la hotte, le fil 300 V sous tresse
      suffit ;
-   - passage de la tôle muni d'un passe-fil (arête jamais nue) ;
+   - passage de la tôle : passe-fil ; ou, faute de place, quelques tours de
+     Kapton en plus sur le faisceau au passage, tresse arrêtée à 2 cm du trou,
+     et un colson de chaque côté de la tôle qui immobilise le faisceau contre
+     le câble voisin (03/12 : trou latéral de 8,75 mm, câble LED de 4,75 mm,
+     essai à blanc d'une bande de 4 fils à plat sous Kapton : passe sans forcer) ;
    - fixé par des colliers le long du cheminement de l'étape 0, jamais serré
      contre les fils du moteur ni contre
      le connecteur blanc ;

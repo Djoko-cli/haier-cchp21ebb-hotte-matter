@@ -97,8 +97,10 @@ et la fiche du panneau, et sort les quatre nœuds vers le câble de sortie.
   épaisseurs de thermo, ou ruban Kapton en spirale à demi-recouvrement qui
   dépasse de quelques centimètres de chaque côté du passage) ; **gaine tressée
   sur toute la longueur** (SECURITE.md, règle 5, ajustée le 03/12) ;
-- posé le long du cheminement choisi à l'étape 0 (trou latéral de la hotte, avec
-  un passe-fil, puis le dessus du placard), fixé par des colliers ; jamais serré contre les fils du moteur ni contre le connecteur
+- posé le long du cheminement choisi à l'étape 0 (trou latéral de la hotte, puis
+  le dessus du placard), fixé par des colliers. Au trou, pas de place pour un
+  passe-fil : faisceau à plat, quelques tours de Kapton en plus, tresse arrêtée
+  à 2 cm, un colson de chaque côté de la tôle (règle 5) ; jamais serré contre les fils du moteur ni contre le connecteur
   blanc ; pincé ni par le couvercle du boîtier, ni par le filtre ;
 - longueur : celle mesurée à l'étape 0, plus une marge ;
 - terminé, côté boîtier de mesure, par une **fiche XH 4 broches** précâblée :
@@ -400,7 +402,6 @@ sur le boîtier ou sur la plaque d'essai.
 | Adaptateur | coque imprimée (PETG ou ASA) sur Kapton, à défaut de gaine thermorétractable d'environ 25 mm (2 × 4 cm) ; ruban Kapton, colle chaude, un collier | — |
 | Câble de sortie | fil UL1007 ou UL1015, au moins 300 V, 4 couleurs (noir, rouge, gris, marron) | 4 × environ 2,80 m (2,50 m à l'étape 0, plus la marge) |
 | Câble de sortie | ruban Kapton à demi-recouvrement dans la hotte et au passage (ou gaine VW-1, ou thermo en deux épaisseurs) ; gaine tressée d'environ 10 mm | Kapton sur environ 50 cm ; tresse sur toute la longueur |
-| Câble de sortie | passe-fil imprimé (PETG ou ASA), au diamètre du passage dans la tôle | 1 |
 | Câble de sortie | colliers | selon le cheminement |
 | Câble de sortie | fiche XH 4 broches précâblée (moitié d'un câble XH 4 broches en nappe, essayée sur `X1` le 03/12), côté boîtier de mesure ; gaine thermorétractable de 3 mm pour les soudures | 1 |
 | Boîtier de mesure | plaque à pastilles 5 × 7 cm, 18 × 24 trous, pastilles isolées | 1 |

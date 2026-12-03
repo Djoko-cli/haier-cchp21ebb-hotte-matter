@@ -16,7 +16,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 - [x] Connectique de `CN3` : XH (28/09)
 - [x] Longueurs relevées (03/12)
 - [-] Le panneau s'ouvre, ou il est résiné : reporté à l'étape 6 (boîtier vissé, pas ouvert ; seulement si C devient nécessaire)
-- [x] Cheminement choisi, avec une photo (03/12) : trou latéral, à agrandir ou doubler avec passe-fil à la tâche 4 ; boîtier de mesure sur le placard
+- [x] Cheminement choisi, avec une photo (03/12) : trou latéral existant, sans agrandissement (essai à blanc du 03/12) ; boîtier de mesure sur le placard
 
 ### Tâche 3 : Étape 1 : test d'isolation
 
@@ -24,7 +24,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 4 : Câble de sortie et adaptateur (FABRICATION §7, §8 et §9.1)
 
-- [ ] Câble de sortie (2,50 m mesurés à l'étape 0, plus la marge ; passage latéral avec passe-fil)
+- [ ] Câble de sortie (2,50 m mesurés à l'étape 0, plus la marge ; Kapton dans la hotte, tresse partout, faisceau à plat au trou latéral)
 - [ ] Adaptateur
 - [ ] Contrôles avant la première mise sous tension (WIRING §12, lignes 1 à 10)
 

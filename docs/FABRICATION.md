@@ -51,7 +51,6 @@ D'après [WIRING.md §11](WIRING.md#11-nomenclature) et les plans.
 | fil UL1007 (ou UL1015), au moins 300 V : noir, rouge, gris, marron | 4 × environ 2,80 m | 22 AWG, 5 m par couleur en main ; gris au lieu de blanc (03/12) |
 | ruban Kapton (en main) | environ 50 cm de faisceau, à demi-recouvrement | règle 5 : seconde isolation dans la hotte et au passage |
 | gaine tressée d'environ 10 mm, extensible (en main) | toute la longueur | protection contre les frottements |
-| passe-fil imprimé (PETG ou ASA) | 1 | au diamètre du passage dans la tôle ; à dessiner |
 | fiche XH 4 broches et 4 fils sertis | 1 | côté boîtier de mesure |
 | gaine thermorétractable de 3 mm (30 cm en main) | 4 × 2 cm | une par soudure de fil |
 | colliers | selon le cheminement | |
@@ -509,7 +508,10 @@ plat pendant les mesures.
 5. **Bout adaptateur** : 3 mm dénudés et étamés ; soudés au §8.4.
 6. Contrôle 9 de WIRING §12 (visuel), puis lignes 3 à 5 (§9.1).
 7. **Pose** : le long du cheminement de l'étape 0, fixé par des colliers, ni
-   pincé ni serré contre les fils du moteur (règle 5).
+   pincé ni serré contre les fils du moteur (règle 5). Au trou latéral : les 4
+   fils **à plat**, quelques tours de Kapton en plus sur 3 cm, tresse arrêtée à
+   2 cm de chaque côté, et un colson de chaque côté de la tôle qui serre le
+   faisceau au câble des rubans LED.
 
 ## 8. Adaptateur
 
