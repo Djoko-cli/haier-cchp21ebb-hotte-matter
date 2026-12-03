@@ -51,6 +51,12 @@ h_int = h_xh + 0.4;     // dessous de la carte -> dessous du toit
 jupe_bas = -vide - fond; // la jupe descend jusqu'au bas du bac (affleurante)
 fil_h = 4.0;            // hauteur de l'encoche des fils au-dessus de la carte
 fil_y = [1.0, H - 1.0]; // encoche des fils, cote gauche
+// Poteaux sous le toit (03/12 : la carte basculait sur son rebord) : ils appuient sur le dessus
+// de la carte, couvercle ferme, a des endroits libres (pastilles inutilisees, marge du bord haut).
+poteau_d = 2.4;
+// Jamais sur une pastille de pont (rangees 18, 16, 14, 12 : l'etain peut remonter cote composants) :
+// deux dans la marge du bord haut, deux sur la rangee 13 (libre), loin de XH3 et de la fenetre de J1.
+poteaux = [[16.0, H - 1.8], [X(7) + 0.4, H - 1.8], [X(4), Y(13)], [X(7), Y(13)]];
 
 // --- clips (milieu des deux grands cotes, en y = 0 et y = H) ---
 // 03/12 : premier essai mal imprime (bosse et trou de 0,5 a 0,8 mm, bande de 0,85 mm sous le
@@ -109,6 +115,8 @@ module couvercle() {
   for (s = [0, 1])                                                     // levres des languettes
     prisme(L / 2 - clip_l / 2, L / 2 + clip_l / 2, s == 0 ? yo0 - jeu_c : yo1 + jeu_c,
            s == 0 ? 1 : -1, levre_z0);
+  for (pt = poteaux)                                                   // poteaux : tiennent la carte a plat
+    translate([pt[0], pt[1], e]) cylinder(d = poteau_d, h = h_int - e + 0.01);
 }
 
 module essai() {                                   // plaque fine : contour de la carte et fenetres
