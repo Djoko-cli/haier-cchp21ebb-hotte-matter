@@ -632,6 +632,12 @@ noir/marron/rouge 0 Ω. Reste : Kapton et coque, puis le câble (§7).
 
 ### 8.5 Gaine
 
+**Coque retenue le 03/12 (choix B) :** bac à rebord et couvercle clipsé, en PETG,
+`cao/coque-adaptateur.scad`. Positions des fenêtres calculées depuis les bords
+coupés (supposées) : imprimer d'abord `piece="essai"`, une plaque de 1 mm avec
+le contour et les deux fenêtres, et la poser sur l'adaptateur avant le bac et le
+couvercle.
+
 1. **Avant** : contrôles a) à d) faits. Ruban Kapton sur toute la face
    soudures. Un cordon de colle chaude autour du pied de `XH3`, côté
    composants.
