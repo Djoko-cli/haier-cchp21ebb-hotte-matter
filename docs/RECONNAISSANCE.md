@@ -408,22 +408,22 @@ moyenner : l'analyseur (étapes 5 et 5b) dira la forme des trames.
 
 ### 3c. Test du pull-up
 
-**Date :**
+**Date :** 04/12/2026 (résistance de 47 kΩ posée par fils à pinces ; `J1` fermé : `D_panneau` et `D_carte` reliés)
 
 **Conditions :** hotte débranchée pour poser 47 kΩ entre `TP_Dp` et `TP−` sur le
 boîtier de mesure ; branchée pour la lecture ; débranchée pour la retirer.
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | `D` au repos, sans la résistance (ligne 8 de 3b) | 20 V continu | | | |
-| 2 | `D` au repos, avec 47 kΩ entre `TP_Dp` et `TP−` | 20 V continu | sur 5 V : chute d'environ 0,45 V (pull-up d'environ 4,7 kΩ) ; environ 0,9 V (pull-up d'environ 10 kΩ) ; aucune chute (push-pull, ou pull-up très fort) | | |
-| 3 | chute = ligne 1 − ligne 2 ; pull-up estimé ≈ 47 kΩ × chute / ligne 2 | — | | | |
+| 1 | `D` au repos, sans la résistance (ligne 8 de 3b) | 20 V continu | | fluctue de 4,28 à 4,84 V (moyenne de l'afficheur, `D` jamais immobile) | |
+| 2 | `D` au repos, avec 47 kΩ entre `TP_Dp` et `TP−` | 20 V continu | sur 5 V : chute d'environ 0,45 V (pull-up d'environ 4,7 kΩ) ; environ 0,9 V (pull-up d'environ 10 kΩ) ; aucune chute (push-pull, ou pull-up très fort) | fluctue de 4,28 à 4,774 V ; appuis très rapides et répétés sur « lumière » : jusqu'à 3,1 V | |
+| 3 | chute = ligne 1 − ligne 2 ; pull-up estimé ≈ 47 kΩ × chute / ligne 2 | — | | chute du haut de la plage : environ 0,07 V, bien moins que 0,45 V : **`D` poussé activement vers le haut (push-pull), ou pull-up très fort (2 kΩ au plus)** ; cohérent avec 2b (aucun pull-up visible hors tension) | |
 | 4 | résistance retirée, hotte débranchée | visuel | | | |
 
 **Sortie :**
-- [ ] `+` connu : ____ V ; ☐ étape 4 possible (`+` ≈ 5 V) ☐ étape 4 sautée (`+` ≈ 12 V) ;
-- [ ] repos connu : ☐ haut ☐ bas ;
-- [ ] première idée du trafic : ____.
+- [x] `+` connu : 4,99 V ; ☒ étape 4 possible (`+` ≈ 5 V) ☐ étape 4 sautée (`+` ≈ 12 V) ;
+- [x] repos connu : ☒ haut ☐ bas ;
+- [x] première idée du trafic : continu même au repos (3 à 14 % du temps à l'état bas), plus dense à chaque appui (20 à 26 %, jusqu'à 37 % en appuis rapides) ; `D` tenu haut activement (3c).
 
 ## Étape 4 : panneau seul, hotte débranchée
 
