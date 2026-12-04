@@ -482,10 +482,10 @@ plat pendant les mesures.
 
 | Fil | Nœud | Couleur | Adaptateur | Fiche XH 4 br. | Boîtier (`X1`) |
 |---|---|---|---|---|---|
-| 1 | `−` | noir | A2 | contact 1 | trou J1 → `TP−` |
-| 2 | `+` | rouge | G2 | contact 2 | I1 → `TP+` |
-| 3 | `D_panneau` | blanc | C2 | contact 3 | H1 → `TP_Dp` |
-| 4 | `D_carte` | marron | E2 | contact 4 | G1 → `TP_Dc` |
+| 1 | `−` | noir | A2 | contact 1 | A09 (plan : trou J1) → `TP−` |
+| 2 | `+` | rouge | G2 | contact 2 | A10 (plan : I1) → `TP+` |
+| 3 | `D_panneau` | blanc | C2 | contact 3 | A11 (plan : H1) → `TP_Dp` |
+| 4 | `D_carte` | marron | E2 | contact 4 | A12 (plan : G1) → `TP_Dc` |
 
 1. **Couper les 4 fils** à la longueur de l'étape 0 (ligne 6b), plus une marge.
 2. **Isoler et gainer** (règle 5, ajustée le 03/12), avant de souder le bout
@@ -497,16 +497,18 @@ plat pendant les mesures.
    bout boîtier, le plus court d'abord : coque → 13 cm, puis 17 cm → 2 cm avant
    les soudures de la fiche. Bouts de tresse coupés à chaud et tenus par deux
    tours de Kapton.
-3. **Repérer l'ordre de la fiche** : l'enficher sur `X1` (vide ou déjà
-   garnie) et marquer au feutre la cavité qui tombe sur le trou J1 : c'est
-   celle du noir (`−`). Puis rouge (I1), blanc (H1), marron (G1). Contacts
-   livrés à part : les pousser dans cet ordre jusqu'au déclic, languette vers
-   la fenêtre, et tirer doucement pour vérifier.
-4. **Bout boîtier** : enfiler 4 bouts de gaine fine, **avant de souder**.
-   Souder chaque fil de la fiche au fil du câble qui va à sa cavité : 8 mm
-   dénudés, bouts torsadés ensemble, étamés, torsade rabattue le long du fil.
-   Décaler les 4 soudures de 1 cm les unes des autres : le faisceau reste fin.
-   Glisser chaque gaine sur sa soudure et la rétracter.
+3. **Repérer l'ordre de la fiche** (fiche XH 4 broches précâblée : moitié d'un
+   câble en nappe) : l'enficher sur `X1`, verrou du bon côté, et marquer au
+   feutre chaque fil de la nappe d'après la broche de `X1` où tombe sa cavité,
+   en repères imprimés côté composants : A09 `−` (noir), A10 `+` (rouge), A11
+   `Dp` (blanc), A12 `Dc` (marron). Retirer la fiche.
+4. **Bout boîtier** : décaler les 4 soudures de 1 cm pour que le faisceau reste
+   fin. Côté câble, raccourcir le rouge de 1 cm, le blanc de 2, le marron de 3 ;
+   côté fiche, faire l'inverse (noir le plus court), pour que les 4 fils
+   finissent à la même longueur. 8 mm dénudés de chaque côté. Enfiler 4 bouts
+   de gaine de 3 mm (2 cm) sur les fils du câble, **avant de souder**. Bouts
+   torsadés ensemble, étamés, torsade rabattue le long du fil. Glisser chaque
+   gaine sur sa soudure et la rétracter.
 5. **Bout adaptateur** : 3 mm dénudés et étamés ; soudés au §8.4.
 6. Contrôle 9 de WIRING §12 (visuel), puis lignes 3 à 5 (§9.1).
 7. **Pose** : le long du cheminement de l'étape 0, fixé par des colliers, ni
