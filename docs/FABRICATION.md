@@ -493,10 +493,16 @@ plat pendant les mesures.
    Repères au feutre depuis le bord de la coque : 13, 15 (trou), 17 et 20 cm.
    **Kapton en spirale, à demi-recouvrement** (chaque tour couvre la moitié du
    précédent), les 4 fils à plat, de 5 mm à 20 cm ; 3 ou 4 tours de plus de
-   13,5 à 16,5 cm. Puis la **gaine tressée en deux morceaux**, enfilés par le
-   bout boîtier, le plus court d'abord : coque → 13 cm, puis 17 cm → 2 cm avant
-   les soudures de la fiche. Bouts de tresse coupés à chaud et tenus par deux
-   tours de Kapton.
+   13,5 à 16,5 cm. Puis la **gaine tressée en deux morceaux** : la courte, de
+   la coque à 13 cm, enfilée par le bout boîtier ; la longue (17 cm → 2 cm avant
+   les soudures de la fiche) seulement après le passage du trou (ci-dessous).
+   Bouts de tresse coupés à chaud et tenus par deux tours de Kapton.
+   **Passer le trou avant la tresse longue et la fiche** : ni la fiche XH
+   4 broches (12,4 × 5,75 mm) ni la tresse longue ne passent à côté du câble des
+   rubans LED (trou de 8,75 mm, câble de 4,75 mm). Hotte débranchée, glisser le
+   bout boîtier nu dans le trou, de l'intérieur vers l'extérieur, jusqu'au
+   repère de 15 cm ; puis enfiler la tresse longue, et souder la fiche sur
+   place (étapes 3 et 4), câble déjà passé.
 3. **Repérer l'ordre de la fiche** (fiche XH 4 broches précâblée : moitié d'un
    câble en nappe) : l'enficher sur `X1`, verrou du bon côté, et marquer au
    feutre chaque fil de la nappe d'après la broche de `X1` où tombe sa cavité,
