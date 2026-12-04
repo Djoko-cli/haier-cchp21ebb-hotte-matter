@@ -45,7 +45,7 @@ débrancher pour poser le montage.
 | Date | Avant quel montage | Lumière éteinte par T ? | Décision |
 |---|---|---|---|
 | 04/12/2026 | adaptateur (première mise sous tension : étape 2c) | oui | conforme : la hotte est derrière le différentiel 30 mA type A de la rangée du haut ; réarmé, hotte débranchée pour la pose |
-| | fuite en charge (étape 3a) | | |
+| 04/12/2026 | fuite en charge (étape 3a) | oui (annoncé par l'utilisateur) | conforme |
 | | sonde (étape 5) | | |
 | | analyseur (étape 5b) | | |
 | | étage d'injection (étape 7) | | |
@@ -208,7 +208,7 @@ la broche de `CN3` ; aucune partie métallique des pointes touchée.
 | a4 | `D` vers broches reliées | idem | OL | OL (MΩ) | isolé |
 | a5 | broches reliées vers `+` | idem | OL | OL (MΩ) | isolé |
 | a6 | `+` vers broches reliées | idem | OL | OL (MΩ) | isolé |
-| b | contact de terre de la fiche vers `CN3 −` | le plus élevé | OL : secondaire flottant ; environ 0 Ω : relié à la terre (pas un défaut, on le note) | 0 Ω : **le `−` de `CN3` est relié à la terre** | noté : pas un défaut |
+| b | contact de terre de la fiche vers `CN3 −` | le plus élevé | OL : secondaire flottant ; environ 0 Ω : relié à la terre (pas un défaut, on le note) | 28/09 : 0 Ω (« le `−` de `CN3` est relié à la terre ») ; **démenti le 04/12** : `TP−` ↔ contact de terre de la fiche **OL**, chaîne vérifiée (`TP−` ↔ `TP+` 2,6/9,5 kΩ, donc `TP−` relié à la carte ; vis de terre ↔ contact de terre 0 Ω). **Le `−` est flottant** (secondaire isolé, condensateurs Y) ; cause de la lecture du 28/09 inconnue (aiguille au contact d'un métal ?) | flottant : cas normal, pas un défaut ; fuite mesurée en 3a |
 | c0 | cordons court-circuités | 200 Ω | valeur à soustraire | 0 après quelques instants (calibre automatique) | rien à soustraire à cette résolution |
 | c | contact de terre de la fiche vers la vis de terre de la carcasse (ou une vis nue) | 200 Ω | moins de 1 Ω, après soustraction | vers le point de masse prévu dans la hotte : fluctue un instant, puis 0 | moins de 1 Ω : liaison de terre bonne |
 
@@ -348,7 +348,7 @@ l'afficheur et toucher les touches du panneau.
 
 Procédure pas à pas : [SECURITE.md](SECURITE.md), « Procédure : étape 3a ».
 
-**Date :**
+**Date :** 04/12/2026 (différentiel testé juste avant ; boîtier sur le plan de travail, SuperMini retirée ; résistance mesurée 9,99 kΩ)
 
 **Conditions :** fiche XH 4 br. du câble de sortie enfichée sur le boîtier ; COM
 sur `TP−`, l'autre pince sur la vis de terre de la carcasse, résistance de
@@ -356,7 +356,7 @@ sur `TP−`, l'autre pince sur la vis de terre de la carcasse, résistance de
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | tension aux bornes de 10 kΩ / 2 W, lue dans les 5 s après le branchement | tension alternative | 3 V au plus, soit 0,3 mA au plus | ____ V, soit ____ mA (tension / 10 kΩ) | au-delà de 5 V (0,5 mA), ou différentiel déclenché : **ARRÊT** ; entre 3 et 5 V : on le note, et on en rediscute avant de relier un Mac ou l'analyseur |
+| 1 | tension aux bornes de 10 kΩ / 2 W, lue dans les 5 s après le branchement | tension alternative | 3 V au plus, soit 0,3 mA au plus | témoin hotte débranchée : 0 V ; hotte branchée, au repos : **1,2 V, soit 0,12 mA** | au-delà de 5 V (0,5 mA), ou différentiel déclenché : **ARRÊT** ; entre 3 et 5 V : on le note, et on en rediscute avant de relier un Mac ou l'analyseur ; **04/12 : conforme (0,12 mA)** |
 
 ### 3b. Tensions
 

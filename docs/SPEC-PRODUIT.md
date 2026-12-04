@@ -230,8 +230,13 @@ Autres faits :
   panneau se débranche ; une goutte de colle à la sortie des fils.
 - **`CN1` = `12V_LED`**, sortie commutée. **`CN2` « - + »** libre, fonction
   inconnue.
-- **Le `−` de `CN3` est relié à la terre** (0 Ω), la carcasse aussi (moins de
-  1 Ω). Conséquence : le `+` contre la carcasse est un court-circuit franc.
+- **Le `−` de `CN3` est flottant** (mesuré le 04/12/2026 : `TP−` ↔ terre OL ;
+  le « 0 Ω » de l'étape 1 du 28/09 était faux). La carcasse est à la terre
+  (moins de 1 Ω). Fuite du secondaire vers la terre, en charge sur 10 kΩ :
+  0,12 mA (étape 3a). Conséquence : un `+` contre la carcasse n'est **pas** un
+  court-circuit franc ; il relierait le secondaire à la terre sans rien faire
+  déclencher. **À revoir** dans cette spec : tout ce qui s'appuyait sur le `−`
+  relié à la terre (contrôle de fermeture du §6.7, ligne (b)).
 - **Accès sans outil :** filtre à languette, puis boîtier électronique **en
   plastique noir sous le moteur**, couvercle clipsé. Condensateur moteur CBB61 à
   gauche, gros connecteur blanc en bas à droite, `CN3` en haut à droite.
@@ -1440,8 +1445,10 @@ Objectif de conception : l'isolation renforcée de la CEI 60335-1 entre le modul
    - **(b) couvercle fermé et filtre remis** : broches rondes reliées,
      ohmmètre au calibre le plus élevé vers le **contact de terre de la
      fiche** : **OL** dans les deux sens après 10 s, même critère, même
-     **ARRÊT**. Le `−` de `CN3` étant relié à la terre (étape 1, ligne b),
-     cette mesure couvre le module, la traversée et leurs fils ; un défaut vers
+     **ARRÊT**. **À revoir (04/12/2026) :** le `−` de `CN3` est en fait
+     flottant ; cette mesure ne couvre donc plus le module ni la traversée.
+     Texte d'origine : « le `−` étant relié à la terre, cette mesure couvre le
+     module, la traversée et leurs fils » ; un défaut vers
      `D` ou vers `+` s'y voit à travers les circuits du rail (pont de la
      mesure, pull-up de `D`). Elle repère un conducteur secteur pincé à la
      fermeture.

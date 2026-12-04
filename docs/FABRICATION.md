@@ -867,10 +867,11 @@ la masse du générateur arrivent sur `TP_Dp` et `TP−`.
 1. Hotte débranchée pendant toute la séance, sa fiche hors de la prise, à vue.
 2. Fiche XH 4 broches retirée de `X1`.
 3. Avant de brancher le moindre USB, multimètre au calibre le plus élevé :
-   `TP−` (M1) vers la terre de la fiche de la hotte, puis vers la vis de la
-   carcasse : **OL** les deux fois. À l'étape 1, le `−` de `CN3` s'est révélé
-   relié à la terre : environ 0 ici veut dire que la fiche XH est encore
-   enfichée. Sinon, on ne branche rien.
+   `TP−` (A06 ; plan : M1) vers `TP+` (D04 ; plan : O4) : **OL**. Fiche
+   enfichée, on lirait l'électronique de la hotte (2,6 ou 9,5 kΩ selon le
+   sens, 04/12). Le `−` de la hotte étant flottant (04/12 ; le « relié à la
+   terre » de l'étape 1 était faux), une mesure vers la terre lirait OL même
+   fiche enfichée : elle ne prouve rien ici. Sinon, on ne branche rien.
 4. Tout se câble les USB débranchés.
 
 **La breadboard.** Rangées A à E et F à J, séparées par la rainure (de E à F :
