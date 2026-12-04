@@ -485,8 +485,8 @@ Le couvercle et le filtre passent avant l'étape 2b : elle se mesure ainsi, et
 repère un câble pincé à la fermeture.
 
 **Photos :**
-- [ ] Photo montage du panneau seul : `docs/photos/etape4-montage.jpg`
-- [ ] Photo voyants pendant un appui : `docs/photos/etape4-voyants.jpg`
+- [x] Photo montage du panneau seul : `docs/photos/etape4-montage.jpg` (04/12)
+- [x] Photo voyants pendant un appui : `docs/photos/etape4-voyants.jpg` (04/12)
 
 ## Étape 5 : capture en place
 
