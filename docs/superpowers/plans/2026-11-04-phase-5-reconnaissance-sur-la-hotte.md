@@ -38,7 +38,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 - [x] 3a : fuite en charge, avant tout Mac ou analyseur (04/12 : 0,12 mA ; `−` flottant, étape 1 ligne b démentie)
 - [x] 3b : tensions (04/12 : `+` 4,99 V ; `D` haut avec trafic continu)
-- [ ] 3c : test du pull-up
+- [x] 3c : test du pull-up (04/12 : `D` tenu haut activement, push-pull ou pull-up de 2 kΩ au plus)
 
 ### Tâche 7 : Étape 4 : panneau seul, hotte débranchée
 
@@ -71,6 +71,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   (FABRICATION.md §6.7, « Pose du 02/12/2026 »)
 - [x] Banc d'injection rejoué avec l'étage soudé (BANC.md §9) : 10 / 10 injections relues
   (écart max 4 µs), 10 / 10 collisions, après réparation d'un pont froid (02/12)
+- [ ] Avant toute injection : vérifier que l'étage ne force pas contre une sortie qui pousse `D` vers le haut (3c du 04/12 : push-pull probable) ; savoir qui pousse (étape 4 : panneau seul) et quelle résistance freine (`R1` 1 kΩ en série ?) ; injecter du côté qui ne pousse pas (`J1` ouvert) si besoin
 - [ ] Injection 20 sur 20, voyants qui suivent
 
 ### Tâche 12 : Mesure M1 pour le produit : radio comparative, hotte débranchée

@@ -418,7 +418,7 @@ boîtier de mesure ; branchée pour la lecture ; débranchée pour la retirer.
 | 1 | `D` au repos, sans la résistance (ligne 8 de 3b) | 20 V continu | | fluctue de 4,28 à 4,84 V (moyenne de l'afficheur, `D` jamais immobile) | |
 | 2 | `D` au repos, avec 47 kΩ entre `TP_Dp` et `TP−` | 20 V continu | sur 5 V : chute d'environ 0,45 V (pull-up d'environ 4,7 kΩ) ; environ 0,9 V (pull-up d'environ 10 kΩ) ; aucune chute (push-pull, ou pull-up très fort) | fluctue de 4,28 à 4,774 V ; appuis très rapides et répétés sur « lumière » : jusqu'à 3,1 V | |
 | 3 | chute = ligne 1 − ligne 2 ; pull-up estimé ≈ 47 kΩ × chute / ligne 2 | — | | chute du haut de la plage : environ 0,07 V, bien moins que 0,45 V : **`D` poussé activement vers le haut (push-pull), ou pull-up très fort (2 kΩ au plus)** ; cohérent avec 2b (aucun pull-up visible hors tension) | |
-| 4 | résistance retirée, hotte débranchée | visuel | | | |
+| 4 | résistance retirée, hotte débranchée | visuel | | retirée, hotte débranchée ; mesurée seule : 47 kΩ (04/12) | |
 
 **Sortie :**
 - [x] `+` connu : 4,99 V ; ☒ étape 4 possible (`+` ≈ 5 V) ☐ étape 4 sautée (`+` ≈ 12 V) ;
