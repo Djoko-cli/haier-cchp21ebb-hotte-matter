@@ -259,15 +259,15 @@ Boîtier de mesure : sonde retirée des barrettes.
 | 17 | contrôle électrique du module (WIRING.md §9) | 20 V continu | broche 6 à environ 3,3 V, broche 7 à 0 V | 03/11 : broche 6 à 3,3 V, broche 7 à 0 V ; `3V3` à 3,3 V, `5V` à 5 V ; pas de continuité `5V`-`GND` (module seul, firmware `sonde` 0.1.0-5d01e4a, pointes sur les soudures du module) | conforme : on peut souder |
 
 **Pose :**
-- [ ] 1. fiche de l'adaptateur sur `CN3`, fiche du panneau sur l'embase de l'adaptateur ;
+- [x] 1. fiche de l'adaptateur sur `CN3`, fiche du panneau sur l'embase de l'adaptateur ; (04/12)
 - [ ] 2. câble de sortie selon la règle 5 et le cheminement choisi à l'étape 0 ; sa fiche XH 4 br. enfichée sur le boîtier de mesure ;
 - [ ] 3. couvercle fermé, en vérifiant qu'il ne pince rien ;
 - [ ] 4. filtre remis, en vérifiant qu'il ne pince rien.
 
 **Photos :**
-- [ ] Photo adaptateur posé sur `CN3` : `docs/photos/etape2-adaptateur.jpg`
-- [ ] Photo câble de sortie au passage de sortie : `docs/photos/etape2-cable.jpg`
-- [ ] Photo boîtier de mesure en place : `docs/photos/etape2-boitier.jpg`
+- [x] Photo adaptateur posé sur `CN3` : `docs/photos/etape2-adaptateur.jpg`
+- [x] Photo câble de sortie au passage de sortie : `docs/photos/etape2-cable.jpg`
+- [x] Photo boîtier de mesure en place : `docs/photos/etape2-boitier.jpg`
 
 ### Étape 2b : isolation revérifiée depuis les points de test
 
