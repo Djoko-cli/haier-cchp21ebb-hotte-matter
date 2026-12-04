@@ -23,7 +23,7 @@ valeurs : [WIRING.md](WIRING.md).
 | Élément | Relevé |
 |---|---|
 | Hotte | Haier CCHP21EBB, fabrication 06/2024 |
-| Prise et différentiel 30 mA (repère au tableau électrique) | |
+| Prise et différentiel 30 mA (repère au tableau électrique) | prise de la cuisine, disjoncteur « PC cuisine » ; interrupteur différentiel 30 mA **type A**, 40 A, rangée du haut du tableau (avec plaque de cuisson, lave-linge, volet roulant) : relevé le 04/12/2026, à confirmer par le test de la règle 2 |
 | Multimètre : modèle ; calibre ohmmètre le plus élevé ; fréquence et rapport cyclique ? | |
 | Batterie USB : modèle ; essai de 30 min, sonde en Wi-Fi, sans coupure (date, résultat) | Anker Prime Power Bank 250 W (99,54 Wh) ; 09/11/2026, 30 min avec le motif `krona`, un seul boot, aucun trou de plus de 0,3 s : OK ([BANC.md §7](BANC.md)) |
 | Analyseur FX2 : reçu le ; version de PulseView | clone « Saleae » 24 MHz 8 voies (FX2, AliExpress), commandé le 27/09/2026 ; reçu le ____ ; PulseView ____ (pilote `fx2lafw` ; **pas** le logiciel Saleae Logic 2, qui refuse les clones) |
