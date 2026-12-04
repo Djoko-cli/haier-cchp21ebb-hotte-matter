@@ -242,7 +242,7 @@ du câble de sortie enfichée sur le boîtier de mesure (sauf ligne 10).
 | 5 | `TP_Dc` vers la broche `D` de la fiche ; `TP_Dp` vers la broche `D` de l'embase | 200 Ω | environ 0 Ω | 04/12 : `Dc` vers `D` de la fiche `CN3` 0 Ω ; `Dp` vers G16 0 Ω ; `J1` retiré : `Dp` vers `D` de `CN3` OL | idem |
 | 6 | `J1` fermé : `TP_Dp` vers `TP_Dc` | 200 Ω | environ 0 Ω | 04/12 : 0,6 Ω ; `J1` retiré : OL | idem |
 | 7 | `J2` ouvert : `TP+` vers la broche `5V` des barrettes | le plus élevé | OL | 04/12 : OL | idem |
-| 8 | ordre des contacts de la fiche XH 3 br. identique à celui de la fiche du panneau (noir, blanc, rouge) | visuel | détrompeur du même côté | | idem |
+| 8 | ordre des contacts de la fiche XH 3 br. identique à celui de la fiche du panneau (noir, blanc, rouge) | visuel | détrompeur du même côté | 04/12 : détrompeurs sur les deux fiches ; ordre prouvé par la boucle du contrôle d) (fiche `CN3` dans `XH3` : `TP−`/`TP+` OL ; `−` et `+` croisés liraient environ 0 Ω) | idem |
 | 9 | fiche XH 4 br. : contacts dans l'ordre `−`, `+`, `D_panneau`, `D_carte` (broches 1 à 4), comme l'embase du boîtier | visuel | détrompeur : elle n'entre que dans un sens | 04/12 : fiche repérée sur `X1` (A09 `−`, A10 `+`, A11 `Dp`, A12 `Dc`) ; lignes 1, 3 à 5 conformes | idem |
 | 10 | fiche XH 4 br. retirée : `TP−` vers la broche « − » de la fiche qui ira sur `CN3`, puis `TP_Dp` vers la broche `D` de l'embase de l'adaptateur | le plus élevé | OL (boîtier détaché) ; fiche remise ensuite | pas mesuré tel quel ; 04/12, fiche hors du boîtier : cavités de la fiche 4 br. deux à deux OL (sauf `Dp`/`Dc` par `J1`) | idem |
 
