@@ -440,6 +440,14 @@ Capture par l'USB (lignes 5 à 10), un fichier par ligne, 30 s chacun :
 port), qui écrit `logs/AAAA-MM-JJ-hhmm-<scénario>.jsonl` ; résumé à suivre avec
 `tail -f logs/live.log`.
 
+**Variante Wi-Fi (choix du 04/12/2026)**, Mac resté au bureau : sonde alimentée
+par un chargeur USB mural près du plan de travail, capture par
+`python3 tools/hotte_udp.py enregistre hotte-sonde.local <scénario> "capture tout" --duree 30`
+(même format de fichier). Lien vérifié le 04/12 à cet emplacement : ping de
+2 min, 0,3 % perdus, deux salves de 0,5 à 0,7 s (BANC.md, critère 4) ; les
+lignes perdues se voient aux trous de `n`. Session chiffrée vérifiée le 04/12
+(clé B86A59E6, −61 dBm).
+
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
 | 1 | fiche de l'adaptateur retirée de `CN3` (sinon le 5 V de la sonde alimenterait aussi la carte) | visuel | | | |
