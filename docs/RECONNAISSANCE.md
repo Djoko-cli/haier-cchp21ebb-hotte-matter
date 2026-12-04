@@ -322,21 +322,21 @@ sortie de l'étape 4) :
 
 ### Étape 2c : essai à vide
 
-**Date :**
+**Date :** 04/12/2026 (première mise sous tension avec l'adaptateur ; boîtier nu, sans SuperMini)
 
 **Conditions :** hotte branchée ; différentiel testé (tableau plus haut).
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | touche lumière | — | exactement comme avant (étape −1) : lumière, voyant, bip | | |
-| 2 | touche « marche » | — | comme avant | | |
-| 3 | vitesse 1 | — | comme avant | | |
-| 4 | vitesse 2 | — | comme avant | | |
-| 5 | vitesse 3 | — | comme avant | | |
+| 1 | touche lumière | — | exactement comme avant (étape −1) : lumière, voyant, bip | comme avant (04/12) | conforme |
+| 2 | touche « marche » | — | comme avant | comme avant (04/12) | conforme |
+| 3 | vitesse 1 | — | comme avant | comme avant (04/12) | conforme |
+| 4 | vitesse 2 | — | comme avant | comme avant (04/12) | conforme |
+| 5 | vitesse 3 | — | comme avant | comme avant (04/12) | conforme |
 
 **Sortie :**
-- [ ] les étapes 2b et 2c sont concluantes ;
-- [ ] les photos du montage sont dans ce journal (étape 2).
+- [x] les étapes 2b et 2c sont concluantes ;
+- [x] les photos du montage sont dans ce journal (étape 2).
 
 ## Étape 3 : mesures au multimètre
 
