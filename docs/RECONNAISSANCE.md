@@ -475,7 +475,7 @@ la carte répond sur `D` (étape 5). Résumé des motifs :
 
 **Observation hors procédure (04/12/2026)** : pendant le montage de l'étape 4
 (fiche de l'adaptateur retirée de `CN3`, panneau relié à l'adaptateur seul,
-filtre retiré, couvercle du boîtier électronique fermé), la hotte a été
+filtre retiré, **couvercle du boîtier électronique ouvert**), la hotte a été
 branchée par erreur, sans rien toucher : **la carte bipe toutes les 5 à
 10 s**, comme une alarme « panneau absent ». Elle attend donc les trames du
 panneau ; un module placé entre le panneau et la carte devra continuer à lui en
