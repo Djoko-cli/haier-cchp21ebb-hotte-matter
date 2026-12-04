@@ -446,6 +446,15 @@ Diagnostic (09 et 10/11) :
   0,1 s (`ping -i 0.1 -c 1200 hotte-sonde.local`) sans salve avant les 10 min.
   Le produit passe par Thread, pas par le Wi-Fi : ce défaut ne touche que le
   banc de la sonde.
+- **04/12/2026, à l'emplacement de l'étape 4** (sonde seule, alimentée par un
+  chargeur USB mural, posée sur le plan de travail à côté du boîtier de mesure,
+  sous la hotte) : `ping -i 0.1 -c 1200 hotte-sonde.local` depuis le Mac du
+  bureau : 1 196 réponses sur 1 200 (0,3 % perdus) ; deux salves (n° 458 à 464,
+  environ 0,7 s, et 768 à 772, environ 0,5 s, à 31 s d'écart) et deux absences
+  isolées ; délai moyen 43 ms, maximum 1,1 s (la plupart des « perdus » de ces
+  salves arrivent en retard). Mieux que le 10/11, mais pas « sans salve » : le
+  critère 4 reste à refaire avant l'étape 5. Journal :
+  `logs/2026-12-04-2010-ping-sonde-cuisine.log` (local).
 
 ### Critère 5 : collision (tâche 24)
 
