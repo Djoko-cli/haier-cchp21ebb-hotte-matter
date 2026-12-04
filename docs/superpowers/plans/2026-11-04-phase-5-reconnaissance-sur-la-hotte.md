@@ -62,6 +62,10 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 10 : Étape 6 : décodage et choix de l'architecture
 
+- [ ] Ouvrir le panneau, hotte débranchée (ajout du 04/12/2026, préalable au choix) :
+  photos des deux faces, références des puces, et surtout la **puce tactile** :
+  est-elle séparée du microcontrôleur, avec une sortie numérique par touche ? (voie C,
+  piste principale depuis l'étape 4 : c'est le panneau qui pilote les voyants)
 - [ ] Décodage et tests de l'étape 6
 - [ ] Architecture choisie : A, B ou C
 - [ ] Avenant d'injection écrit

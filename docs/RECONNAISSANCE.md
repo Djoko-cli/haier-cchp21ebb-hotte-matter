@@ -634,6 +634,22 @@ Captures de la sonde versées dans `captures/` :
 
 **Conditions :** captures des étapes 5 et 5b ; `tools/analyse.py`.
 
+**Ouverture du panneau (ajout du 04/12/2026)**, hotte débranchée depuis 5 min,
+avant le choix de l'architecture : déposer le panneau sans forcer (il est vissé),
+photographier ses deux faces, relever les références des puces, et répondre à
+une question : **la détection tactile est-elle une puce à part, avec une sortie
+numérique par touche vers le microcontrôleur ?** Si oui, la voie C peut
+« appuyer » sur ces sorties, sans toucher aux électrodes. Raison : l'étape 4 a
+montré que le panneau pilote ses voyants et tient l'état de l'interface.
+
+| Panneau ouvert | Relevé |
+|---|---|
+| photos des deux faces (`etape6-panneau-*.jpg`) | |
+| microcontrôleur (référence) | |
+| puce tactile séparée ? référence | |
+| sorties par touche (broches, niveaux au repos et à l'appui) | |
+| connecteur vers `CN3` : pistes vers le microcontrôleur (TX seul, ou aussi une entrée ?) | |
+
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
 | 1 | seuil de silence choisi après coup (`analyse.py trames --silence`) | µs | | | |

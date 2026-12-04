@@ -96,6 +96,11 @@ Commander depuis Maison les trois vitesses et la lumière de la hotte, en gardan
 le panneau d'origine, **ses voyants toujours d'accord avec Maison**, et la
 carte d'origine maître des relais, des bips et des voyants.
 
+> **À revoir (04/12/2026, étape 4 de la reconnaissance) :** ce n'est pas la
+> carte qui pilote les voyants, c'est le **panneau**. Seul, sans la carte, il
+> tient tout l'automate des touches, allume ses voyants et envoie son état à la
+> carte toutes les 500 ms (§2.5, « Ce que la reconnaissance a changé »).
+
 ### 1.2 Ce que fait le produit
 
 - Allumer la hotte à une vitesse, changer de vitesse, l'éteindre depuis Maison,
@@ -262,6 +267,27 @@ sont codées en dur. Plusieurs points de ce document reposent sur le code exact
 d'esp_matter 1.5.1 (§3.3, §4.4) : une montée de version les rouvre.
 
 ### 2.5 Ce qui attend encore la reconnaissance
+
+**Ce que la reconnaissance a changé (04/12/2026)**, détail dans `RECONNAISSANCE.md`,
+étapes 1 à 4 :
+- **le panneau est le maître de l'interface** : sans la carte, il refuse une
+  vitesse sans marche, fait chasser une vitesse par l'autre, fait clignoter la
+  marche en prolongation et pilote tous ses voyants. Il annonce chaque appui
+  par une trame immédiate et répète son état (lumière, vitesse ; pas la marche
+  seule) toutes les 500 ms. Sans ses trames, la carte bipe toutes les 5 à 10 s ;
+- **`D` est tenu haut activement** (push-pull probable, étape 3c) : tirer la
+  ligne vers le bas force contre une sortie ; à traiter avant toute injection ;
+- **`+` = 4,99 V**, stable, ondulation de 33 à 42 mV : l'alimentation du §6.5
+  tient ;
+- **le `−` de `CN3` est flottant**, pas relié à la terre (l'étape 1 s'était
+  trompée) ; fuite en charge 0,12 mA (étape 3a) ;
+- conséquence principale : les passages qui supposent « voyants de la carte »
+  (§1.1, §3.6, condition de A et B au §6.3) sont **à revoir** ; la question qui
+  décide est de savoir si le panneau écoute `D` (étapes 5 à 7), et la voie C
+  (ouverture du panneau à l'étape 6) devient la piste principale ;
+- bonne nouvelle pour C1 : l'état répété toutes les 500 ms rend sans doute la
+  lecture annexe du §6.4 inutile pour la lampe et la vitesse.
+
 
 Le détail est au §10.3. En résumé : la tension du `+` (3b), le pull-up de `D`
 (3c), qui pilote les voyants (4 et 6), la nature de `D` et le choix A, B ou C
@@ -442,7 +468,9 @@ benq ; pour un ventilateur : NV, Q9). Dans un
 **conflit** (un appui au panneau pendant une séquence demandée par Maison), le
 panneau gagne (§5.6) ; Maison peut alors afficher la cible abandonnée jusqu'à
 environ 10 s. Proposition : tolérer ce cas, borné par le maintien mesuré au banc
-(B3). Les voyants, eux, restent justes : ce sont ceux de la carte.
+(B3). Les voyants, eux, restent justes : ce sont ceux de la carte. **À revoir
+(04/12/2026) :** les voyants sont ceux du panneau (étape 4) ; ils ne suivent un
+ordre de Maison que si le panneau en est informé (§2.5).
 
 ### 3.7 Budget de latence
 
@@ -1291,6 +1319,15 @@ reset.
 | émission | NPN en drain ouvert (4,7 k de base, 10 k base-émetteur, 470 Ω de collecteur), GPIO1 | par voie : NPN, ou tampon push-pull (74HCT) si `D` est push-pull | un PhotoMOS faible capacité (type AQY221N2S) par touche, près du panneau, 6 fils vers le panneau ouvert |
 | si le module tombe | la hotte marche normalement | **relais de contournement à repos fermé** (`D` rétabli module hors tension) commandé par un **chien de garde matériel** indépendant du C6 | aucun effet |
 | condition | la carte pilote les voyants, silences exploitables | la carte pilote les voyants | le panneau s'ouvre ; sinon panneau de rechange (repli) |
+
+**À revoir (04/12/2026) :** la condition de A et de B, « la carte pilote les
+voyants », est **démentie** par l'étape 4 : c'est le panneau. A et B ne tiennent
+le critère des voyants que si le panneau écoute `D` et adopte un état qu'on y
+envoie (à vérifier aux étapes 5 à 7). La voie C devient la piste principale : le
+module « appuie » pour le panneau, qui change lui-même d'état, allume ses
+voyants et prévient la carte. Variante à étudier en priorité : si le panneau a
+une **puce tactile séparée** avec une sortie numérique par touche, agir sur ces
+sorties plutôt que sur les électrodes (ouverture du panneau, étape 6).
 
 ### 6.4 Lecture annexe (seulement si le fil ne suffit pas)
 
