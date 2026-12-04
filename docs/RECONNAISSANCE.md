@@ -293,18 +293,25 @@ sans rien prouver) ; broches de la fiche reliées.
 **Où est le pull-up de `D` ?** `J1` ouvert (hotte débranchée, filtre retiré, sans
 ouvrir le boîtier), chaque mesure dans les deux sens.
 
-**Date :**
+**Date :** 04/12/2026 (adaptateur posé, fiche 4 br. sur `X1`, SuperMini retirée, `J2` ouvert)
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| p1 | `TP_Dp` vers `TP+` | 20 kΩ ou automatique | quelques kΩ : pull-up côté panneau | | |
-| p2 | `TP_Dp` vers `TP−` | idem | l'étage d'écoute y ajoute 100 à 200 kΩ : n'indique rien | | |
-| p3 | `TP_Dc` vers `TP+` | idem | quelques kΩ : pull-up côté carte | | |
-| p4 | `TP_Dc` vers `TP−` | idem | | | |
+| p1 | `TP_Dp` vers `TP+` | 20 kΩ ou automatique | quelques kΩ : pull-up côté panneau | 80,56 kΩ et 81,83 kΩ ; dans les deux sens, part d'environ 72 kΩ et monte vers 80 kΩ | |
+| p2 | `TP_Dp` vers `TP−` | idem | l'étage d'écoute y ajoute 100 à 200 kΩ : n'indique rien | 73,0 kΩ et 72,4 kΩ, stable d'emblée | |
+| p3 | `TP_Dc` vers `TP+` | idem | quelques kΩ : pull-up côté carte | 10,03 MΩ (un sens relevé) | |
+| p4 | `TP_Dc` vers `TP−` | idem | | 10,08 MΩ (un sens relevé) | |
 | p5 | `J1` refermé, filtre remis | visuel | | | |
 
-Conclusion : pull-up côté ☐ carte ☐ panneau ☐ aucun trouvé ; valeur environ
-____ kΩ (sert à l'étape 4 et à la voie 2 si B).
+Conclusion (04/12/2026) : pull-up côté ☐ carte ☐ panneau ☒ **aucun trouvé hors
+tension**. Mesure en plus, `TP−` ↔ `TP+` (électronique de la hotte, débranchée) :
+2,62 kΩ dans un sens, 9,54 kΩ dans l'autre avec une montée lente (condensateurs
+et jonctions). p1 part de la valeur de p2 (72 kΩ) et monte vers 80 kΩ : `D_panneau`
+n'atteint `+` qu'à travers l'étage d'écoute (vers `−`) puis l'électronique de la
+hotte ; une résistance de tirage de 100 kΩ ou moins vers `+`, d'un côté ou de
+l'autre, ferait partir p1 ou p3 plus bas. `D_carte` est isolé à environ 10 MΩ. Le
+tirage, s'il existe, est interne à une puce et ne se voit que sous tension : sa
+valeur se mesure à l'étape 4 (sert aussi à la voie 2 si B).
 
 **Nouveaux passages de la mesure 1** (après chaque ouverture du boîtier, et à la
 sortie de l'étape 4) :
