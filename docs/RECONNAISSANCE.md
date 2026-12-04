@@ -260,8 +260,8 @@ Boîtier de mesure : sonde retirée des barrettes.
 
 **Pose :**
 - [x] 1. fiche de l'adaptateur sur `CN3`, fiche du panneau sur l'embase de l'adaptateur ; (04/12)
-- [ ] 2. câble de sortie selon la règle 5 et le cheminement choisi à l'étape 0 ; sa fiche XH 4 br. enfichée sur le boîtier de mesure ;
-- [ ] 3. couvercle fermé, en vérifiant qu'il ne pince rien ;
+- [x] 2. câble de sortie selon la règle 5 et le cheminement choisi à l'étape 0 ; sa fiche XH 4 br. enfichée sur le boîtier de mesure ; (04/12 : colson de chaque côté de la tôle, faisceau serré au câble des LED ; colson d'origine laissé dans le boîtier électronique, intact)
+- [x] 3. couvercle fermé, en vérifiant qu'il ne pince rien ; (04/12)
 - [ ] 4. filtre remis, en vérifiant qu'il ne pince rien.
 
 **Photos :**
