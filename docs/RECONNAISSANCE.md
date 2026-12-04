@@ -473,6 +473,15 @@ placer entre le panneau et la carte. À trancher à l'étape 6, après avoir vu 
 la carte répond sur `D` (étape 5). Résumé des motifs :
 `.superpowers/etape4/resume.py <capture>` (local).
 
+**Observation hors procédure (04/12/2026)** : pendant le montage de l'étape 4
+(fiche de l'adaptateur retirée de `CN3`, panneau relié à l'adaptateur seul,
+filtre retiré, couvercle du boîtier électronique fermé), la hotte a été
+branchée par erreur, sans rien toucher : **la carte bipe toutes les 5 à
+10 s**, comme une alarme « panneau absent ». Elle attend donc les trames du
+panneau ; un module placé entre le panneau et la carte devra continuer à lui en
+fournir. Cause : la consigne « hotte débranchée pendant toute l'étape » n'était
+pas répétée dans le guidage (corrigé).
+
 **Sortie, dans cet ordre :**
 - [ ] 1. débrancher l'USB ;
 - [ ] 2. ouvrir `J2` ; retirer la 10 kΩ si elle a été posée ;
