@@ -1099,8 +1099,8 @@ Procédure pas à pas, commandes et résultats : [BANC.md](BANC.md).
   - soit sur le boîtier de mesure **détaché** : hotte débranchée pendant toute
     la séance, câble de sortie déconnecté du boîtier (fiche XH 4 broches,
     §7.1), et contrôle hors tension avant tout USB, à l'ohmmètre : de `TP−`
-    vers le contact de terre de la fiche de la hotte, puis vers la vis de
-    terre de la carcasse, OL ;
+    vers `TP+`, OL (corrigé le 04/12/2026 : le `−` de la hotte est flottant,
+    une mesure vers la terre lirait OL même câble branché) ;
   - soit sur une plaque d'essai du banc, avec son propre étage d'écoute (mêmes
     valeurs qu'au §7.2).
 - **Fil de masse** entre le `GND` du générateur et le `−` de l'étage d'écoute de la

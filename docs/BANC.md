@@ -49,9 +49,9 @@ Au choix, noté au §7 (« Montage et firmwares ») :
   2. le **câble de sortie est déconnecté du boîtier** : fiche XH 4 broches
      retirée de l'embase, hotte débranchée ;
   3. **avant de brancher le moindre USB**, contrôle hors tension, multimètre
-     au calibre le plus élevé : `TP−` vers la terre de la fiche de la hotte
-     (le trou qui reçoit la broche de terre), puis `TP−` vers la vis de la
-     carcasse : **OL** les deux fois. Sinon, on ne branche rien : une liaison
+     au calibre le plus élevé : `TP−` (A06) vers `TP+` (D04) : **OL**. Câble
+     encore branché, on lirait l'électronique de la hotte (2,6 ou 9,5 kΩ selon
+     le sens) (le `−` de la hotte étant flottant, mesuré le 04/12, une mesure vers la terre lirait OL même câble branché : elle ne prouve pas le détachement). Sinon, on ne branche rien : une liaison
      reste, on la cherche.
 
   `J2` reste ouvert, `TP+` libre. Le boîtier ne retourne sur la hotte qu'une
@@ -693,8 +693,7 @@ débranchés** :
 Contrôles hors tension, au multimètre, **avant tout USB** : GPIO7 de la sonde
 n'est relié qu'au 4,7k ; GPIO6 n'est relié qu'au collecteur de Q1 et à son 10k
 (**jamais GPIO6 et GPIO7 intervertis**) ; LIGNE vers masse, plus de 10 kΩ ; sur
-le boîtier, les deux **OL** du §2.1 (`TP−` vers la terre de la fiche de la
-hotte, puis vers la vis de la carcasse). Aucun secteur : les deux C6 sont sur
+le boîtier, le **OL** du §2.1 (`TP−` vers `TP+`, câble détaché). Aucun secteur : les deux C6 sont sur
 l'USB du Mac.
 
 La sonde parle au Mac soit par `tools/serie_enregistre.py` (mode machine,

@@ -346,9 +346,9 @@ ces deux façons :
 - **sur le boîtier de mesure**, seulement si la hotte reste débranchée pendant
   toute la séance **et** si le câble de sortie est déconnecté du boîtier (fiche
   XH 4 broches retirée de l'embase, hotte débranchée). Avant de brancher le
-  moindre USB, contrôle hors tension, au calibre le plus élevé : `TP−` vers la
-  terre de la fiche de la hotte (le trou qui reçoit la broche de terre), puis
-  vers la vis de la carcasse : **OL** les deux fois. Sinon, on ne branche rien ;
+  moindre USB, contrôle hors tension, au calibre le plus élevé : `TP−` vers
+  `TP+` : **OL** (câble branché : 2,6 ou 9,5 kΩ, l'électronique de la hotte)
+  (le `−` de la hotte étant flottant, mesuré le 04/12, une mesure vers la terre lirait OL même câble branché : elle ne prouve pas le détachement). Sinon, on ne branche rien ;
 - **sur une plaque d'essai du banc**, avec son propre étage d'écoute (mêmes
   valeurs qu'au §5 : 100k, `R_be` de 100k, 10k de collecteur).
 
