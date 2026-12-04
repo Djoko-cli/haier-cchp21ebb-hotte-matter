@@ -30,9 +30,9 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 5 : Étape 2 : adaptateur et boîtier en place
 
-- [ ] Étape 2b : isolation revérifiée depuis les points de test
+- [x] Étape 2b : isolation revérifiée depuis les points de test (04/12)
 - [ ] Étape 2c : essai à vide
-- [ ] Photos du montage dans le journal
+- [x] Photos du montage dans le journal (04/12)
 
 ### Tâche 6 : Étape 3 : mesures au multimètre
 

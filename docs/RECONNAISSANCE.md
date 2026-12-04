@@ -262,7 +262,7 @@ Boîtier de mesure : sonde retirée des barrettes.
 - [x] 1. fiche de l'adaptateur sur `CN3`, fiche du panneau sur l'embase de l'adaptateur ; (04/12)
 - [x] 2. câble de sortie selon la règle 5 et le cheminement choisi à l'étape 0 ; sa fiche XH 4 br. enfichée sur le boîtier de mesure ; (04/12 : colson de chaque côté de la tôle, faisceau serré au câble des LED ; colson d'origine laissé dans le boîtier électronique, intact)
 - [x] 3. couvercle fermé, en vérifiant qu'il ne pince rien ; (04/12)
-- [ ] 4. filtre remis, en vérifiant qu'il ne pince rien.
+- [x] 4. filtre remis, en vérifiant qu'il ne pince rien. (04/12)
 
 **Photos :**
 - [x] Photo adaptateur posé sur `CN3` : `docs/photos/etape2-adaptateur.jpg`
@@ -273,7 +273,7 @@ Boîtier de mesure : sonde retirée des barrettes.
 
 Procédure pas à pas : [SECURITE.md](SECURITE.md), « Procédure : étape 2b ».
 
-**Date :**
+**Date :** 04/12/2026 (J1 refermé, couvercle de la coque et filtre remis, SuperMini retirée)
 
 **Conditions :** hotte débranchée, couvercle fermé, filtre remis ; fiche XH 4 br.
 du câble de sortie enfichée sur le boîtier de mesure (retirée, tout lirait OL
@@ -281,14 +281,14 @@ sans rien prouver) ; broches de la fiche reliées.
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | broches reliées vers `TP−` | le plus élevé (20 MΩ ou plus) | OL après 10 s | | sinon **ARRÊT** |
-| 2 | `TP−` vers broches reliées | idem | OL | | idem |
-| 3 | broches reliées vers `TP+` | idem | OL | | idem |
-| 4 | `TP+` vers broches reliées | idem | OL | | idem |
-| 5 | broches reliées vers `TP_Dp` | idem | OL | | idem |
-| 6 | `TP_Dp` vers broches reliées | idem | OL | | idem |
-| 7 | broches reliées vers `TP_Dc` | idem | OL | | idem |
-| 8 | `TP_Dc` vers broches reliées | idem | OL | | idem |
+| 1 | broches reliées vers `TP−` | le plus élevé (20 MΩ ou plus) | OL après 10 s | OL | sinon **ARRÊT** |
+| 2 | `TP−` vers broches reliées | idem | OL | OL | idem |
+| 3 | broches reliées vers `TP+` | idem | OL | OL | idem |
+| 4 | `TP+` vers broches reliées | idem | OL | OL | idem |
+| 5 | broches reliées vers `TP_Dp` | idem | OL | OL | idem |
+| 6 | `TP_Dp` vers broches reliées | idem | OL | OL | idem |
+| 7 | broches reliées vers `TP_Dc` | idem | OL | OL | idem |
+| 8 | `TP_Dc` vers broches reliées | idem | OL | OL | idem |
 
 **Où est le pull-up de `D` ?** `J1` ouvert (hotte débranchée, filtre retiré, sans
 ouvrir le boîtier), chaque mesure dans les deux sens.
