@@ -30,7 +30,7 @@ Détail : [2026-09-27-phase-1e-banc.md](2026-09-27-phase-1e-banc.md), tâche 16b
 
 Détail : [2026-09-27-phase-1f-reseau.md](2026-09-27-phase-1f-reseau.md), tâche 21.
 
-- [-] Critère 4 : dix minutes de `krona` par le Wi-Fi (reporté le 10/11 : coupures Wi-Fi périodiques entre le point d'accès et la sonde, hors de la sonde ; déplacé le 11/11 dans le plan de la phase 5, tâche 8, préalable de l'étape 5)
+- [-] Critère 4 : dix minutes de `krona` par le Wi-Fi (reporté le 10/11 : coupures Wi-Fi périodiques entre le point d'accès et la sonde, hors de la sonde ; déplacé le 11/11 dans le plan de la phase 5, tâche 8, préalable de l'étape 5) **Déplacé le 04/12/2026** dans la phase 5, en ouverture de l'étape 5, à la cuisine (plan phase 5, tâche 8).
 - [x] Trente minutes sur la batterie
 - [x] Consommation, Wi-Fi actif
 

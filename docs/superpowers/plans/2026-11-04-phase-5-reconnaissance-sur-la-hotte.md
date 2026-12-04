@@ -46,10 +46,14 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 8 : Étape 5 : capture en place
 
-- [ ] Préalable : critère 4 du banc 21 refait, dix minutes de `krona` par le Wi-Fi
-  ([BANC.md §8.4](../../BANC.md#84-dix-minutes-de-krona-critère-4)), quand 2 min de
-  ping vers la sonde sont propres (venu de la phase 4, tâche 4 ; premier essai et
-  coupures au §7 de BANC.md, « Critère 4 : Wi-Fi (tâche 21) »)
+- [ ] Préalable : critère 4 **à la cuisine, en ouverture de l'étape 5** (décision du
+  04/12/2026, remplace les dix minutes de `krona` au bureau, BANC.md §8.4) : sonde en
+  place, hotte en service au repos, 10 min d'enregistrement du trafic du panneau
+  (une trame toutes les 500 ms, étape 4) ; trous de `n` côté Mac **sous 0,1 %**, et
+  côté sonde `debord`, `lignes_perdues`, `sautes` à +0. Sinon, arrêt et Wi-Fi à traiter
+  (BANC.md §7, « Critère 4 : Wi-Fi (tâche 21) »). Raison : seul le lien radio de la
+  cuisine reste à prouver ; la sonde n'a rien perdu ni au banc 16 (USB) ni le 10/11
+  (Wi-Fi, +0 côté sonde)
 - [ ] Scénarios capturés, dont la marche prolongée et le repos sans appui
 
 ### Tâche 9 : Étape 5b : validation croisée à l'analyseur

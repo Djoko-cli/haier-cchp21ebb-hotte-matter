@@ -502,11 +502,26 @@ repère un câble pincé à la fermeture.
 **Date :**
 
 **Conditions :**
-- [ ] banc validé (tâches 16 et 21 : critères 1, 2 sans l'analyseur, 3, 4 et 6 dans `BANC.md`) ;
+- [ ] banc validé (tâches 16 et 21 : critères 1, 2 sans l'analyseur, 3 et 6 dans `BANC.md`) ; le critère 4 se fait ici, en ouverture (ci-dessous) ;
 - [ ] batterie vérifiée (30 min) : modèle et essai notés dans « Installation et instruments » ;
 - [ ] contrôles de la règle 7 (étapes 1, 2b, 3a) et test du différentiel faits ;
 - [ ] sonde sur son boîtier de mesure, fiche XH 4 br. du câble de sortie enfichée, **sur batterie** (modèle vérifié), `J2` ouvert ;
 - [ ] session réseau par Wi-Fi ; RSSI au boîtier de mesure : ____ dBm.
+
+**Ouverture : critère 4 à la cuisine (décision du 04/12/2026).** Hotte en service
+au repos, sans toucher au panneau :
+`python3 tools/hotte_udp.py enregistre hotte-sonde.local critere4-cuisine "capture tout" --duree 600`.
+Verdict : `python3 tools/json_check.py --jsonl <fichier>` sans erreur, trous de `n`
+**sous 0,1 %** ; compteurs de la sonde (`debord`, `lignes_perdues`, `sautes`) à +0 ;
+RSSI relevé. Sinon, **arrêt** : on traite le Wi-Fi avant les scénarios.
+
+| Critère 4 à la cuisine | Relevé |
+|---|---|
+| durée, trames reçues | |
+| trous de `n` (%) | |
+| compteurs de la sonde (hausses) | |
+| RSSI (min à max) | |
+| verdict | |
 
 Un fichier par scénario, 10 s chacun sauf 7b2, 7c1 et 7c2 (commandes sous le
 tableau), dans cet ordre :

@@ -640,6 +640,11 @@ l'ordre de 100 mA, spec §8.7 ; les pointes d'émission ne s'y lisent pas,
 
 ### 8.4 Dix minutes de `krona` (critère 4)
 
+**Déplacé le 04/12/2026** : le critère 4 se fait à la cuisine, en ouverture de
+l'étape 5 (`RECONNAISSANCE.md`, étape 5), sur le trafic du panneau (une trame
+toutes les 500 ms), sonde en place. Le banc ci-dessous reste valable pour un
+essai au bureau.
+
 1. **Emplacement (l'utilisateur).** Sonde sur la batterie, à l'emplacement de test ;
    générateur sur l'USB du Mac, console ouverte ; fil de masse en place.
    Attendre 10 s après le branchement de la batterie, puis
