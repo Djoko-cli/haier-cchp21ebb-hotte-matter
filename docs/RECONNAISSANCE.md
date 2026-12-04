@@ -217,17 +217,17 @@ Aussi vu sur la carte (`etape0-ic.jpg`, `etape0-relais.jpg`) : transformateur `B
 
 ## Étape 2 : adaptateur et boîtier de mesure
 
-**Date :**
+**Date :** 04/12/2026 (contrôles avant la pose)
 
 **Conditions :** hotte débranchée depuis 5 min (on ouvre le boîtier).
 
 | Construction | Relevé |
 |---|---|
-| connectique (XH ou PH, références) | |
-| fiche et embase XH 4 broches du câble de sortie vers le boîtier de mesure (références) | |
-| fil du câble de sortie (référence, tension, température) | |
-| gaine (type, nombre d'épaisseurs) | |
-| longueur du câble de sortie | |
+| connectique (XH ou PH, références) | JST XH, pas de 2,5 mm : fiche `CN3` précâblée 3 br. (nappe AWM 300 V, 80 °C, 26 AWG), embase XH 3 br. `XH3` sur l'adaptateur |
+| fiche et embase XH 4 broches du câble de sortie vers le boîtier de mesure (références) | fiche XH 4 br. précâblée (moitié de câble en nappe AWM 300 V, 80 °C, 26 AWG), soudée fil à fil ; embase XH 4 br. droite `X1` (A12 à A09) |
+| fil du câble de sortie (référence, tension, température) | UL1007 22 AWG, 300 V, 80 °C ; noir `−`, rouge `+`, blanc `D_panneau`, marron `D_carte` |
+| gaine (type, nombre d'épaisseurs) | coque PETG sur l'adaptateur ; Kapton en spirale à demi-recouvrement (2 épaisseurs) de la coque à 20 cm, tours en plus de 13,5 à 16,5 cm (trou) ; tresse de 10 mm en deux morceaux (coque → 13 cm, 17 cm → fiche) |
+| longueur du câble de sortie | 2,80 m ; coque → trou latéral : 15 cm (D) |
 
 Contrôles au multimètre **avant la pose** (WIRING.md §12, mêmes numéros).
 Adaptateur et câble : hotte débranchée, adaptateur pas encore posé, fiche XH 4 br.
@@ -235,16 +235,16 @@ du câble de sortie enfichée sur le boîtier de mesure (sauf ligne 10).
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | continuité côté carte vers côté panneau : `−`, `D` (`J1` fermé), `+` | 200 Ω | environ 0 Ω chacune | | sinon on corrige avant la pose |
-| 2 | court-circuit `−`/`D`, `−`/`+`, `D`/`+` | le plus élevé | OL (100 à 200 kΩ entre `D` et `−` si l'étage d'écoute est relié) | | court-circuit : on corrige avant la pose |
-| 3 | `TP−` vers la broche « − » (fil noir) de la fiche qui ira sur `CN3` | 200 Ω | environ 0 Ω | | sinon on corrige avant la pose |
-| 4 | `TP+` vers la broche « + » (fil rouge) | 200 Ω | environ 0 Ω | | idem |
-| 5 | `TP_Dc` vers la broche `D` de la fiche ; `TP_Dp` vers la broche `D` de l'embase | 200 Ω | environ 0 Ω | | idem |
-| 6 | `J1` fermé : `TP_Dp` vers `TP_Dc` | 200 Ω | environ 0 Ω | | idem |
-| 7 | `J2` ouvert : `TP+` vers la broche `5V` des barrettes | le plus élevé | OL | | idem |
+| 1 | continuité côté carte vers côté panneau : `−`, `D` (`J1` fermé), `+` | 200 Ω | environ 0 Ω chacune | 04/12 : fiche 4 br. `−`, `+`, `Dc` vers `−`, `+`, `D` de la fiche `CN3` : 0 Ω ; `Dp` vers G16 (`D` de `XH3`) : 0 Ω | sinon on corrige avant la pose |
+| 2 | court-circuit `−`/`D`, `−`/`+`, `D`/`+` | le plus élevé | OL (100 à 200 kΩ entre `D` et `−` si l'étage d'écoute est relié) | 04/12, fiche 4 br. sur le boîtier : `TP−`/`TP+` OL, `TP_Dp`/`TP+` OL, `TP_Dp`/`TP−` 73 kΩ (`R6`, `R7` et `R_be` posés : 55 à 80 kΩ attendus) ; fiche `CN3` en boucle dans `XH3` : `TP−`/`TP+` OL (sens de `XH3` bon). Mesure fausse d'abord : fiche `CN3` enfichée par erreur sur le `CN3` de la hotte débranchée, 2,5 kΩ entre `−` et `+` de la carte de la hotte | court-circuit : on corrige avant la pose |
+| 3 | `TP−` vers la broche « − » (fil noir) de la fiche qui ira sur `CN3` | 200 Ω | environ 0 Ω | 04/12 : 0 Ω (depuis la fiche 4 br.) | sinon on corrige avant la pose |
+| 4 | `TP+` vers la broche « + » (fil rouge) | 200 Ω | environ 0 Ω | 04/12 : 0 Ω | idem |
+| 5 | `TP_Dc` vers la broche `D` de la fiche ; `TP_Dp` vers la broche `D` de l'embase | 200 Ω | environ 0 Ω | 04/12 : `Dc` vers `D` de la fiche `CN3` 0 Ω ; `Dp` vers G16 0 Ω ; `J1` retiré : `Dp` vers `D` de `CN3` OL | idem |
+| 6 | `J1` fermé : `TP_Dp` vers `TP_Dc` | 200 Ω | environ 0 Ω | 04/12 : 0,6 Ω ; `J1` retiré : OL | idem |
+| 7 | `J2` ouvert : `TP+` vers la broche `5V` des barrettes | le plus élevé | OL | 04/12 : OL | idem |
 | 8 | ordre des contacts de la fiche XH 3 br. identique à celui de la fiche du panneau (noir, blanc, rouge) | visuel | détrompeur du même côté | | idem |
-| 9 | fiche XH 4 br. : contacts dans l'ordre `−`, `+`, `D_panneau`, `D_carte` (broches 1 à 4), comme l'embase du boîtier | visuel | détrompeur : elle n'entre que dans un sens | | idem |
-| 10 | fiche XH 4 br. retirée : `TP−` vers la broche « − » de la fiche qui ira sur `CN3`, puis `TP_Dp` vers la broche `D` de l'embase de l'adaptateur | le plus élevé | OL (boîtier détaché) ; fiche remise ensuite | | idem |
+| 9 | fiche XH 4 br. : contacts dans l'ordre `−`, `+`, `D_panneau`, `D_carte` (broches 1 à 4), comme l'embase du boîtier | visuel | détrompeur : elle n'entre que dans un sens | 04/12 : fiche repérée sur `X1` (A09 `−`, A10 `+`, A11 `Dp`, A12 `Dc`) ; lignes 1, 3 à 5 conformes | idem |
+| 10 | fiche XH 4 br. retirée : `TP−` vers la broche « − » de la fiche qui ira sur `CN3`, puis `TP_Dp` vers la broche `D` de l'embase de l'adaptateur | le plus élevé | OL (boîtier détaché) ; fiche remise ensuite | pas mesuré tel quel ; 04/12, fiche hors du boîtier : cavités de la fiche 4 br. deux à deux OL (sauf `Dp`/`Dc` par `J1`) | idem |
 
 Boîtier de mesure : sonde retirée des barrettes.
 

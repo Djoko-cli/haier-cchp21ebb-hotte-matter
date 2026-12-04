@@ -26,7 +26,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 - [x] Câble de sortie (2,50 m mesurés à l'étape 0, plus la marge ; Kapton dans la hotte, tresse partout, faisceau à plat au trou latéral)
 - [x] Adaptateur
-- [ ] Contrôles avant la première mise sous tension (WIRING §12, lignes 1 à 10)
+- [x] Contrôles avant la première mise sous tension (WIRING §12, lignes 1 à 10) (04/12 ; ligne 8 visuelle à la pose, ligne 10 remplacée par les cavités deux à deux)
 
 ### Tâche 5 : Étape 2 : adaptateur et boîtier en place
 
