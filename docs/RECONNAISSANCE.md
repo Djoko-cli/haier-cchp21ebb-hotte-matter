@@ -430,7 +430,7 @@ boîtier de mesure ; branchée pour la lecture ; débranchée pour la retirer.
 Seulement si `+` ≈ 5 V. **Il n'y a aucun secteur** : la sonde peut être sur
 l'USB du Mac. ☐ Étape sautée (`+` ≈ 12 V).
 
-**Date :**
+**Date :** 04/12/2026, 20 h 28 à 20 h 36 (variante Wi-Fi ; sonde `8edfb6a` sur chargeur USB mural ; captures `logs/2026-12-04-20*-etape4-*.jsonl`, aucun trou de `n`)
 
 **Conditions :** hotte débranchée depuis 5 min, boîtier ouvert.
 
@@ -450,16 +450,28 @@ lignes perdues se voient aux trous de `n`. Session chiffrée vérifiée le 04/12
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | fiche de l'adaptateur retirée de `CN3` (sinon le 5 V de la sonde alimenterait aussi la carte) | visuel | | | |
-| 2 | polarité sans le panneau : fiche du panneau retirée de l'embase, `J2` fermé, USB de la sonde branché ; `TP+` par rapport à `TP−` | 20 V continu | de +4,5 à +5,3 V, positif (un port USB peut monter à 5,25 V) | | sinon **ARRÊT** ; puis débrancher l'USB |
-| 3 | USB débranché : en option, 10 kΩ entre `TP_Dp` et `TP+`, si le pull-up est côté carte (étape 2b) | visuel | | ☐ posée ☐ non | |
-| 4 | fiche du panneau sur l'embase, puis USB branché, sans toucher les touches (le circuit tactile se calibre) | — | | | |
-| 5 | le panneau émet-il tout seul ? Comment ? (`etape4-repos`, sans toucher) | fichier de capture | | | |
-| 6 | voyants quand on touche la lumière (`etape4-lumiere`) | — | s'allument seuls : le panneau pilote ses voyants ; restent éteints : la carte les pilote (cas favorable) | | |
-| 7 | voyants quand on touche « marche » (`etape4-marche`) | — | idem | | |
-| 8 | voyants quand on touche la vitesse 1 (`etape4-v1`) | — | idem | | |
-| 9 | voyants quand on touche la vitesse 2 (`etape4-v2`) | — | idem | | |
-| 10 | voyants quand on touche la vitesse 3 (`etape4-v3`) | — | idem | | |
+| 1 | fiche de l'adaptateur retirée de `CN3` (sinon le 5 V de la sonde alimenterait aussi la carte) | visuel | | faite | |
+| 2 | polarité sans le panneau : fiche du panneau retirée de l'embase, `J2` fermé, USB de la sonde branché ; `TP+` par rapport à `TP−` | 20 V continu | de +4,5 à +5,3 V, positif (un port USB peut monter à 5,25 V) | **+4,934 V** | sinon **ARRÊT** ; puis débrancher l'USB |
+| 3 | USB débranché : en option, 10 kΩ entre `TP_Dp` et `TP+`, si le pull-up est côté carte (étape 2b) | visuel | | ☐ posée ☒ non (pas utile : `D` émis par le panneau) | |
+| 4 | fiche du panneau sur l'embase, puis USB branché, sans toucher les touches (le circuit tactile se calibre) | — | | faite, rien touché pendant 30 s | |
+| 5 | le panneau émet-il tout seul ? Comment ? (`etape4-repos`, sans toucher) | fichier de capture | | **oui** : une trame de 53 ms **toutes les 500 ms**, toujours la même au repos (60/60) : 4,5 ms puis 65 durées de 750 µs (`etape4-repos`) | |
+| 6 | voyants quand on touche la lumière (`etape4-lumiere`) | — | s'allument seuls : le panneau pilote ses voyants ; restent éteints : la carte les pilote (cas favorable) | **le voyant suit les appuis tout seul** (allumé, puis éteint ; sans bip : buzzer sur la carte). Trame d'annonce aussitôt l'appui, puis la trame de 500 ms change de forme (4 durées de 3,75 ms) et la garde ; retour à la forme de repos à l'extinction (`etape4-lumiere`, `etape4-lumiere-2`) | |
+| 7 | voyants quand on touche « marche » (`etape4-marche`) | — | idem | voyant allumé puis éteint, seul. Trame d'annonce à chaque appui ; **la trame de 500 ms ne change pas** (`etape4-marche`) | |
+| 8 | voyants quand on touche la vitesse 1 (`etape4-v1`) | — | idem | V1 sans marche : **rien** (ni voyant, ni trame), comme en marche normale (`etape4-v1`). Avec marche : le voyant V1 s'allume, trame d'annonce puis trame de 500 ms propre à V1 (`etape4-vitesses`) | |
+| 9 | voyants quand on touche la vitesse 2 (`etape4-v2`) | — | idem | avec marche : V2 s'allume, V1 s'éteint ; trame de 500 ms propre à V2 (`etape4-vitesses`) | |
+| 10 | voyants quand on touche la vitesse 3 (`etape4-v3`) | — | idem | avec marche : V3 s'allume, V2 s'éteint ; trame propre à V3. Puis marche, vitesse engagée : **marche clignote, V3 reste allumée** (marche prolongée, comme en usage normal) ; trame d'annonce, trame de 500 ms inchangée (V3) (`etape4-vitesses`) | |
+
+**Lecture (04/12/2026) : le panneau est le cerveau de l'interface.** Sans la
+carte, il gère seul ses voyants et tout l'automate des touches : vitesse refusée
+sans marche, une vitesse chasse l'autre, marche prolongée (clignotement) quand
+on éteint avec une vitesse engagée. Il annonce chaque appui par une trame
+immédiate (67 durées) et répète son état toutes les 500 ms (66 durées) :
+lumière et vitesse y figurent ; la marche seule n'y change rien. C'est le cas
+défavorable de la grille (le panneau pilote ses voyants) : pour des voyants
+synchronisés avec une commande externe, il faudra parler au panneau, ou se
+placer entre le panneau et la carte. À trancher à l'étape 6, après avoir vu si
+la carte répond sur `D` (étape 5). Résumé des motifs :
+`.superpowers/etape4/resume.py <capture>` (local).
 
 **Sortie, dans cet ordre :**
 - [ ] 1. débrancher l'USB ;
