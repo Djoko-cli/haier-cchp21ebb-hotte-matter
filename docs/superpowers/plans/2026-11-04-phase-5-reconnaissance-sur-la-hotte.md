@@ -24,8 +24,8 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 4 : Câble de sortie et adaptateur (FABRICATION §7, §8 et §9.1)
 
-- [ ] Câble de sortie (2,50 m mesurés à l'étape 0, plus la marge ; Kapton dans la hotte, tresse partout, faisceau à plat au trou latéral)
-- [ ] Adaptateur
+- [x] Câble de sortie (2,50 m mesurés à l'étape 0, plus la marge ; Kapton dans la hotte, tresse partout, faisceau à plat au trou latéral)
+- [x] Adaptateur
 - [ ] Contrôles avant la première mise sous tension (WIRING §12, lignes 1 à 10)
 
 ### Tâche 5 : Étape 2 : adaptateur et boîtier en place

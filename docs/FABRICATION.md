@@ -640,6 +640,17 @@ vers noir/blanc/rouge 0 Ω ; blanc↔marron 0 Ω avec `J1`, OL sans ; rouge↔bl
 noir↔rouge, noir↔blanc OL ; cavités `−`/`D`/`+` de la fiche `CN3` vers
 noir/marron/rouge 0 Ω. Reste : Kapton et coque, puis le câble (§7).
 
+**Câble du 04/12/2026.** D (bord de la coque → trou latéral) mesuré à 15 cm ;
+tresse courte de la coque à 13 cm, Kapton de 5 mm à 20 cm (tours en plus de
+13,5 à 16,5 cm), tresse longue dès 17 cm, positions relevées à la règle (13, 15
+et 17 cm). Fiche XH 4 broches précâblée soudée fil à fil, soudures décalées de
+1 cm, gaine de 3 mm sur chacune. Contrôles, fiche hors du boîtier, adaptateur
+pas posé (valeurs annoncées par l'utilisateur) : fiche 4 br. `−`, `+`, `Dc` vers
+`−`, `+`, `D` de la fiche `CN3` : 0 Ω ; `Dp` vers la broche du milieu de `XH3`
+(G16) : 0 Ω ; `−`/`+`, `−`/`Dp`, `−`/`Dc`, `+`/`Dp`, `+`/`Dc` : OL ; `Dp`/`Dc`
+avec `J1` : 0,6 Ω. `J1` retiré : `Dp`/`Dc` OL, `Dc` vers `D` de `CN3` 0 Ω, `Dp`
+vers `D` de `CN3` OL (blanc et marron dans le bon ordre).
+
 ### 8.5 Gaine
 
 **Coque retenue le 03/12 (choix B) :** bac à rebord et couvercle clipsé, en PETG,
