@@ -42,7 +42,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 7 : Étape 4 : panneau seul, hotte débranchée
 
-- [ ] On sait qui pilote les voyants
+- [x] On sait qui pilote les voyants (04/12 : le panneau, seul ; il émet son état toutes les 500 ms ; la carte bipe sans lui)
 
 ### Tâche 8 : Étape 5 : capture en place
 

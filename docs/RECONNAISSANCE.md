@@ -318,7 +318,7 @@ sortie de l'étape 4) :
 
 | Date | Pourquoi le boîtier a été ouvert | `TP−`, `TP+`, `TP_Dp`, `TP_Dc` : OL dans les deux sens ? | Décision |
 |---|---|---|---|
-| | | | |
+| 04/12/2026 | sortie de l'étape 4 (fiche de l'adaptateur retirée puis remise sur `CN3`) | oui, OL partout (8 lectures) | conforme |
 
 ### Étape 2c : essai à vide
 
@@ -483,11 +483,11 @@ fournir. Cause : la consigne « hotte débranchée pendant toute l'étape » n'�
 pas répétée dans le guidage (corrigé).
 
 **Sortie, dans cet ordre :**
-- [ ] 1. débrancher l'USB ;
-- [ ] 2. ouvrir `J2` ; retirer la 10 kΩ si elle a été posée ;
-- [ ] 3. remettre la fiche de l'adaptateur sur `CN3` ;
-- [ ] 4. fermer le couvercle et remettre le filtre, sans rien pincer ;
-- [ ] 5. refaire l'étape 2b, qui se mesure couvercle fermé et filtre remis (ligne
+- [x] 1. débrancher l'USB ;
+- [x] 2. ouvrir `J2` ; retirer la 10 kΩ si elle a été posée ;
+- [x] 3. remettre la fiche de l'adaptateur sur `CN3` ;
+- [x] 4. fermer le couvercle et remettre le filtre, sans rien pincer ;
+- [x] 5. refaire l'étape 2b, qui se mesure couvercle fermé et filtre remis (ligne
   ajoutée au tableau des nouveaux passages).
 
 Le couvercle et le filtre passent avant l'étape 2b : elle se mesure ainsi, et
