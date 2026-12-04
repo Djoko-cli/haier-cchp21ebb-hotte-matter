@@ -49,7 +49,7 @@ D'après [WIRING.md §11](WIRING.md#11-nomenclature) et les plans.
 | Pièce | Quantité | Remarque |
 |---|---|---|
 | fil UL1007 (ou UL1015), au moins 300 V : noir, rouge, blanc, marron | 4 × environ 2,80 m | 22 AWG, 5 m par couleur en main ; le blanc est très clair, presque gris |
-| ruban Kapton (en main) | environ 50 cm de faisceau, à demi-recouvrement | règle 5 : seconde isolation dans la hotte et au passage |
+| ruban Kapton (en main) | environ 20 cm de faisceau (coque → trou + 5 cm), à demi-recouvrement | règle 5 : seconde isolation dans la hotte et au passage |
 | gaine tressée d'environ 10 mm, extensible (en main) | toute la longueur | protection contre les frottements |
 | fiche XH 4 broches et 4 fils sertis | 1 | côté boîtier de mesure |
 | gaine thermorétractable de 3 mm (30 cm en main) | 4 × 2 cm | une par soudure de fil |
@@ -488,13 +488,15 @@ plat pendant les mesures.
 | 4 | `D_carte` | marron | E2 | contact 4 | G1 → `TP_Dc` |
 
 1. **Couper les 4 fils** à la longueur de l'étape 0 (ligne 6b), plus une marge.
-2. **Isoler et gainer** (règle 5, ajustée le 03/12), avant de souder les bouts :
-   sur les 50 cm qui seront dans la hotte et au passage, enrouler le faisceau
-   des 4 fils de **Kapton en spirale, à demi-recouvrement** (chaque tour couvre
-   la moitié du précédent), en commençant à 5 mm du bord de l'adaptateur et en
-   dépassant de quelques centimètres après le passage de la tôle. Puis enfiler
-   la **gaine tressée** sur toute la longueur. Côté boîtier, elle s'arrête juste
-   avant les soudures de la fiche.
+2. **Isoler et gainer** (règle 5, ajustée le 03/12), avant de souder le bout
+   boîtier. La coque est à **15 cm** du trou latéral (D, mesuré le 04/12).
+   Repères au feutre depuis le bord de la coque : 13, 15 (trou), 17 et 20 cm.
+   **Kapton en spirale, à demi-recouvrement** (chaque tour couvre la moitié du
+   précédent), les 4 fils à plat, de 5 mm à 20 cm ; 3 ou 4 tours de plus de
+   13,5 à 16,5 cm. Puis la **gaine tressée en deux morceaux**, enfilés par le
+   bout boîtier, le plus court d'abord : coque → 13 cm, puis 17 cm → 2 cm avant
+   les soudures de la fiche. Bouts de tresse coupés à chaud et tenus par deux
+   tours de Kapton.
 3. **Repérer l'ordre de la fiche** : l'enficher sur `X1` (vide ou déjà
    garnie) et marquer au feutre la cavité qui tombe sur le trou J1 : c'est
    celle du noir (`−`). Puis rouge (I1), blanc (H1), marron (G1). Contacts
