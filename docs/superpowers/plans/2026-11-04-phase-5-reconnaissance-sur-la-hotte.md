@@ -37,7 +37,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 ### Tâche 6 : Étape 3 : mesures au multimètre
 
 - [x] 3a : fuite en charge, avant tout Mac ou analyseur (04/12 : 0,12 mA ; `−` flottant, étape 1 ligne b démentie)
-- [ ] 3b : tensions
+- [x] 3b : tensions (04/12 : `+` 4,99 V ; `D` haut avec trafic continu)
 - [ ] 3c : test du pull-up
 
 ### Tâche 7 : Étape 4 : panneau seul, hotte débranchée

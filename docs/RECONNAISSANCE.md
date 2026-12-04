@@ -360,43 +360,51 @@ sur `TP−`, l'autre pince sur la vis de terre de la carcasse, résistance de
 
 ### 3b. Tensions
 
-**Date :**
+**Date :** 04/12/2026 (multimètre BSIDE S11 en DC, valeurs moyennées par l'afficheur ; COM sur `TP−`)
 
 **Conditions :** hotte débranchée pour poser les pinces : COM sur `TP−`, V sur
 `TP+` (lignes 1 à 7), puis V sur `TP_Dp` (lignes 8 à 18).
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | `+` en veille | 20 V continu | environ 5 V ou environ 12 V, positif | | négatif : adaptateur inversé, **ARRÊT** |
-| 2 | `+` après « marche » | 20 V continu | stable | | |
-| 3 | `+` lumière allumée | 20 V continu | stable | | |
-| 4 | `+` vitesse 1 | 20 V continu | stable | | |
-| 5 | `+` vitesse 2 | 20 V continu | stable | | |
-| 6 | `+` vitesse 3 | 20 V continu | stable | | |
-| 7 | `+` pendant un appui bref (1 à 2 s) | 20 V continu | stable | | |
-| 8 | `D` en veille (et fréquence, rapport cyclique si possible) | 20 V continu ; Hz ; % | voir la lecture ci-dessous | | |
-| 9 | `D` après « marche » | idem | | | |
-| 10 | `D` lumière allumée | idem | | | |
-| 11 | `D` vitesse 1 | idem | | | |
-| 12 | `D` vitesse 2 | idem | | | |
-| 13 | `D` vitesse 3 | idem | | | |
-| 14 | `D` pendant un appui bref sur la lumière | idem | | | |
-| 15 | `D` pendant un appui bref sur « marche » | idem | | | |
-| 16 | `D` pendant un appui bref sur la vitesse 1 | idem | | | |
-| 17 | `D` pendant un appui bref sur la vitesse 2 | idem | | | |
-| 18 | `D` pendant un appui bref sur la vitesse 3 | idem | | | |
+| 1 | `+` en veille | 20 V continu | environ 5 V ou environ 12 V, positif | **4,988 V** (au branchement, en AC par erreur d'abord : ondulation 33 à 42 mV) | négatif : adaptateur inversé, **ARRÊT** |
+| 2 | `+` après « marche » | 20 V continu | stable | stable, 4,984 à 4,988 V | |
+| 3 | `+` lumière allumée | 20 V continu | stable | idem | |
+| 4 | `+` vitesse 1 | 20 V continu | stable | idem | |
+| 5 | `+` vitesse 2 | 20 V continu | stable | idem | |
+| 6 | `+` vitesse 3 | 20 V continu | stable | idem | |
+| 7 | `+` pendant un appui bref (1 à 2 s) | 20 V continu | stable | stable, 4,984 à 4,988 V | |
+| 8 | `D` en veille (et fréquence, rapport cyclique si possible) | 20 V continu ; Hz ; % | voir la lecture ci-dessous | fluctue vite et en permanence entre **4,28 et 4,84 V** (86 à 97 % de `+`), parfois posé vers 4,5 V | |
+| 9 | `D` après « marche » | idem | | comme 8 ; creux à 3,7 V au moment de l'appui | |
+| 10 | `D` lumière allumée | idem | | comme 8 ; creux à 4,0 V à l'appui | |
+| 11 | `D` vitesse 1 | idem | | comme 8 ; creux à 3,8 V à l'appui | |
+| 12 | `D` vitesse 2 | idem | | comme 11 | |
+| 13 | `D` vitesse 3 | idem | | comme 11 | |
+| 14 | `D` pendant un appui bref sur la lumière | idem | | creuse à 3,7 V puis remonte | |
+| 15 | `D` pendant un appui bref sur « marche » | idem | | creuse à 3,7 V | |
+| 16 | `D` pendant un appui bref sur la vitesse 1 | idem | | creuse vers 3,7 à 3,8 V | |
+| 17 | `D` pendant un appui bref sur la vitesse 2 | idem | | idem | |
+| 18 | `D` pendant un appui bref sur la vitesse 3 | idem | | idem | |
 
 Lecture (cocher ce qui s'applique) :
 
 | Observation | Lecture probable | ☐ |
 |---|---|---|
 | `V(+,−)` négatif | adaptateur inversé : **ARRÊT** | ☐ |
-| `+` ≈ 5 V | sortie de l'abaisseur IC4 : l'étape 4 est possible | ☐ |
+| `+` ≈ 5 V | sortie de l'abaisseur IC4 : l'étape 4 est possible | ☒ |
 | `+` ≈ 12 V | rail du flyback : on saute l'étape 4 | ☐ |
 | `D` stable à `+`, avec des creux seulement pendant les appuis | trafic sur événement, repos haut : plutôt A | ☐ |
 | `D` entre 40 et 60 % de `+` en permanence | trames continues : plutôt B | ☐ |
 | `D` ≈ 0 V au repos, avec de l'activité | UART inversé, repos bas (type Krona) | ☐ |
 | une tension continue stable, différente pour chaque touche maintenue | échelle de résistances | ☐ |
+
+Lecture du 04/12/2026 : `+` ≈ 5 V, stable dans tous les états. `D` est haut en
+moyenne mais **jamais stable, même au repos** : la moyenne lue (86 à 97 % de `+`)
+dit qu'il passe de 3 à 14 % du temps à l'état bas, en permanence ; à chaque
+appui, la part basse monte à 20 à 26 % (creux à 3,7 à 4,0 V). Aucune case de la
+grille ne colle exactement : repos haut avec un trafic continu (ni « stable à
+`+` », ni 40 à 60 %), plus dense pendant les appuis. Le multimètre ne fait que
+moyenner : l'analyseur (étapes 5 et 5b) dira la forme des trames.
 
 ### 3c. Test du pull-up
 
