@@ -462,13 +462,23 @@ Diagnostic (09 et 10/11) :
   **3,3 %**. La batterie n'est pas en cause, ni la hotte (débranchée). Avec le
   0,3 % du 04/12 à 20 h 10 et le 0,11 % du critère 4 (05/12, 12 h 42), le lien
   de la cuisine varie fortement au fil de la journée : cause dans
-  l'environnement radio. **Piste principale trouvée** : un iPad Pro allumé était
-  posé à 10 cm de la sonde pendant ces deux essais (et pendant toute l'étape 5).
-  Ping 3 (14 h 06), chargeur, même position, **iPad éloigné de plus de 3 m** :
-  **0,2 %** (5 réponses en retard ou perdues sur 1 200), contre 3,3 % cinq
-  minutes plus tôt. Règle pratique : aucun appareil Wi-Fi (tablette, téléphone)
-  à moins de 1 m de la sonde pendant une capture. Confirmation possible :
-  remettre l'iPad à 10 cm et refaire 2 min.
+  l'environnement radio. Pendant ces deux essais (et toute l'étape 5), un iPad
+  Pro allumé et la batterie Anker (Bluetooth désactivé) étaient à 10 cm de la
+  sonde. Essais suivants, 2 min chacun, hotte débranchée :
+
+  | Heure | Sonde alimentée par | Batterie | iPad | Pertes |
+  |---|---|---|---|---|
+  | 13 h 57 | batterie | à côté | à 10 cm | 2,0 % |
+  | 14 h 01 | chargeur | à côté | à 10 cm | 3,3 % |
+  | 14 h 06 | chargeur | à plus de 3 m | à plus de 3 m | 0,2 % |
+  | 14 h 11 | batterie | à côté | à plus de 3 m | 0,0 % |
+  | 14 h 15 | chargeur | à plus de 3 m | à 10 cm | 0,4 % |
+
+  Ni la batterie seule ni l'iPad seul ne refont les 2 à 3 % : soit le lien
+  s'est amélioré de lui-même après 14 h (environnement), soit les deux ensemble
+  gênent (supposé : échange Bluetooth entre l'iPad et la batterie). À trancher
+  en refaisant la configuration de 14 h 01. En attendant, règle pratique :
+  tablette et téléphone à plus de 1 m de la sonde pendant une capture.
 
 ### Critère 5 : collision (tâche 24)
 
