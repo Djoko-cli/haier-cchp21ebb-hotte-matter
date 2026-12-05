@@ -1558,11 +1558,12 @@ rebrancher.
 | *repli voyants :* panneau de rechange | seulement si l'étape 6 conclut « panneau maître et résiné » ; utile aussi pour développer E sans toucher la carte d'origine (à chercher) |
 | **panier du 05/12/2026** (voie C écartée ; PhotoMOS gardés pour d'autres projets) : AliExpress demandé par l'utilisateur ; prix relevés le 05/12 hors promotion « nouveau client », pour la Réunion, à confirmer au panier | voir les lignes suivantes |
 | voie E : programmateur SinOne **SC-Link** (AliExpress 1005013516458305, vendeur à 329 ventes ; autre offre : 1005013498699364) | **à acheter** ; environ 18 $ + 16 $ de port |
-| voie E : **5 puces SC92F8371M16U** vierges | **introuvables sur AliExpress** : LCSC C221411 (second colis), ou tout le panier chez LCSC |
+| voie E : **5 puces SC92F8371M16U** vierges | **introuvables sur AliExpress** : LCSC C221411 seulement, donc un colis LCSC est inévitable (comparaison plus bas) |
 | voie E : **support à clapet SOP-16 vers DIP-16, 150 mil** (programmer une puce sans la souder ; AliExpress 1107288077) | **à acheter** ; environ 5,60 $ |
 | voie E : **adaptateurs SOP-16 vers DIP-16** (AliExpress 32861544119) | **à acheter** ; environ 5,40 $ |
 | autres projets : **PhotoMOS AQY221N2S**, lot de 10 (AliExpress 1005010180870530 ; prix très bas, authenticité douteuse) | **à acheter** ; environ 7,70 $ |
 | assortiment de condensateurs céramique de 10 pF à 10 µF (AliExpress 1005012118948021) | **à acheter** ; environ 5,80 $ |
+| **comparaison LCSC du 05/12/2026** (panier invité ; « Réunion » proposée comme destination) : SC LINK C368613 17,68 $ ; 5 × SC92F8371M16U C221411 2,37 $ ; 5 × AQY221N2S Panasonic C425153 20,23 $ (4,05 $ pièce, 3,62 $ dès 10) ; marchandise 40,28 $. Port affiché pour un poids estimé à 1 kg : Singapore Post 15,97 $ (20 à 35 jours ouvrés), DHL Express 55,72 $ (3 à 7), UPS 100,79 $, FedEx 153 à 156 $. Incoterm FCA : droits, taxes et frais du transporteur payés à l'arrivée. **Absents de LCSC** : support à clapet et adaptateurs SOP-16 (54 adaptateurs SOP au catalogue, tous professionnels, de 26 à 468 $, aucun en stock), assortiment de condensateurs (aucune catégorie de kits de condensateurs) | relevé ; répartition entre LCSC et AliExpress à décider par l'utilisateur |
 | flux en pâte et tresse à dessouder, si le stock est bas (dessoudage de la puce pour E) | à vérifier chez l'utilisateur |
 
 ---
