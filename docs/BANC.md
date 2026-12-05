@@ -462,7 +462,13 @@ Diagnostic (09 et 10/11) :
   **3,3 %**. La batterie n'est pas en cause, ni la hotte (débranchée). Avec le
   0,3 % du 04/12 à 20 h 10 et le 0,11 % du critère 4 (05/12, 12 h 42), le lien
   de la cuisine varie fortement au fil de la journée : cause dans
-  l'environnement radio (supposé : trafic 2,4 GHz voisin ou du point d'accès).
+  l'environnement radio. **Piste principale trouvée** : un iPad Pro allumé était
+  posé à 10 cm de la sonde pendant ces deux essais (et pendant toute l'étape 5).
+  Ping 3 (14 h 06), chargeur, même position, **iPad éloigné de plus de 3 m** :
+  **0,2 %** (5 réponses en retard ou perdues sur 1 200), contre 3,3 % cinq
+  minutes plus tôt. Règle pratique : aucun appareil Wi-Fi (tablette, téléphone)
+  à moins de 1 m de la sonde pendant une capture. Confirmation possible :
+  remettre l'iPad à 10 cm et refaire 2 min.
 
 ### Critère 5 : collision (tâche 24)
 
