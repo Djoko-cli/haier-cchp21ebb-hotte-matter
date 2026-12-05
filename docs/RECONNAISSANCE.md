@@ -499,14 +499,14 @@ repère un câble pincé à la fermeture.
 
 ## Étape 5 : capture en place
 
-**Date :**
+**Date :** 05/12/2026 (à partir de 12 h 41)
 
 **Conditions :**
 - [ ] banc validé (tâches 16 et 21 : critères 1, 2 sans l'analyseur, 3 et 6 dans `BANC.md`) ; le critère 4 se fait ici, en ouverture (ci-dessous) ;
-- [ ] batterie vérifiée (30 min) : modèle et essai notés dans « Installation et instruments » ;
-- [ ] contrôles de la règle 7 (étapes 1, 2b, 3a) et test du différentiel faits ;
-- [ ] sonde sur son boîtier de mesure, fiche XH 4 br. du câble de sortie enfichée, **sur batterie** (modèle vérifié), `J2` ouvert ;
-- [ ] session réseau par Wi-Fi ; RSSI au boîtier de mesure : ____ dBm.
+- [x] batterie vérifiée (30 min) : modèle et essai notés dans « Installation et instruments » ;
+- [x] contrôles de la règle 7 (étapes 1, 2b, 3a) et test du différentiel faits ; différentiel testé le 05/12 à 12 h 40, sonde éteinte ;
+- [x] sonde sur son boîtier de mesure, fiche XH 4 br. du câble de sortie enfichée, **sur batterie** (modèle vérifié), `J2` ouvert ; boîtier sur le plan de travail ;
+- [x] session réseau par Wi-Fi ; RSSI au boîtier de mesure : −68 dBm (−73 à −66 sur 10 min).
 
 **Ouverture : critère 4 à la cuisine (décision du 04/12/2026).** Hotte en service
 au repos, sans toucher au panneau :
@@ -517,11 +517,11 @@ RSSI relevé. Sinon, **arrêt** : on traite le Wi-Fi avant les scénarios.
 
 | Critère 4 à la cuisine | Relevé |
 |---|---|
-| durée, trames reçues | |
-| trous de `n` (%) | |
-| compteurs de la sonde (hausses) | |
-| RSSI (min à max) | |
-| verdict | |
+| durée, trames reçues | 630 s ; 2 651 lignes émises par la sonde, 1 169 trames reçues sur `D` (`logs/2026-12-05-1242-critere4-cuisine.jsonl`) |
+| trous de `n` (%) | **3 lignes manquantes, 0,113 %** (n° 845, 1696, 1904, isolées, sans salve) et une ligne arrivée en retard ; `json_check.py` en compte 7 (il compte en double la ligne en retard) |
+| compteurs de la sonde (hausses) | `debord` +0, `lignes_perdues` +0, `sautes` +0 |
+| RSSI (min à max) | −73 à −66 dBm (22 relevés) |
+| verdict | **seuil de 0,1 % dépassé de peu ; accepté par l'utilisateur le 05/12** (choix 1) : pertes isolées et visibles, chaque scénario est vérifié et refait s'il est touché. Au branchement : une trame d'annonce du panneau ; en 10 min de repos, aucune trame venue de la carte |
 
 Un fichier par scénario, 10 s chacun sauf 7b2, 7c1 et 7c2 (commandes sous le
 tableau), dans cet ordre :

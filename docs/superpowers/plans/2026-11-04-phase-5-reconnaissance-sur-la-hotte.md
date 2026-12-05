@@ -46,7 +46,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 8 : Étape 5 : capture en place
 
-- [ ] Préalable : critère 4 **à la cuisine, en ouverture de l'étape 5** (décision du
+- [x] Préalable : critère 4 **à la cuisine, en ouverture de l'étape 5** (05/12 : 0,113 %, trois pertes isolées, accepté par l'utilisateur) (décision du
   04/12/2026, remplace les dix minutes de `krona` au bureau, BANC.md §8.4) : sonde en
   place, hotte en service au repos, 10 min d'enregistrement du trafic du panneau
   (une trame toutes les 500 ms, étape 4) ; trous de `n` côté Mac **sous 0,1 %**, et
