@@ -295,6 +295,13 @@ d'esp_matter 1.5.1 (§3.3, §4.4) : une montée de version les rouvre.
   Puisque la carte ne parle jamais, un panneau qui « écouterait `D` » n'y
   entendrait que lui-même : la voie C (ouverture du panneau, étape 6) est la
   seule qui garde les voyants d'origine synchronisés, sauf surprise du panneau.
+- **panneau ouvert (05/12/2026)** : une seule puce, **SinOne SC92F8371M**, qui fait
+  le tactile (un ressort-électrode par touche), les voyants et `D` (par 1 kΩ).
+  Voies retenues pour les voyants : **C** (PhotoMOS sur les ressorts) ou **E**
+  (reprogrammer cette puce : notre programme refait l'original et reçoit les
+  ordres du module) ; **D** (notre carte de panneau) en réserve. Détail et ordre
+  des essais : `RECONNAISSANCE.md`, étape 6. Les couches 2 (pilote de ligne) et 3
+  de cette spec seront à revoir selon la voie.
 
 
 Le détail est au §10.3. En résumé : la tension du `+` (3b), le pull-up de `D`
@@ -1548,7 +1555,9 @@ rebrancher.
 | fiches et embases XH 3 et 4 broches | déjà achetées pour la reconnaissance ; complément au besoin |
 | une C6 de test pour le banc Matter, si ni la SuperMini libre ni une carte du projet ne convient (Q23) | au début du point 3 |
 | *repli radio :* XIAO ESP32-C6 et antenne u.FL | seulement si la marge est sous 10 dB |
-| *repli voyants :* panneau de rechange | seulement si l'étape 6 conclut « panneau maître et résiné » |
+| *repli voyants :* panneau de rechange | seulement si l'étape 6 conclut « panneau maître et résiné » ; utile aussi pour développer E sans toucher la carte d'origine (à chercher) |
+| **prochain panier (05/12/2026), voie E :** programmateur SinOne **SC LINK** (LCSC C368613) et **5 puces SC92F8371M16U** vierges (LCSC C221411) | **à acheter** ; prix à vérifier au panier |
+| **prochain panier (05/12/2026), voie C :** **5 PhotoMOS** à faible capacité (type AQY221N2S) et quelques condensateurs de 10 à 47 pF | **à acheter** si l'essai gratuit de C est concluant, ou par avance dans le même panier |
 
 ---
 

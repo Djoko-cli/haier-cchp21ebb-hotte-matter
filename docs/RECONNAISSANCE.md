@@ -684,6 +684,30 @@ montré que le panneau pilote ses voyants et tient l'état de l'interface.
 | 8 | test 5 : au repos sans appui (7b2, 7c1, 7c2), la carte répète-t-elle son état ? Avec quelle période ? | s | trames périodiques qui portent l'état (moteur, vitesse, ⏻, lampe), ou silence | oui, **par le panneau**, toutes les 500 ms : lampe et vitesse ; **ni ⏻, ni armée, ni prolongée** | répété : au démarrage, le module du produit relira l'état sur `D` avant de publier. Silence : l'état ne se relit pas par `D` ; la parade (lecture d'état annexe) est à cadrer au sous-projet 2 |
 | 9 | test 6 : la fin de la marche prolongée laisse-t-elle une trame sur `D` (7b2) ? | — | | **oui** : annonce `01 00 00 01`, puis l'état éteint, à 14 min 59,1 s (le panneau compte la durée) | oui : le module du produit lira la fin sur le bus ; non : il la verra à la répétition suivante de l'état (test 5), ou, sans répétition, par la lecture d'état annexe (arrêt du moteur ; spec du produit, §5.9) |
 
+**Voies ouvertes après l'ouverture du panneau (05/12/2026).** La puce `IC1` est
+une **SinOne SC92F8371M** (cœur 8051, 8 Ko de flash, tactile capacitif intégré,
+programmation par 2 fils `CLK`/`DIO`, sortie sur `PRO`) : pas de puce tactile à
+part, pas de sortie par touche. Trois voies gardent des voyants synchronisés :
+
+| Voie | Principe | Inconnue principale | Réversible |
+|---|---|---|---|
+| C | un PhotoMOS par touche, sur la pastille du ressort, ajoute une capacité quand le module « appuie » ; programme d'origine intact | fiabilité de l'imitation (le tactile se recalibre) | oui (5 ou 6 fils à dessouder) |
+| D | notre propre carte de panneau, mêmes ressorts, LED et vitre ; elle émet les trames de `PROTOCOL.md` | conception d'un circuit, tactile à refaire | oui (carte d'origine rangée) |
+| E | reprogrammer la puce : notre programme refait tout l'original et reçoit les ordres du module par un fil | tactile écrit par nous (sans la bibliothèque du fabricant), outils Windows | oui (puce d'origine dessoudée et gardée) |
+
+Faits établis pour E (manuel SC LINK v1.3) : le logiciel SOC PRO51 programme,
+vérifie, efface et contrôle une puce vide, mais **ne la lit pas** ; le chiffrement
+(« 加密 ») y est coché d'office : le programme d'origine ne peut pas être
+sauvegardé. Outils sous Windows seulement ; Keil gratuit limité à 2 Ko (supposé :
+SDCC sous macOS pour compiler, SOC PRO51 pour programmer). Un ST-Link ne convient
+pas (protocole propre à SinOne).
+
+Ordre décidé avec l'utilisateur (05/12) : **essai gratuit de C d'abord** (panneau
+seul alimenté par la sonde, hotte débranchée : une petite capacité sur la pastille
+d'un ressort fait-elle réagir la touche ?) ; préparation de E en parallèle
+(relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`,
+achats groupés, spec §6.9).
+
 ### Décision de l'étape 6
 
 Entrées (en croisant avec l'étape 4) :
@@ -708,7 +732,7 @@ Règle de choix (§4 de la spec) :
 | le panneau pilote ses voyants **et** il est résiné | pas de solution propre qui respecte la contrainte des voyants : on en rediscute avec l'utilisateur, faits en main | ☐ |
 | échelle de résistances au lieu d'un bus de données | **A**, avec une résistance commutée vers `−`, si la carte pilote les voyants | ☐ |
 
-**Choix retenu :** ☐ A ☐ B ☐ C ☐ aucune (on en rediscute avec l'utilisateur) — **C pressenti**, à confirmer à l'ouverture du panneau ; sinon « aucune », et on en rediscute
+**Choix retenu :** ☐ A ☐ B ☐ C ☐ aucune (on en rediscute avec l'utilisateur) — panneau ouvert le 05/12 (ni colle ni résine) : **C ou E**, selon l'essai de C au banc (ci-dessus) ; D en réserve
 
 **Argumentaire** (critère 3 du §1) :
 
