@@ -287,6 +287,14 @@ d'esp_matter 1.5.1 (§3.3, §4.4) : une montée de version les rouvre.
   (ouverture du panneau à l'étape 6) devient la piste principale ;
 - bonne nouvelle pour C1 : l'état répété toutes les 500 ms rend sans doute la
   lecture annexe du §6.4 inutile pour la lampe et la vitesse.
+- **étape 5 (05/12/2026), hotte entière** : `D` est **à sens unique, du
+  panneau vers la carte** (aucune trame de la carte en 10 min de repos, dans
+  tous les scénarios, ni carte seule) ; la trame d'état porte la lampe et la
+  vitesse, **pas « armée » ni « prolongée »** (l'automate devra les tenir) ; le
+  panneau compte lui-même les 15 min de la prolongation (fin à 14 min 59,1 s).
+  Puisque la carte ne parle jamais, un panneau qui « écouterait `D` » n'y
+  entendrait que lui-même : la voie C (ouverture du panneau, étape 6) est la
+  seule qui garde les voyants d'origine synchronisés, sauf surprise du panneau.
 
 
 Le détail est au §10.3. En résumé : la tension du `+` (3b), le pull-up de `D`
