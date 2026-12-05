@@ -666,11 +666,11 @@ montré que le panneau pilote ses voyants et tient l'état de l'interface.
 
 | Panneau ouvert | Relevé |
 |---|---|
-| photos des deux faces (`etape6-panneau-*.jpg`) | |
-| microcontrôleur (référence) | |
-| puce tactile séparée ? référence | |
-| sorties par touche (broches, niveaux au repos et à l'appui) | |
-| connecteur vers `CN3` : pistes vers le microcontrôleur (TX seul, ou aussi une entrée ?) | |
+| photos des deux faces (`etape6-panneau-*.jpg`) | 05/12 : `etape6-panneau-face.jpg`, `etape6-panneau-dos.jpg` ; carte `AH60EC-SC`, déposée par 2 vis au châssis puis 4 vis de couvercle, ni colle ni résine |
+| microcontrôleur (référence) | une seule puce, `IC1`, boîtier à 16 pattes (SOP-16) ; inscriptions illisibles sur les photos (gros plan à faire) ; connecteur de programmation `PRO` à 4 pastilles à côté : microcontrôleur à mémoire flash |
+| puce tactile séparée ? référence | **non** : pas d'autre puce ; la détection tactile est faite par `IC1` lui-même. Électrodes : un **ressort** par touche (`K1` à `K5`, environ 4 cm de course), qui plaque un diffuseur contre la vitre, autour d'une LED (`LED1` à `LED5`) |
+| sorties par touche (broches, niveaux au repos et à l'appui) | aucune sortie numérique par touche : les pastilles des ressorts vont droit à `IC1` ; les 5 LED passent chacune par une résistance de 1 kΩ (`R2`, `R4` à `R7`) |
+| connecteur vers `CN3` : pistes vers le microcontrôleur (TX seul, ou aussi une entrée ?) | `CN1` 3 broches (`−`, `D`, `+`) ; `D` passe par **`R1` = 1 kΩ** vers `IC1` (sortie, ce qui borne un courant de conflit à environ 5 mA) ; `R3` (150 Ω) non posée ; `E1` 100 µF/16 V ; `CN2` « LED » à 2 broches, non équipé |
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
