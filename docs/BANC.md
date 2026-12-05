@@ -455,6 +455,14 @@ Diagnostic (09 et 10/11) :
   salves arrivent en retard). Mieux que le 10/11, mais pas « sans salve » : le
   critère 4 reste à refaire avant l'étape 5. Journal :
   `logs/2026-12-04-2010-ping-sonde-cuisine.log` (local).
+- **05/12/2026, même emplacement, hotte débranchée** (test demandé par
+  l'utilisateur : la batterie polluerait-elle le Wi-Fi ?) : 2 min de ping à
+  0,1 s, l'un après l'autre, sans rien déplacer : sonde **sur la batterie**
+  (13 h 57) : **2,0 %** perdus ; sonde **sur le chargeur mural** (14 h 01) :
+  **3,3 %**. La batterie n'est pas en cause, ni la hotte (débranchée). Avec le
+  0,3 % du 04/12 à 20 h 10 et le 0,11 % du critère 4 (05/12, 12 h 42), le lien
+  de la cuisine varie fortement au fil de la journée : cause dans
+  l'environnement radio (supposé : trafic 2,4 GHz voisin ou du point d'accès).
 
 ### Critère 5 : collision (tâche 24)
 
