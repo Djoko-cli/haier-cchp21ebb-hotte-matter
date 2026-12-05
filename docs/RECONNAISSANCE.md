@@ -708,6 +708,9 @@ d'un ressort fait-elle réagir la touche ?) ; préparation de E en parallèle
 (relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`,
 achats groupés, spec §6.9).
 
+**Mise à jour du 05/12/2026 : voie C écartée par l'utilisateur.** La suite est
+la voie E (D en réserve) ; l'essai de C n'est pas fait. Achats : spec §6.9.
+
 ### Décision de l'étape 6
 
 Entrées (en croisant avec l'étape 4) :
@@ -732,7 +735,7 @@ Règle de choix (§4 de la spec) :
 | le panneau pilote ses voyants **et** il est résiné | pas de solution propre qui respecte la contrainte des voyants : on en rediscute avec l'utilisateur, faits en main | ☐ |
 | échelle de résistances au lieu d'un bus de données | **A**, avec une résistance commutée vers `−`, si la carte pilote les voyants | ☐ |
 
-**Choix retenu :** ☐ A ☐ B ☐ C ☐ aucune (on en rediscute avec l'utilisateur) — panneau ouvert le 05/12 (ni colle ni résine) : **C ou E**, selon l'essai de C au banc (ci-dessus) ; D en réserve
+**Choix retenu :** ☐ A ☐ B ☐ C ☐ aucune (on en rediscute avec l'utilisateur) — panneau ouvert le 05/12 (ni colle ni résine) : **E** (reprogrammer la puce du panneau), C écartée par l'utilisateur le 05/12, D en réserve
 
 **Argumentaire** (critère 3 du §1) :
 

@@ -70,10 +70,10 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 - [x] Décodage et tests de l'étape 6 (05/12 : `docs/PROTOCOL.md`, 5 625 trames, sommes toutes justes)
 - [ ] Corriger `tools/analyse.py auto` : il retient un UART à 2 400 bauds et rate la distance d'impulsion (T = 750 µs, « 1 » = 5 T, en-tête 9 + 4,5 ms)
 - [x] Panneau ouvert (05/12 : SinOne SC92F8371M, tactile intégré, ressorts-électrodes ; photos `etape6-panneau-*.jpg`)
-- [ ] Essai gratuit de la voie C au banc : panneau seul alimenté par la sonde, hotte débranchée ; une capacité sur la pastille d'un ressort fait-elle réagir la touche, de façon répétable ?
+- [-] Essai gratuit de la voie C au banc : non fait, voie C écartée par l'utilisateur le 05/12
 - [ ] Préparation de la voie E : relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`, outils Windows essayés
-- [ ] Achats du prochain panier (spec §6.9) : SC LINK, 5 SC92F8371M16U, 5 PhotoMOS
-- [ ] Architecture choisie : C, E (ou D en réserve)
+- [ ] Achats (spec §6.9) : SC-Link, support SOP-16, adaptateurs, PhotoMOS (autres projets), condensateurs sur AliExpress ; 5 SC92F8371M16U chez LCSC (absentes d'AliExpress)
+- [ ] Architecture choisie : E pressentie (C écartée le 05/12, D en réserve) ; à confirmer après la préparation
 - [ ] Avenant d'injection écrit
 
 ### Tâche 11 : Étape 7 : premier essai d'injection

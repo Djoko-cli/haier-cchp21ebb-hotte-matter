@@ -1556,12 +1556,13 @@ rebrancher.
 | une C6 de test pour le banc Matter, si ni la SuperMini libre ni une carte du projet ne convient (Q23) | au début du point 3 |
 | *repli radio :* XIAO ESP32-C6 et antenne u.FL | seulement si la marge est sous 10 dB |
 | *repli voyants :* panneau de rechange | seulement si l'étape 6 conclut « panneau maître et résiné » ; utile aussi pour développer E sans toucher la carte d'origine (à chercher) |
-| **panier unique C + E (décision du 05/12/2026)** : les deux voies demandent des achats ; un seul colis couvre les deux, l'essai des fils torsadés décidera seulement de la voie à construire d'abord | voir les lignes suivantes ; prix relevés le 05/12 sur des pages en cache, à confirmer au panier |
-| voie E : programmateur SinOne **SC LINK** (LCSC C368613 ; prévu pour les séries 92F/93F d'après son manuel) | **à acheter** ; environ 13 à 15 $ ; stock incertain |
-| voie E : **5 puces SC92F8371M16U** vierges (LCSC C221411, SOP-16) | **à acheter** |
-| voie E : **3 adaptateurs SOP-16 vers DIP-16**, pour développer sur la plaque d'essai | **à acheter** |
-| voie C : **6 PhotoMOS AQY221N2S** (LCSC C425153 ; capacité de sortie 1 pF typique ; 5 touches et une de rechange) | **à acheter** ; environ 4 à 5 $ pièce |
-| voie C : condensateurs céramique de **10, 22 et 47 pF** (quelques-uns de chaque) | **à acheter** |
+| **panier du 05/12/2026** (voie C écartée ; PhotoMOS gardés pour d'autres projets) : AliExpress demandé par l'utilisateur ; prix relevés le 05/12 hors promotion « nouveau client », pour la Réunion, à confirmer au panier | voir les lignes suivantes |
+| voie E : programmateur SinOne **SC-Link** (AliExpress 1005013516458305, vendeur à 329 ventes ; autre offre : 1005013498699364) | **à acheter** ; environ 18 $ + 16 $ de port |
+| voie E : **5 puces SC92F8371M16U** vierges | **introuvables sur AliExpress** : LCSC C221411 (second colis), ou tout le panier chez LCSC |
+| voie E : **support à clapet SOP-16 vers DIP-16, 150 mil** (programmer une puce sans la souder ; AliExpress 1107288077) | **à acheter** ; environ 5,60 $ |
+| voie E : **adaptateurs SOP-16 vers DIP-16** (AliExpress 32861544119) | **à acheter** ; environ 5,40 $ |
+| autres projets : **PhotoMOS AQY221N2S**, lot de 10 (AliExpress 1005010180870530 ; prix très bas, authenticité douteuse) | **à acheter** ; environ 7,70 $ |
+| assortiment de condensateurs céramique de 10 pF à 10 µF (AliExpress 1005012118948021) | **à acheter** ; environ 5,80 $ |
 | flux en pâte et tresse à dessouder, si le stock est bas (dessoudage de la puce pour E) | à vérifier chez l'utilisateur |
 
 ---
