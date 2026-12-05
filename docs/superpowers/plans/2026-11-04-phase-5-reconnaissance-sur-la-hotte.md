@@ -67,7 +67,8 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   photos des deux faces, références des puces, et surtout la **puce tactile** :
   est-elle séparée du microcontrôleur, avec une sortie numérique par touche ? (voie C,
   piste principale depuis l'étape 4 : c'est le panneau qui pilote les voyants)
-- [ ] Décodage et tests de l'étape 6
+- [x] Décodage et tests de l'étape 6 (05/12 : `docs/PROTOCOL.md`, 5 625 trames, sommes toutes justes)
+- [ ] Corriger `tools/analyse.py auto` : il retient un UART à 2 400 bauds et rate la distance d'impulsion (T = 750 µs, « 1 » = 5 T, en-tête 9 + 4,5 ms)
 - [ ] Architecture choisie : A, B ou C
 - [ ] Avenant d'injection écrit
 

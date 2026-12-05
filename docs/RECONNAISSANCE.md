@@ -652,7 +652,7 @@ Captures de la sonde versées dans `captures/` :
 
 ## Étape 6 : décodage et choix de l'architecture
 
-**Date :**
+**Date :** 05/12/2026 (décodage ; panneau pas encore ouvert)
 
 **Conditions :** captures des étapes 5 et 5b ; `tools/analyse.py`.
 
@@ -674,15 +674,15 @@ montré que le panneau pilote ses voyants et tient l'état de l'interface.
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | seuil de silence choisi après coup (`analyse.py trames --silence`) | µs | | | |
-| 2 | `analyse.py auto` : hypothèse retenue et taux d'erreur | — | UART (débits bas de 300 à 1 200 bauds compris, repos bas compris), distance d'impulsion (type WTC6534), ou Manchester | | |
-| 3 | `analyse.py diff` : bits de chaque touche et de chaque état | — | | | |
-| 4 | test 1 : après le relâchement, la trame revient-elle à « aucune touche » ? | — | oui : la carte détient l'état de la hotte | | |
-| 5 | test 2 : la carte répond-elle après chaque trame ? Avec quel délai ? | — | | | |
-| 6 | test 3 : y a-t-il des silences plus longs qu'une trame, où l'on pourrait injecter ? | — | | | |
-| 7 | test 4 : la carte émet-elle son état ou un paquet de voyants ? | — | | | |
-| 8 | test 5 : au repos sans appui (7b2, 7c1, 7c2), la carte répète-t-elle son état ? Avec quelle période ? | s | trames périodiques qui portent l'état (moteur, vitesse, ⏻, lampe), ou silence | | répété : au démarrage, le module du produit relira l'état sur `D` avant de publier. Silence : l'état ne se relit pas par `D` ; la parade (lecture d'état annexe) est à cadrer au sous-projet 2 |
-| 9 | test 6 : la fin de la marche prolongée laisse-t-elle une trame sur `D` (7b2) ? | — | | | oui : le module du produit lira la fin sur le bus ; non : il la verra à la répétition suivante de l'état (test 5), ou, sans répétition, par la lecture d'état annexe (arrêt du moteur ; spec du produit, §5.9) |
+| 1 | seuil de silence choisi après coup (`analyse.py trames --silence`) | µs | | 5 000 µs (seuil de la sonde) ; les trames sont séparées d'elles-mêmes par environ 447 ms de repos ; le bas de 9 ms de l'en-tête tombe dans ce silence (`PROTOCOL.md` §2) | |
+| 2 | `analyse.py auto` : hypothèse retenue et taux d'erreur | — | UART (débits bas de 300 à 1 200 bauds compris, repos bas compris), distance d'impulsion (type WTC6534), ou Manchester | `auto` retient à tort un UART à 2 400 bauds (0 erreur sur un signal presque carré) ; codage réel : **distance d'impulsion**, T = 750 µs, « 0 » = espace de 1 T, « 1 » = espace de 5 T, en-tête 9 ms + 4,5 ms (famille NEC), 32 bits poids fort d'abord, somme de contrôle ; 5 625 trames, 5 625 sommes justes | |
+| 3 | `analyse.py diff` : bits de chaque touche et de chaque état | — | | octet 0 : `0x48` lampe, `0x01` annonce ; octet 1 : `0x00` ; octet 2 : vitesse (`0x00`, `0x02`, `0x03`, `0x04`) ; octet 3 : somme (`PROTOCOL.md` §3 et §5) | |
+| 4 | test 1 : après le relâchement, la trame revient-elle à « aucune touche » ? | — | oui : la carte détient l'état de la hotte | **non** : après l'annonce, la trame garde le nouvel état. C'est le **panneau** qui détient l'état (étape 4 : il le tient sans la carte) | |
+| 5 | test 2 : la carte répond-elle après chaque trame ? Avec quel délai ? | — | | **non, jamais** : aucune trame de la carte, dans aucun scénario | |
+| 6 | test 3 : y a-t-il des silences plus longs qu'une trame, où l'on pourrait injecter ? | — | | oui : environ 447 ms de repos entre deux trames (90 % du temps) ; mais la ligne est tenue haute activement (3c) | |
+| 7 | test 4 : la carte émet-elle son état ou un paquet de voyants ? | — | | **non** : la carte n'émet rien | |
+| 8 | test 5 : au repos sans appui (7b2, 7c1, 7c2), la carte répète-t-elle son état ? Avec quelle période ? | s | trames périodiques qui portent l'état (moteur, vitesse, ⏻, lampe), ou silence | oui, **par le panneau**, toutes les 500 ms : lampe et vitesse ; **ni ⏻, ni armée, ni prolongée** | répété : au démarrage, le module du produit relira l'état sur `D` avant de publier. Silence : l'état ne se relit pas par `D` ; la parade (lecture d'état annexe) est à cadrer au sous-projet 2 |
+| 9 | test 6 : la fin de la marche prolongée laisse-t-elle une trame sur `D` (7b2) ? | — | | **oui** : annonce `01 00 00 01`, puis l'état éteint, à 14 min 59,1 s (le panneau compte la durée) | oui : le module du produit lira la fin sur le bus ; non : il la verra à la répétition suivante de l'état (test 5), ou, sans répétition, par la lecture d'état annexe (arrêt du moteur ; spec du produit, §5.9) |
 
 ### Décision de l'étape 6
 
@@ -690,13 +690,13 @@ Entrées (en croisant avec l'étape 4) :
 
 | Entrée | Source | Relevé |
 |---|---|---|
-| voyants du panneau seul quand on touche | étape 4 | ☐ s'allument seuls ☐ restent éteints ☐ étape sautée : seul le test 4 renseigne |
-| état ou paquet de voyants émis par la carte | test 4 | ☐ oui ☐ non |
-| `D` en drain ouvert ou en push-pull | étapes 3c et 5b | |
-| silences exploitables | test 3 | |
-| trafic continu, ou réponse attendue dans un délai court | étape 3b, tests 2 et 3 | |
-| le panneau s'ouvre ; il est résiné | étape 0 | |
-| échelle de résistances au lieu d'un bus de données | étape 3b | |
+| voyants du panneau seul quand on touche | étape 4 | ☒ s'allument seuls ☐ restent éteints ☐ étape sautée : seul le test 4 renseigne |
+| état ou paquet de voyants émis par la carte | test 4 | ☐ oui ☒ non |
+| `D` en drain ouvert ou en push-pull | étapes 3c et 5b | push-pull probable (3c : 0,07 V de chute sous 47 kΩ) ; 5b à faire |
+| silences exploitables | test 3 | oui, environ 447 ms entre deux trames |
+| trafic continu, ou réponse attendue dans un délai court | étape 3b, tests 2 et 3 | une trame d'état toutes les 500 ms ; aucune réponse |
+| le panneau s'ouvre ; il est résiné | étape 0 | pas encore ouvert (vissé) : ouverture prévue en tête de cette étape |
+| échelle de résistances au lieu d'un bus de données | étape 3b | non : bus de données |
 
 Règle de choix (§4 de la spec) :
 
@@ -704,15 +704,23 @@ Règle de choix (§4 de la spec) :
 |---|---|---|
 | **la carte pilote les voyants** (voyants éteints à l'étape 4, ou paquet de voyants émis par la carte), `D` en drain ouvert avec des silences exploitables | **A** | ☐ |
 | **la carte pilote les voyants**, mais trafic continu, réponse attendue dans un délai court, ou `D` en push-pull | **B** | ☐ |
-| **le panneau pilote ses voyants** (il les allume seul et la carte n'émet aucun état), ou `D` unidirectionnel sans état renvoyé | **C**, si le panneau s'ouvre | ☐ |
+| **le panneau pilote ses voyants** (il les allume seul et la carte n'émet aucun état), ou `D` unidirectionnel sans état renvoyé | **C**, si le panneau s'ouvre | ☒ (les deux conditions sont réunies) |
 | le panneau pilote ses voyants **et** il est résiné | pas de solution propre qui respecte la contrainte des voyants : on en rediscute avec l'utilisateur, faits en main | ☐ |
 | échelle de résistances au lieu d'un bus de données | **A**, avec une résistance commutée vers `−`, si la carte pilote les voyants | ☐ |
 
-**Choix retenu :** ☐ A ☐ B ☐ C ☐ aucune (on en rediscute avec l'utilisateur)
+**Choix retenu :** ☐ A ☐ B ☐ C ☐ aucune (on en rediscute avec l'utilisateur) — **C pressenti**, à confirmer à l'ouverture du panneau ; sinon « aucune », et on en rediscute
 
 **Argumentaire** (critère 3 du §1) :
 
-> (à rédiger : faits relevés, règle appliquée, ce qui reste incertain)
+> Faits (05/12/2026) : sans la carte, le panneau allume seul ses voyants et tient
+> tout l'automate (étape 4) ; `D` va du panneau vers la carte seulement, la carte
+> n'émet jamais (étape 5, tests 2, 4 et `panneau-off`) ; le panneau répète son état
+> toutes les 500 ms (test 5). Règle appliquée : ligne C. A et B sont exclues : une
+> trame injectée vers la carte serait contredite par la trame suivante du panneau,
+> et ses voyants ne suivraient pas (critère éliminatoire du cadrage). Incertain :
+> le panneau s'ouvre-t-il, et sa détection tactile se laisse-t-elle actionner
+> proprement (puce à part avec sortie par touche, ou électrodes) ; push-pull à
+> confirmer en 5b.
 
 **Avenant d'injection**, écrit quel que soit le choix, chiffré d'après
 `PROTOCOL.md`, et relu par l'utilisateur avant l'étape 7 :
@@ -729,7 +737,7 @@ Règle de choix (§4 de la spec) :
 | pour B : le mode relais ; pour C : le prototype PhotoMOS | |
 
 **Sortie :**
-- [ ] `docs/PROTOCOL.md` est rédigé ;
+- [x] `docs/PROTOCOL.md` est rédigé (05/12) ;
 - [ ] le choix est argumenté ci-dessus ;
 - [ ] l'avenant est écrit (lien : ____) ;
 - [ ] l'avenant est relu par l'utilisateur (date : ____).
