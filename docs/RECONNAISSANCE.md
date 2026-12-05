@@ -532,26 +532,26 @@ sonde garde en NVS le dernier mode choisi, peut-être `changements`.
 
 | # | Mesure | Calibre | Attendu | Relevé | Décision |
 |---|---|---|---|---|---|
-| 1 | veille (`veille`) | — | un fichier de 10 s | | |
-| 2 | marche (`marche`) | — | idem | | |
-| 3 | lumière allumée (`lumiere-on`) | — | idem | | |
-| 4 | lumière éteinte (`lumiere-off`) | — | idem | | |
-| 5a | vitesse 1 (`v1`) | — | idem | | |
-| 5b | vitesse 2 (`v2`) | — | idem | | |
-| 5c | vitesse 3 (`v3`) | — | idem | | |
-| 6 | arrêt (`arret`) : depuis V2 (moteur en marche depuis 10 s au moins) ; appui sur V2 vers 1 s ; moteur arrêté et ⏻ fixe, appui sur « marche » vers 6 s | — | idem ; hotte éteinte, ⏻ éteint, sans clignotement | | ⏻ qui clignote : « marche » est partie moteur tournant ; on éteint (V2, puis « marche ») et on refait le scénario |
-| 6b | vitesse appuyée **sans** marche (`v-sans-marche`) : marche éteinte, appui sur V2 | — | idem ; pas de bip (étape −1, ligne 1) | | une trame sur `D` : la carte reçoit la touche et l'ignore ; aucune trame : c'est le panneau qui garde l'état « marche » |
-| 7 | chaque bip entendu (`bip-<touche>`) | — | idem | | |
-| 7b1 | début de la marche prolongée (`prol-debut`) : « marche », V2, 10 s d'attente ; enregistrement lancé, appui sur « marche » vers 2 s | — | un fichier de 10 s ; moteur toujours en V2, ⏻ clignote à 1 Hz, bip (étape −1, ligne 3) | | trame de « marche » moteur tournant, identique ou non à celle de « marche » moteur arrêté. Une activité à 1 Hz sur `D` pendant le clignotement est un indice que la carte pilote ⏻ (test 4 de l'étape 6) |
-| 7b2 | fin de la marche prolongée (`prol-fin`) : lampe allumée, « marche », V2, 10 s d'attente ; enregistrement de 17 min lancé (commande sous le tableau), appui sur « marche » vers 5 s, chronomètre lancé ; plus aucun appui ; vidéo du panneau de 14 min 30 à 16 min | chronomètre ; vidéo | fin vers 15 min ; état final : celui de l'étape −1b, ligne 11 | fin à ____ min ____ s (heure du Mac : ____) ; moteur : ____ ; ⏻ : ____ ; lampe : ____ ; bip : ☐ oui ☐ non ; trame à la fin : ☐ oui ☐ non | test 6 de l'étape 6. Pas de fin à 17 min : nouvel enregistrement (`prol-fin-suite`) et vidéo jusqu'à la fin, 30 min au plus après l'appui |
-| 7b3 | vitesse active pendant la prolongation (`prol-vactive`) : « marche », V2, 10 s d'attente ; enregistrement lancé ; « marche » vers 1 s, puis V2 vers 6 s | — | un fichier de 10 s ; moteur arrêté, ⏻ fixe, bip (étape −1, ligne 3) | | trames de la transition « prolongée → armée » |
-| 7b4 | « marche » pendant la prolongation (`prol-marche`) : même départ ; « marche » vers 1 s, puis de nouveau « marche » vers 6 s | — | un fichier de 10 s ; effet relevé à l'étape −1b, ligne 13 (sinon, le noter ici) | | trames de cette transition |
-| 7b5 | autre vitesse pendant la prolongation (`prol-autre-v`) : même départ ; « marche » vers 1 s, puis V3 vers 6 s | — | un fichier de 10 s ; effet relevé à l'étape −1b, ligne 14 (sinon, le noter ici) | | trames de cette transition |
-| 7c1 | repos moteur tournant (`repos-v2`) : « marche », V2, lampe allumée, 10 s d'attente ; enregistrement de 60 s, **sans aucun appui** | — | un fichier de 60 s : trames périodiques, ou silence | réceptions en 60 s : ____ ; période : ____ s | test 5 de l'étape 6 |
-| 7c2 | repos armé (`repos-arme`) : « marche » seule (⏻ fixe, moteur arrêté), lampe éteinte ; 60 s sans appui | — | idem | réceptions en 60 s : ____ ; période : ____ s | test 5 : armée ou éteinte, l'automate doit le savoir pour choisir la séquence |
-| 8 | panneau déconnecté (`panneau-off`) : **hotte débranchée**, filtre retiré (si cela ouvre le boîtier : 5 min d'attente), fiche du panneau retirée de l'embase ; couvercle fermé et filtre remis (règle 5), étape 2b si le boîtier a été ouvert ; puis hotte rebranchée | — | on voit si la carte émet seule | | |
-| 8b | après `panneau-off` : **hotte débranchée**, filtre retiré (si cela ouvre le boîtier : 5 min d'attente), fiche du panneau remise sur l'embase ; couvercle fermé et filtre remis (règle 5), étape 2b si le boîtier a été ouvert | visuel | à la remise sous tension, le panneau marche comme avant (étape 2c) | | |
-| 9 | compteurs de la sonde après la série : `debord`, `lignes_perdues`, `sautes` | — | 0 partout | | sinon on refait le scénario |
+| 1 | veille (`veille`) | — | un fichier de 10 s | 21 trames d'état de repos, aucune perte (`2026-12-05-1255-veille`) | |
+| 2 | marche (`marche`) | — | idem | capture de 60 s (10 s ne laissaient pas le temps du message) ; bip ; une trame d'annonce (67 durées, longues en 16 et 64), trame d'état inchangée (`1257-marche`) | |
+| 3 | lumière allumée (`lumiere-on`) | — | idem | lampe allumée, bip ; annonce (longues 4, 10, 16, 52, 58, 64), puis état « lampe » (4, 10, 52, 58) ; une perte 20 s après l'appui (`1258-lumiere-on`) | |
+| 4 | lumière éteinte (`lumiere-off`) | — | idem | deux annonces à 70 ms (4, 10, 52, 58 puis 16, 64), retour à l'état de repos (`1259-lumiere-off`) | |
+| 5a | vitesse 1 (`v1`) | — | idem | annonce (16, 46, 62, 64), état V1 (46, 62) (`1301-v1`) | |
+| 5b | vitesse 2 (`v2`) | — | idem | annonce (16, 46, 48, 60), état V2 (46, 48, 62, 64) ; une perte 19 s après l'appui (`1302-v2`) | |
+| 5c | vitesse 3 (`v3`) | — | idem | annonce (16, 44, 60, 64), état V3 (44, 60) (`1304-v3`) | |
+| 6 | arrêt (`arret`) : depuis V2 (moteur en marche depuis 10 s au moins) ; appui sur V2 vers 1 s ; moteur arrêté et ⏻ fixe, appui sur « marche » vers 6 s | — | idem ; hotte éteinte, ⏻ éteint, sans clignotement | ⏻ éteint sans clignoter. V2 : annonce (16, 64), état de repos ; « marche » : **même annonce** (16, 64), état inchangé (`1306-arret`) | ⏻ qui clignote : « marche » est partie moteur tournant ; on éteint (V2, puis « marche ») et on refait le scénario |
+| 6b | vitesse appuyée **sans** marche (`v-sans-marche`) : marche éteinte, appui sur V2 | — | idem ; pas de bip (étape −1, ligne 1) | rien : ni voyant, ni bip, **ni trame** : c'est le panneau qui garde l'état « marche » (`1307-v-sans-marche`) | une trame sur `D` : la carte reçoit la touche et l'ignore ; aucune trame : c'est le panneau qui garde l'état « marche » |
+| 7 | chaque bip entendu (`bip-<touche>`) | — | idem | couvert par 2 à 6 : chaque appui accepté bipe et a sa trame d'annonce ; pas de capture à part | |
+| 7b1 | début de la marche prolongée (`prol-debut`) : « marche », V2, 10 s d'attente ; enregistrement lancé, appui sur « marche » vers 2 s | — | un fichier de 10 s ; moteur toujours en V2, ⏻ clignote à 1 Hz, bip (étape −1, ligne 3) | ⏻ clignote, V2 fixe, bip ; annonce (16, 46, 48, 60) puis état V2 inchangé ; **aucune activité à 1 Hz** sur `D` pendant le clignotement : le panneau pilote ⏻ (`1309-prol-debut`, appui à 13 h 09 min 42,6 s, heure du Mac) | trame de « marche » moteur tournant, identique ou non à celle de « marche » moteur arrêté. Une activité à 1 Hz sur `D` pendant le clignotement est un indice que la carte pilote ⏻ (test 4 de l'étape 6) |
+| 7b2 | fin de la marche prolongée (`prol-fin`) : lampe allumée, « marche », V2, 10 s d'attente ; enregistrement de 17 min lancé (commande sous le tableau), appui sur « marche » vers 5 s, chronomètre lancé ; plus aucun appui ; vidéo du panneau de 14 min 30 à 16 min | chronomètre ; vidéo | fin vers 15 min ; état final : celui de l'étape −1b, ligne 11 | fin à **14 min 59,1 s** (heure du Mac : appui 13 h 09 min 42,6 s, fin 13 h 24 min 41,7 s) ; moteur : arrêté ; ⏻ : éteint ; lampe : éteinte (elle l'était déjà : écart au protocole, même prolongation que 7b1, capture lancée 1 min après l'appui) ; bip : ☒ oui (vidéo, 34,1 s après 13 h 24 min 07 s) ☐ non ; trame à la fin : ☒ oui ☐ non (annonce 16, 64 puis état de repos) ; Wi-Fi : 2,8 % de lignes perdues sur 17 min, événement de fin entier | test 6 de l'étape 6. Pas de fin à 17 min : nouvel enregistrement (`prol-fin-suite`) et vidéo jusqu'à la fin, 30 min au plus après l'appui |
+| 7b3 | vitesse active pendant la prolongation (`prol-vactive`) : « marche », V2, 10 s d'attente ; enregistrement lancé ; « marche » vers 1 s, puis V2 vers 6 s | — | un fichier de 10 s ; moteur arrêté, ⏻ fixe, bip (étape −1, ligne 3) | ⏻ clignote, puis V2 : moteur arrêté, ⏻ fixe ; annonces (16, 46, 48, 60) puis (16, 64), état de repos (`1332-prol-vactive`) | trames de la transition « prolongée → armée » |
+| 7b4 | « marche » pendant la prolongation (`prol-marche`) : même départ ; « marche » vers 1 s, puis de nouveau « marche » vers 6 s | — | un fichier de 10 s ; effet relevé à l'étape −1b, ligne 13 (sinon, le noter ici) | ⏻ clignote, puis « marche » : tout s'éteint (voyant de vitesse compris) ; annonce (16, 64), état de repos (`1334-prol-marche`) | trames de cette transition |
+| 7b5 | autre vitesse pendant la prolongation (`prol-autre-v`) : même départ ; « marche » vers 1 s, puis V3 vers 6 s | — | un fichier de 10 s ; effet relevé à l'étape −1b, ligne 14 (sinon, le noter ici) | ⏻ clignote, puis V3 : marche normale en V3, prolongation annulée ; annonce (16, 44, 60, 64), état V3. Deux prises, propres l'une autour de « marche », l'autre autour de V3 (`1336-prol-autre-v`, `1338-prol-autre-v-2`) | trames de cette transition |
+| 7c1 | repos moteur tournant (`repos-v2`) : « marche », V2, lampe allumée, 10 s d'attente ; enregistrement de 60 s, **sans aucun appui** | — | un fichier de 60 s : trames périodiques, ou silence | réceptions en 60 s : environ 120 (113 lignes reçues, 8 perdues) ; période : 0,5 s ; une seule trame d'état (lampe et V2) | test 5 de l'étape 6 |
+| 7c2 | repos armé (`repos-arme`) : « marche » seule (⏻ fixe, moteur arrêté), lampe éteinte ; 60 s sans appui | — | idem | réceptions en 60 s : environ 120 ; période : 0,5 s ; trame **identique à la hotte éteinte** : l'état « armée » ne passe pas sur `D` | test 5 : armée ou éteinte, l'automate doit le savoir pour choisir la séquence |
+| 8 | panneau déconnecté (`panneau-off`) : **hotte débranchée**, filtre retiré (si cela ouvre le boîtier : 5 min d'attente), fiche du panneau retirée de l'embase ; couvercle fermé et filtre remis (règle 5), étape 2b si le boîtier a été ouvert ; puis hotte rebranchée | — | on voit si la carte émet seule | **aucune trame en 90 s** (un parasite de 3 durées au branchement) ; la ligne passe du bas (hotte débranchée) au **haut** au branchement : la carte tient `D` au repos ; **un bip toutes les 5 s** (`1345-panneau-off`) | |
+| 8b | après `panneau-off` : **hotte débranchée**, filtre retiré (si cela ouvre le boîtier : 5 min d'attente), fiche du panneau remise sur l'embase ; couvercle fermé et filtre remis (règle 5), étape 2b si le boîtier a été ouvert | visuel | à la remise sous tension, le panneau marche comme avant (étape 2c) | fiche remise hotte débranchée, filtre remis ; le panneau marche comme avant | |
+| 9 | compteurs de la sonde après la série : `debord`, `lignes_perdues`, `sautes` | — | 0 partout | `debord` 0, `lignes_perdues` 0, `sautes` 0 (7 439 réceptions sur la séance) | sinon on refait le scénario |
 
 **Lignes 7b et 7c (ajout du 28/09).** Départ de chaque ligne : hotte éteinte
 (⏻ éteint). Entre deux lignes, on revient à l'état éteint au panneau : vitesse
@@ -579,6 +579,28 @@ qui contient une clé) :
 - [ ] un fichier par scénario, versé dans `captures/` ;
 - [ ] les compteurs de la sonde sans perte ni débordement ;
 - [ ] fin de séance : hotte débranchée, sonde et batterie retirées avant toute cuisson (règle 13).
+
+**Lecture du 05/12/2026 :**
+- **`D` est à sens unique, du panneau vers la carte.** En 10 min de repos, dans
+  tous les scénarios et carte seule (90 s), aucune trame ne vient de la carte :
+  ni réponse, ni accusé, ni démarrage. Elle tient seulement la ligne haute au
+  repos et bipe toutes les 5 s sans le panneau.
+- **Le panneau fait tout l'automate** : il refuse la vitesse sans marche, fait
+  clignoter ⏻, compte les 15 min de la prolongation (fin à 14 min 59,1 s) et
+  annonce la fin comme un appui.
+- **Ce que porte la trame d'état** (toutes les 500 ms) : la lampe et la vitesse
+  du moteur. **Pas « armée » ni « prolongée »** : l'automate du module devra les
+  tenir lui-même, en comptant les appuis.
+- **Chaque appui accepté** donne une trame d'annonce (67 durées) suivie de la
+  nouvelle trame d'état ; un appui refusé (vitesse sans marche) ne donne rien.
+- **Wi-Fi** : très variable d'un quart d'heure à l'autre (0,11 % pendant le
+  critère 4, 2,8 % pendant 7b2, 3 à 5 % sur les dernières captures) ; chaque
+  perte se voit, et chaque événement a au moins une prise sans trou dans sa
+  fenêtre de 2 s.
+- **Captures non versées dans `captures/`** : `verse_capture.py` les copie telles
+  quelles, avec l'adresse IP de la sonde (champ `de`, bloc `reseau`) ; à
+  anonymiser avant tout versement (outil à compléter). Elles restent dans
+  `logs/` (local).
 
 ## Étape 5b : validation croisée à l'analyseur
 

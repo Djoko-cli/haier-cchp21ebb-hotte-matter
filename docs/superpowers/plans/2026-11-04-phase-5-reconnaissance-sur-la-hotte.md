@@ -54,7 +54,8 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   (BANC.md §7, « Critère 4 : Wi-Fi (tâche 21) »). Raison : seul le lien radio de la
   cuisine reste à prouver ; la sonde n'a rien perdu ni au banc 16 (USB) ni le 10/11
   (Wi-Fi, +0 côté sonde)
-- [ ] Scénarios capturés, dont la marche prolongée et le repos sans appui
+- [x] Scénarios capturés, dont la marche prolongée et le repos sans appui (05/12 : `D` à sens unique, du panneau vers la carte ; captures dans `logs/`, versement après anonymisation)
+- [ ] Anonymiser `verse_capture.py` (champ `de` et adresse du bloc `reseau` remplacés par des valeurs de documentation), puis verser les captures de l'étape 5
 
 ### Tâche 9 : Étape 5b : validation croisée à l'analyseur
 
