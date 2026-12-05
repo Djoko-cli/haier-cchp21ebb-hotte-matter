@@ -573,7 +573,7 @@ qui contient une clé) :
 - [ ] `python3 tools/verse_capture.py logs/<fichier>.jsonl etape5-<scénario>`
 
 **Photos :**
-- [ ] Photo sonde sur le boîtier de mesure, sur batterie : `docs/photos/etape5-sonde.jpg`
+- [x] Photo sonde sur le boîtier de mesure, sur batterie : `docs/photos/etape5-sonde.jpg` (05/12)
 
 **Sortie :**
 - [ ] un fichier par scénario, versé dans `captures/` ;
