@@ -715,9 +715,10 @@ Règle de choix (§4 de la spec) :
 > Faits (05/12/2026) : sans la carte, le panneau allume seul ses voyants et tient
 > tout l'automate (étape 4) ; `D` va du panneau vers la carte seulement, la carte
 > n'émet jamais (étape 5, tests 2, 4 et `panneau-off`) ; le panneau répète son état
-> toutes les 500 ms (test 5). Règle appliquée : ligne C. A et B sont exclues : une
-> trame injectée vers la carte serait contredite par la trame suivante du panneau,
-> et ses voyants ne suivraient pas (critère éliminatoire du cadrage). Incertain :
+> toutes les 500 ms (test 5). Règle appliquée : ligne C. A et B sont exclues : même
+> si la carte obéissait à une trame injectée (non vérifié ; supposé contredit par la
+> trame d'état suivante du panneau), les voyants du panneau ne suivraient pas
+> (critère éliminatoire du cadrage). Incertain :
 > le panneau s'ouvre-t-il, et sa détection tactile se laisse-t-elle actionner
 > proprement (puce à part avec sortie par touche, ou électrodes) ; push-pull à
 > confirmer en 5b.

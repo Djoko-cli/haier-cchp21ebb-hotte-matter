@@ -87,9 +87,11 @@ trame suivante.
 - **L'automate du module tient « armée » et « prolongée » lui-même**, d'après les
   annonces : elles ne passent pas dans la trame d'état.
 - **Commander par `D` ne met pas à jour les voyants** : le panneau ne reçoit rien
-  de la carte et répète son propre état toutes les 500 ms. Une trame injectée vers
-  la carte serait contredite par la trame suivante du panneau. C'est ce qui oriente
-  le choix vers la voie C (étape 6, `RECONNAISSANCE.md`).
+  de la carte et garde son propre état. Que la carte obéisse ou non à une trame
+  injectée (supposé : elle suit la trame d'état, qui reviendrait 500 ms plus tard
+  avec l'état du panneau ; non vérifié, ce serait l'objet de l'étape 7), les
+  voyants ne suivraient pas. C'est ce qui oriente le choix vers la voie C
+  (étape 6, `RECONNAISSANCE.md`).
 
 ## 7. Méthode et limites
 
