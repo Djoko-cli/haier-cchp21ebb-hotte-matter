@@ -157,6 +157,49 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 - **Puce cible :** le panneau d'origine, puce d'origine dessoudée et gardée ; ou
   un panneau de rechange, s'il s'en trouve un (Q50).
 
+## 6b. La puce d'après sa fiche (Q47, lue le 07/12)
+
+Source : fiche SinOne SC92F8372/8371/8370, V0.5 (72 pages, en chinois), servie
+par LCSC pour C221411 ; copie locale hors git (`.superpowers/fiches/`). Tout ce
+qui suit est **constaté dans la fiche**, sauf mention.
+
+| Broche (SOP-16) | Nom | Fonctions utiles ici |
+|---|---|---|
+| 1 | VDD | alimentation, 2,4 à 5,5 V |
+| 2 | P1.0 | **CMOD**, condensateur externe du tactile |
+| 3 | VSS | masse |
+| 4 | P1.1 | RST (désactivable), INT01 |
+| 5 | P1.2 | **tCK** (programmation), **RX** de l'UART, TK15, INT02 |
+| 6 | P1.3 | **tDIO** (programmation), **TX** de l'UART, TK14, INT03 |
+| 7, 8 | P1.4, P1.5 | TK13, TK12 |
+| 9, 10, 11 | P2.6, P2.5, P2.4 | TK10, TK9, TK8 |
+| 12, 13 | P2.1, P2.0 | TK7, TK6, INT25, INT24 |
+| 14 | P0.5 | TK5, INT21 |
+| 15, 16 | P0.1, P0.0 | TK1, TK0, PWM1, PWM0 |
+
+- **Composants autour de la puce** (schéma d'application, p. 66) : 103 (10 nF)
+  sur CMOD, 104 (100 nF) et 10 µF/16 V sur l'alimentation, 510 Ω en série
+  devant chaque électrode, connecteur de programmation à 4 broches (VCC, CLK,
+  DIO, GND ; sans doute les pastilles `PRO` du panneau, supposé, essai 1).
+- **Seuils d'entrée** : haut à 0,7 VDD (3,5 V sous 5 V), 0,8 VDD (4 V) sur les
+  entrées à trigger de Schmitt (RST, tCK, SCK). Un 3,3 V du C6 **n'est pas** un
+  haut valable : L2 et L3 demandent une adaptation de niveau ; L1 non, `D`
+  étant tirée à 5 V par la carte.
+- **Modes des broches** : sortie push-pull forte (plus de 21 mA à l'état haut,
+  plus de 50 mA à l'état bas) ou entrée, avec ou sans tirage haut. Pour L1, le
+  panneau relâche `D` en passant sa broche en entrée.
+- **Chien de garde** : horloge interne de 128 kHz, débordement réglable de
+  3,94 à 500 ms ; P8 est tenable.
+- **Options internes** (« Code Option », écrites au flashage) : chien de garde,
+  horloge système 12, 6 ou 2 MHz (oscillateur interne à 1 %), broche RST
+  désactivable, seuil de réinitialisation basse tension 4,3, 3,7, 2,9 ou
+  2,3 V, mode EEPROM et IAP. 128 octets d'EEPROM.
+- **Conséquence pour la liaison :** le panneau a besoin de 12 broches sur 14
+  (5 touches, 5 LED, `D`, CMOD). Si les deux qui restent sont les broches 5 et 6
+  de la programmation (supposé, essai 1), une **UART matérielle** est déjà sur
+  les pastilles `PRO` : L2 et L3 deviennent « UART sur `PRO` », avec
+  adaptation de niveau.
+
 ## 7. Essais avant le programme, dans l'ordre
 
 1. **Carte des broches d'`IC1`**, panneau sorti, hotte débranchée, au
@@ -187,7 +230,7 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | 23 | le dessoudage abîme les pastilles du panneau | moyenne | flux, tresse, chaleur courte ; panneau de rechange (Q50) |
 | 24 | notre programme plante : panneau muet, carte qui bipe, plus de commande au panneau | moyenne | chien de garde de la puce (P8) ; tests sur le Mac ; banc d'endurance |
 | 25 | (L1) la carte réagit à une trame qui ne vient pas du panneau | moyenne | essai 3 avant toute écriture de L1 ; format hors protocole ; sinon L2 ou L3 |
-| 26 | réglages internes de la puce inconnus (horloge, seuil de tension, protection) | moyenne | fiche SC92F837X (Q47) ; essai témoin sur puce vierge avant le panneau |
+| 26 | réglages internes de la puce mal choisis (horloge, seuil de tension, chien de garde) | moyenne | options connues par la fiche (§6b) ; essai témoin sur puce vierge avant le panneau |
 
 **Questions** (suite de SPEC-PRODUIT §13) :
 
@@ -197,7 +240,7 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | Q44 | la carte suit-elle une trame d'état sans annonce ? | essai 3 |
 | Q45 | un ordre de Maison bipe-t-il ? | **tranchée le 07/12** : oui par défaut, avec une option pour le couper à la volée (§3, P9), si Q44 le permet |
 | Q46 | la carte ignore-t-elle une trame au format étranger ? | essai 3 |
-| Q47 | brochage, condensateur du tactile, seuil d'entrée à 5 V, chien de garde, options de la SC92F8371 | fiche SC92F837X, avant l'essai 4 |
+| Q47 | brochage, condensateur du tactile, seuil d'entrée à 5 V, chien de garde, options de la SC92F8371 | **répondue le 07/12** par la fiche (§6b) ; reste à relever les broches réellement câblées sur le panneau (essai 1) |
 | Q48 | le SC-Link marche-t-il dans la VM Windows ARM ? | essai 4 ; sinon MacBook Air |
 | Q49 | SDCC compile-t-il avec les en-têtes de SinOne adaptés ? | essai 4 |
 | Q50 | développer sur le panneau d'origine, ou sur un panneau de rechange ? | prix et disponibilité d'un panneau `AH60EC-SC` ; l'utilisateur |
