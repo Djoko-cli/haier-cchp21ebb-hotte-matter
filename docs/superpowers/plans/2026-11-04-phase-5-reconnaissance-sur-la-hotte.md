@@ -74,7 +74,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 - [-] Préparation de la voie E : relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`, outils Windows essayés : renvoyée à la phase 7a ([AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §7, essais 1, 2 et 4)
 - [ ] Achats (spec §6.9) : SC-Link, support SOP-16, adaptateurs, PhotoMOS (autres projets), condensateurs sur AliExpress ; 5 SC92F8371M16U chez LCSC (absentes d'AliExpress)
 - [x] Architecture choisie : E (C écartée le 05/12, D en réserve), décrite dans [AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) (07/12)
-- [x] Avenant écrit : l'avenant « voie E » (07/12) remplace l'avenant d'injection ; relecture de l'utilisateur à faire (RECONNAISSANCE.md, sortie de l'étape 6)
+- [x] Avenant écrit : l'avenant « voie E » (07/12) remplace l'avenant d'injection ; relu et validé par l'utilisateur le 07/12 (RECONNAISSANCE.md, sortie de l'étape 6)
 
 ### Tâche 11 : Étape 7 : premier essai d'injection
 

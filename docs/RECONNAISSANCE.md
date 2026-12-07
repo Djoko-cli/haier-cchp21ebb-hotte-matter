@@ -768,7 +768,7 @@ Règle de choix (§4 de la spec) :
 - [x] `docs/PROTOCOL.md` est rédigé (05/12) ;
 - [x] le choix est argumenté ci-dessus, et pour E dans [AVENANT-VOIE-E.md](AVENANT-VOIE-E.md) §1 (07/12) ;
 - [x] l'avenant est écrit (lien : [AVENANT-VOIE-E.md](AVENANT-VOIE-E.md), 07/12 ; il remplace l'avenant d'injection ci-dessus, dont les durées se fixent à son essai 3) ;
-- [ ] l'avenant est relu par l'utilisateur (date : ____).
+- [x] l'avenant est relu par l'utilisateur (date : 07/12/2026, validé).
 
 ## Étape 7 : premier essai d'injection
 

@@ -18,7 +18,7 @@ après l'étape 6** de la reconnaissance.
 
 **Avenant « voie E » (07/12/2026) :** [AVENANT-VOIE-E.md](AVENANT-VOIE-E.md).
 La puce du panneau est reprogrammée ; le module lui envoie des ordres au lieu
-d'injecter des appuis. Une fois relu par l'utilisateur, il prime sur les
+d'injecter des appuis. Validé par l'utilisateur le 07/12, il prime sur les
 passages qu'il liste (son §5), dont §3.3, §3.6, §4.2, §4.3, §5.2 à §5.7, §6.4
 et §10.
 

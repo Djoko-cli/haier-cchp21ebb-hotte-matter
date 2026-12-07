@@ -1,7 +1,7 @@
 # Avenant « voie E » : reprogrammer la puce du panneau
 
-**Date :** 07/12/2026. **Statut :** écrit, à relire par l'utilisateur. Une fois
-relu, il **prime** sur les passages de [SPEC-PRODUIT.md](SPEC-PRODUIT.md) qu'il
+**Date :** 07/12/2026. **Statut :** relu et **validé par l'utilisateur le
+07/12/2026**. Il **prime** sur les passages de [SPEC-PRODUIT.md](SPEC-PRODUIT.md) qu'il
 liste au §5, et il remplace l'avenant d'injection de l'étape 6
 ([RECONNAISSANCE.md](RECONNAISSANCE.md)).
 
