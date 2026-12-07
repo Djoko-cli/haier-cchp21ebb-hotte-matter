@@ -64,7 +64,7 @@ dessouder** (§7, essai 2), sur le panneau d'origine.
 | P5 | les mêmes trames pour la carte | décodage de la sonde identique à PROTOCOL.md : durées dans les plages mesurées, état toutes les 500 ms, annonce puis état 9 ms après, annonce à la mise sous tension ; 0 écart sur une capture de chaque scénario de l'étape 5 |
 | P6 | les ordres de Maison passent par le panneau | voyants et trames suivent un ordre du module en moins de 300 ms (supposé atteignable ; le §3.6 de la spec demande 3 à 5 s) |
 | P7 | le doigt garde la main | un appui pendant l'application d'un ordre l'emporte ; l'état final est celui de l'appui |
-| P9 | le bip des ordres de Maison se coupe et se rétablit à la volée, si Q44 le permet | option active : 20 ordres sur 20 bipent ; option coupée : aucun bip sur 20 ordres, et la hotte suit chacun ; un appui au panneau bipe toujours ; le réglage survit à un redémarrage du module |
+| P9 | le bip des ordres de Maison se coupe et se rétablit à la volée depuis Home Assistant, si Q44 le permet | option active : 20 ordres sur 20 bipent ; option coupée : aucun bip sur 20 ordres, et la hotte suit chacun ; un appui au panneau bipe toujours ; le réglage survit à un redémarrage du module |
 | P8 | un plantage ne fige pas la hotte | chien de garde de la puce (supposé présent, fiche à lire, Q47) : le panneau redémarre en moins de 2 s dans un état sûr (tout éteint, comme une coupure, SPEC-PRODUIT §2.2) |
 
 **Le bip des ordres de Maison (Q45, tranchée par l'utilisateur le 07/12) :** un
@@ -75,7 +75,22 @@ coupe ou le rétablit à la volée. Faisabilité : la carte bipe à l'annonce
 de la trame d'état **sans** annonce, et sans biper (Q44, essai 3) : le panneau
 annonce l'ordre (bip) ou ne change que sa trame d'état (muet). Sinon, un ordre
 bipe toujours. Le réglage vit dans le module (NVS), qui le joint à chaque ordre ;
-un appui au panneau bipe toujours, comme l'original. Où le régler : Q51.
+un appui au panneau bipe toujours, comme l'original.
+
+**Le réglage du bip, dans Home Assistant seulement (Q51, tranchée par
+l'utilisateur le 07/12).** Comme la sensibilité d'un détecteur de présence, il
+n'apparaît pas dans Maison. La hotte est appairée à Maison, puis partagée avec
+Home Assistant en Matter, comme les autres appareils Matter de la maison de
+l'utilisateur. Le module ajoute un endpoint **Mode Select** (constaté :
+`esp_matter::endpoint::mode_select` existe dans la plateforme), d'attribut
+`Description` « Bip des ordres », à deux modes, « Bip » et « Muet ». L'intégration
+Matter de Home Assistant en fait un réglage : entité `select` de catégorie
+configuration, nommée d'après `Description` (constaté le 07/12 dans
+`homeassistant/components/matter/select.py`, branche `dev`). Maison ne connaît
+pas ce type d'endpoint et ne devrait rien afficher (supposé : essai B17 du banc
+Matter). Repli, si Maison affiche quelque chose : le même cluster Mode Select
+ajouté à l'endpoint du ventilateur, au lieu d'un endpoint à part ; Home Assistant
+le découvre par ses attributs, sans condition de type d'appareil (même source).
 
 ## 4. La liaison entre le module et le panneau (à trancher, Q43)
 
@@ -98,11 +113,11 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | Section | Effet | Ce qui change |
 |---|---|---|
 | §0, §1.1, §1.2 | change | le module commande le panneau, qui reste maître des voyants ; le but et ce que fait le produit ne changent pas |
-| §1.3 | change | la soudure **sur le panneau** devient permise (panneau sorti de la hotte, hotte débranchée, puce d'origine gardée) ; « rien de soudé sur la carte de la hotte » tient |
+| §1.3 | change | la soudure **sur le panneau** devient permise (panneau sorti de la hotte, hotte débranchée, puce d'origine gardée) ; « rien de soudé sur la carte de la hotte » tient ; Home Assistant devient visé, pour le seul réglage du bip (la hotte lui est partagée en Matter) |
 | §1.4 | tient | les cinq critères de sortie ; le critère 1 se mesure avec les exigences P1 à P7 |
 | §2.2 | tient | c'est le comportement que notre programme reproduit (P3) |
 | §2.5 | complété | par cet avenant |
-| §3.1, §3.2, §3.4, §3.5 | tient | exposition dans Maison inchangée, sauf l'interrupteur du bip si l'utilisateur le retient (Q51) |
+| §3.1, §3.2, §3.4, §3.5 | tient | exposition dans Maison inchangée ; un endpoint Mode Select de plus, pour le bip, visible dans Home Assistant seulement (§3, B17) |
 | §3.3 | change | un ordre devient un état voulu envoyé au panneau, plus une suite d'appuis |
 | §3.6 | change | voyants d'accord par construction ; les délais (3 à 5 s) deviennent très larges (P6) |
 | §3.7 | change | budget de latence à refaire, sans suites d'appuis |
@@ -115,7 +130,7 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | §6.2 | change | GPIO1 : injection de L1, ou sortie de L2 et L3 ; réserve à réattribuer |
 | §6.3 | tient pour L1 | traversée inchangée ; pour L2 et L3, un conducteur de plus, limité comme les autres (§6.7, règle 9) |
 | §6.4 | tombe | la lecture annexe n'a plus d'objet : le panneau connaît tout l'état |
-| §9.1, §9.2 | tient | le pilote simulé imite le panneau reprogrammé |
+| §9.1, §9.2 | tient | le pilote simulé imite le panneau reprogrammé ; essai B17 ajouté : l'endpoint du bip absent de Maison (ni tuile ni message « non pris en charge »), présent en réglage dans Home Assistant, et son choix gardé après un redémarrage |
 | §9.3, §9.4 | tient | |
 | §9.5, §9.6 | change | la validation s'appuie sur P1 à P8 ; l'injection « 20 sur 20 » de l'étape 7 disparaît |
 | §10 | change | le second plan devient la phase 7 de la feuille de route, découpée au §9 ci-dessous |
@@ -186,7 +201,7 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | Q48 | le SC-Link marche-t-il dans la VM Windows ARM ? | essai 4 ; sinon MacBook Air |
 | Q49 | SDCC compile-t-il avec les en-têtes de SinOne adaptés ? | essai 4 |
 | Q50 | développer sur le panneau d'origine, ou sur un panneau de rechange ? | prix et disponibilité d'un panneau `AH60EC-SC` ; l'utilisateur |
-| Q51 | où régler le bip des ordres : un interrupteur dans Maison (troisième endpoint : Siri, automatisations), ou un réglage du compagnon seulement ? | l'utilisateur ; recommandé : l'interrupteur dans Maison, le réglage du compagnon en complément |
+| Q51 | où régler le bip des ordres : un interrupteur dans Maison (troisième endpoint : Siri, automatisations), ou un réglage du compagnon seulement ? | **tranchée le 07/12** : dans Home Assistant seulement, par un endpoint Mode Select que Maison n'affiche pas (§3) ; vérifié par B17 |
 
 ## 9. Feuille de route
 
