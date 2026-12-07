@@ -43,7 +43,7 @@ dans son nom.
 | 4 | `2026-11-04-phase-4-bancs-de-la-sonde.md` | renvoie aux tâches de banc des plans de la phase 1 |
 | 5 | `2026-11-04-phase-5-reconnaissance-sur-la-hotte.md` | suit [RECONNAISSANCE.md](../../RECONNAISSANCE.md), le journal qui fait foi |
 | 6 | `2026-09-29-phase-6-banc-matter.md` | en pause depuis la tâche 14 |
-| 7 | à écrire : `phase-7a` à `phase-7e` | découpage dans [AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §9 ; reprend le second plan de SPEC-PRODUIT §10.1 (points 6 à 9) |
+| 7 | `2026-12-07-phase-7a-essais-voie-e.md` ; `phase-7b` à `phase-7e` à écrire | découpage dans [AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §9 ; reprend le second plan de SPEC-PRODUIT §10.1 (points 6 à 9) |
 | 8 | à écrire | sa propre spec, plus tard |
 
 ## Tenir la feuille de route à jour
