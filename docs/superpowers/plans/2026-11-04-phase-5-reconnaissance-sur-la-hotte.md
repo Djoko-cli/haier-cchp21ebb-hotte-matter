@@ -55,11 +55,11 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   cuisine reste à prouver ; la sonde n'a rien perdu ni au banc 16 (USB) ni le 10/11
   (Wi-Fi, +0 côté sonde)
 - [x] Scénarios capturés, dont la marche prolongée et le repos sans appui (05/12 : `D` à sens unique, du panneau vers la carte ; captures dans `logs/`, versement après anonymisation)
-- [ ] Anonymiser `verse_capture.py` (champ `de` et adresse du bloc `reseau` remplacés par des valeurs de documentation), puis verser les captures de l'étape 5
+- [-] Renvoyé à la phase 7b, où ces captures deviennent les références de P5 et se versent avec elles ([AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §9) : anonymiser `verse_capture.py` (champ `de` et adresse du bloc `reseau` remplacés par des valeurs de documentation), puis verser les captures de l'étape 5
 
 ### Tâche 9 : Étape 5b : validation croisée à l'analyseur
 
-- [ ] Captures de la sonde et de l'analyseur concordantes
+- [-] Captures de la sonde et de l'analyseur concordantes : renvoyé à la phase 7b, où l'analyseur compare la forme de nos trames à celle de l'original ; le décodage est déjà prouvé par 5 014 sommes de contrôle justes (07/12)
 
 ### Tâche 10 : Étape 6 : décodage et choix de l'architecture
 
@@ -68,7 +68,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   est-elle séparée du microcontrôleur, avec une sortie numérique par touche ? (voie C,
   piste principale depuis l'étape 4 : c'est le panneau qui pilote les voyants)
 - [x] Décodage et tests de l'étape 6 (05/12 : `docs/PROTOCOL.md`, 5 625 trames, sommes toutes justes)
-- [ ] Corriger `tools/analyse.py auto` : il retient un UART à 2 400 bauds et rate la distance d'impulsion (T = 750 µs, « 1 » = 5 T, en-tête 9 + 4,5 ms)
+- [-] Remplacé par `tools/trames_d.py` (phase 7a, tâche 3), qui décode la ligne `D` d'après PROTOCOL.md ; le défaut de `auto` reste noté dans PROTOCOL.md §7. Ancienne case : corriger `tools/analyse.py auto` : il retient un UART à 2 400 bauds et rate la distance d'impulsion (T = 750 µs, « 1 » = 5 T, en-tête 9 + 4,5 ms)
 - [x] Panneau ouvert (05/12 : SinOne SC92F8371M, tactile intégré, ressorts-électrodes ; photos `etape6-panneau-*.jpg`)
 - [-] Essai gratuit de la voie C au banc : non fait, voie C écartée par l'utilisateur le 05/12
 - [-] Préparation de la voie E : relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`, outils Windows essayés : renvoyée à la phase 7a ([AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §7, essais 1, 2 et 4)
@@ -90,4 +90,4 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 12 : Mesure M1 pour le produit : radio comparative, hotte débranchée
 
-- [ ] Relevé M1 consigné
+- [-] Relevé M1 consigné : renvoyé à la phase 7e, avant le dessin du boîtier (SPEC-PRODUIT §6.1 et §9.3 ; [AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §9)

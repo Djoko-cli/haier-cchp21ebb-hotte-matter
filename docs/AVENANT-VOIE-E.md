@@ -254,10 +254,10 @@ devient « voie E, matériel et pose », en plans successifs :
 | Plan | Contenu |
 |---|---|
 | `phase-7a` | essais 1 à 4 du §7, fiche SC92F837X lue, Q43 tranchée |
-| `phase-7b` | programme du panneau sur le banc : trames, voyants, automate, tactile (P3 à P5, P8) |
+| `phase-7b` | programme du panneau sur le banc : trames, voyants, automate, tactile (P3 à P5, P8) ; reprend de la phase 5 la comparaison à l'analyseur (ancienne étape 5b) et le versement anonymisé des captures de l'étape 5, références de P5 |
 | `phase-7c` | liaison avec le module : `PiloteE`, automate du module simplifié, banc Matter avec le panneau du banc (P6, P7) |
 | `phase-7d` | panneau d'origine reprogrammé, puce d'origine gardée ; P1 à P8 sur la hotte |
-| `phase-7e` | alimentation et essai de 24 h, boîtier, pose, semaine d'usage (anciens points 6, 8 et 9 de SPEC-PRODUIT §10.1) |
+| `phase-7e` | alimentation et essai de 24 h, boîtier, pose, semaine d'usage (anciens points 6, 8 et 9 de SPEC-PRODUIT §10.1) ; reprend de la phase 5 la mesure radio M1, avant le dessin du boîtier |
 
 La phase 5 s'arrête à l'étape 6 : l'étape 7 (injection) est remplacée par
 l'essai 3 du §7.

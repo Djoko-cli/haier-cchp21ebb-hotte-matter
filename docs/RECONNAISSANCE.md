@@ -604,6 +604,10 @@ qui contient une clé) :
 
 ## Étape 5b : validation croisée à l'analyseur
 
+> **Renvoyée à la phase 7b (07/12/2026).** Le décodage est prouvé par 5 014
+> sommes de contrôle justes ; l'analyseur servira à comparer la forme de nos
+> trames à celle de l'original ([AVENANT-VOIE-E.md](AVENANT-VOIE-E.md) §9).
+
 Obligatoire avant l'étape 6.
 
 **Date :**
@@ -856,6 +860,9 @@ Fichiers d'enregistrement des essais : ____.
   (règle 13).
 
 ## Mesure M1 pour le produit : radio comparative, hotte débranchée (ajout du 28/09)
+
+> **Renvoyée à la phase 7e (07/12/2026)**, avant le dessin du boîtier
+> ([AVENANT-VOIE-E.md](AVENANT-VOIE-E.md) §9).
 
 Elle prépare le sous-projet 2 et ne conditionne aucune étape de la
 reconnaissance (spec §6, « Mesure M1 »). On la fait avant le dessin du boîtier
