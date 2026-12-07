@@ -25,7 +25,7 @@ Dans l'ordre d'exécution. Une case se coche quand la phase est finie, banc comp
 - [x] Phase 2 : produit, logique et firmware Matter (tâches 1 à 11)
 - [x] Phase 3 : boîtier de mesure
 - [x] Phase 4 : bancs de la sonde (tâches 16, 16b, 21, 24)
-- [ ] Phase 5 : reconnaissance sur la hotte (étapes −1 à 6, mesure M1 ; l'étape 7 est remplacée par la voie E)
+- [x] Phase 5 : reconnaissance sur la hotte (étapes −1 à 6 ; l'étape 7 est remplacée par la voie E, la mesure M1 renvoyée en phase 7)
 - [ ] Phase 6 : banc Matter (tâches 12 à 18)
 - [ ] Phase 7 : produit, voie E (programme du panneau), matériel et pose
 - [ ] Phase 8 : bibliothèque commune et app compagnon
