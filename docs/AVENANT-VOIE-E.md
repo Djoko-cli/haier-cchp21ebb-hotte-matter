@@ -64,12 +64,18 @@ dessouder** (§7, essai 2), sur le panneau d'origine.
 | P5 | les mêmes trames pour la carte | décodage de la sonde identique à PROTOCOL.md : durées dans les plages mesurées, état toutes les 500 ms, annonce puis état 9 ms après, annonce à la mise sous tension ; 0 écart sur une capture de chaque scénario de l'étape 5 |
 | P6 | les ordres de Maison passent par le panneau | voyants et trames suivent un ordre du module en moins de 300 ms (supposé atteignable ; le §3.6 de la spec demande 3 à 5 s) |
 | P7 | le doigt garde la main | un appui pendant l'application d'un ordre l'emporte ; l'état final est celui de l'appui |
+| P9 | le bip des ordres de Maison se coupe et se rétablit à la volée, si Q44 le permet | option active : 20 ordres sur 20 bipent ; option coupée : aucun bip sur 20 ordres, et la hotte suit chacun ; un appui au panneau bipe toujours ; le réglage survit à un redémarrage du module |
 | P8 | un plantage ne fige pas la hotte | chien de garde de la puce (supposé présent, fiche à lire, Q47) : le panneau redémarre en moins de 2 s dans un état sûr (tout éteint, comme une coupure, SPEC-PRODUIT §2.2) |
 
-**Question pour l'utilisateur (Q45) :** un ordre de Maison doit-il **biper**
-comme un appui ? La carte bipe à chaque annonce (constaté, étape −1). Si elle
-suit aussi une trame d'état sans annonce (Q44, à mesurer), un ordre de Maison
-peut être muet. Sinon, il bipe forcément.
+**Le bip des ordres de Maison (Q45, tranchée par l'utilisateur le 07/12) :** un
+ordre de Maison bipe comme un appui, **par défaut**, et une option logicielle le
+coupe ou le rétablit à la volée. Faisabilité : la carte bipe à l'annonce
+(« marche » depuis éteinte ne change pas la trame d'état et bipe quand même :
+étape −1, PROTOCOL.md §4). L'option existe donc si la carte suit un changement
+de la trame d'état **sans** annonce, et sans biper (Q44, essai 3) : le panneau
+annonce l'ordre (bip) ou ne change que sa trame d'état (muet). Sinon, un ordre
+bipe toujours. Le réglage vit dans le module (NVS), qui le joint à chaque ordre ;
+un appui au panneau bipe toujours, comme l'original. Où le régler : Q51.
 
 ## 4. La liaison entre le module et le panneau (à trancher, Q43)
 
@@ -96,14 +102,14 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | §1.4 | tient | les cinq critères de sortie ; le critère 1 se mesure avec les exigences P1 à P7 |
 | §2.2 | tient | c'est le comportement que notre programme reproduit (P3) |
 | §2.5 | complété | par cet avenant |
-| §3.1, §3.2, §3.4, §3.5 | tient | exposition dans Maison inchangée |
+| §3.1, §3.2, §3.4, §3.5 | tient | exposition dans Maison inchangée, sauf l'interrupteur du bip si l'utilisateur le retient (Q51) |
 | §3.3 | change | un ordre devient un état voulu envoyé au panneau, plus une suite d'appuis |
 | §3.6 | change | voyants d'accord par construction ; les délais (3 à 5 s) deviennent très larges (P6) |
 | §3.7 | change | budget de latence à refaire, sans suites d'appuis |
 | §4.1 | change | la couche 2 devient « liaison avec le panneau » |
 | §4.2, §5.2 à §5.6 | change, se simplifie | plus de suites d'appuis ni de règle d'or côté module : l'automate tient l'état publié, envoie l'état voulu et attend la réponse du panneau ; la règle « jamais marche moteur tournant » passe dans le programme du panneau, qui n'a plus à simuler la touche |
 | §4.3 | change | `PiloteA`, `PiloteB`, `PiloteC` remplacés par `PiloteE` (L1, L2 ou L3) ; garde-fous 1 à 5 gardés pour L1 (sortie basse au démarrage, drain ouvert, durées bornées, RMT, chien de garde), le 5 seul pour L2 et L3 ; garde-fous 6 et 7 passent au panneau |
-| §4.4 à §4.6, §7, §8 | tient | couche Matter, compagnon, identité, surveillance |
+| §4.4 à §4.6, §7, §8 | tient | couche Matter, compagnon, identité, surveillance ; un réglage de plus, le bip des ordres (P9, Q51) |
 | §5.7, §5.9 | change, se simplifie | au démarrage, le module demande l'état au panneau ; « armée » et « prolongée » sont connues du panneau, qui les rapporte |
 | §6.1, §6.5, §6.6, §6.7 | tient | radio, alimentation, boîtier, isolement ; §6.7 s'applique au câble de L2 ou L3 |
 | §6.2 | change | GPIO1 : injection de L1, ou sortie de L2 et L3 ; réserve à réattribuer |
@@ -114,7 +120,7 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 | §9.5, §9.6 | change | la validation s'appuie sur P1 à P8 ; l'injection « 20 sur 20 » de l'étape 7 disparaît |
 | §10 | change | le second plan devient la phase 7 de la feuille de route, découpée au §9 ci-dessous |
 | §12 | complété | risques 21 à 26 (§8 ci-dessous) ; les risques 7, 8 et 11 baissent |
-| §13 | complété | questions Q43 à Q50 |
+| §13 | complété | questions Q43 à Q51 |
 
 ## 6. Le nouveau chantier : le programme du panneau
 
@@ -174,12 +180,13 @@ réponse du panneau) s'écrira au plan de la phase 7, après l'essai 3.
 |---|---|---|
 | Q43 | quelle liaison, L1, L2 ou L3 ? | après les essais 1 et 3 ; décision de l'utilisateur sur proposition |
 | Q44 | la carte suit-elle une trame d'état sans annonce ? | essai 3 |
-| Q45 | un ordre de Maison bipe-t-il ? | l'utilisateur, après Q44 |
+| Q45 | un ordre de Maison bipe-t-il ? | **tranchée le 07/12** : oui par défaut, avec une option pour le couper à la volée (§3, P9), si Q44 le permet |
 | Q46 | la carte ignore-t-elle une trame au format étranger ? | essai 3 |
 | Q47 | brochage, condensateur du tactile, seuil d'entrée à 5 V, chien de garde, options de la SC92F8371 | fiche SC92F837X, avant l'essai 4 |
 | Q48 | le SC-Link marche-t-il dans la VM Windows ARM ? | essai 4 ; sinon MacBook Air |
 | Q49 | SDCC compile-t-il avec les en-têtes de SinOne adaptés ? | essai 4 |
 | Q50 | développer sur le panneau d'origine, ou sur un panneau de rechange ? | prix et disponibilité d'un panneau `AH60EC-SC` ; l'utilisateur |
+| Q51 | où régler le bip des ordres : un interrupteur dans Maison (troisième endpoint : Siri, automatisations), ou un réglage du compagnon seulement ? | l'utilisateur ; recommandé : l'interrupteur dans Maison, le réglage du compagnon en complément |
 
 ## 9. Feuille de route
 
