@@ -25,9 +25,9 @@ Dans l'ordre d'exécution. Une case se coche quand la phase est finie, banc comp
 - [x] Phase 2 : produit, logique et firmware Matter (tâches 1 à 11)
 - [x] Phase 3 : boîtier de mesure
 - [x] Phase 4 : bancs de la sonde (tâches 16, 16b, 21, 24)
-- [ ] Phase 5 : reconnaissance sur la hotte (étapes −1 à 7, mesure M1)
+- [ ] Phase 5 : reconnaissance sur la hotte (étapes −1 à 6, mesure M1 ; l'étape 7 est remplacée par la voie E)
 - [ ] Phase 6 : banc Matter (tâches 12 à 18)
-- [ ] Phase 7 : produit, matériel et pose (second plan)
+- [ ] Phase 7 : produit, voie E (programme du panneau), matériel et pose
 - [ ] Phase 8 : bibliothèque commune et app compagnon
 
 ## Les plans de chaque phase
@@ -43,7 +43,7 @@ dans son nom.
 | 4 | `2026-11-04-phase-4-bancs-de-la-sonde.md` | renvoie aux tâches de banc des plans de la phase 1 |
 | 5 | `2026-11-04-phase-5-reconnaissance-sur-la-hotte.md` | suit [RECONNAISSANCE.md](../../RECONNAISSANCE.md), le journal qui fait foi |
 | 6 | `2026-09-29-phase-6-banc-matter.md` | en pause depuis la tâche 14 |
-| 7 | à écrire | le second plan de SPEC-PRODUIT §10.1 (points 6 à 9), après l'étape 6 |
+| 7 | à écrire : `phase-7a` à `phase-7e` | découpage dans [AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §9 ; reprend le second plan de SPEC-PRODUIT §10.1 (points 6 à 9) |
 | 8 | à écrire | sa propre spec, plus tard |
 
 ## Tenir la feuille de route à jour

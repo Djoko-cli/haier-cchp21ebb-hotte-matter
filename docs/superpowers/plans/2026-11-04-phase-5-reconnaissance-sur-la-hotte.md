@@ -63,7 +63,7 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 
 ### Tâche 10 : Étape 6 : décodage et choix de l'architecture
 
-- [ ] Ouvrir le panneau, hotte débranchée (ajout du 04/12/2026, préalable au choix) :
+- [x] Ouvrir le panneau, hotte débranchée (ajout du 04/12/2026, préalable au choix ; fait le 05/12, ligne « Panneau ouvert » plus bas) :
   photos des deux faces, références des puces, et surtout la **puce tactile** :
   est-elle séparée du microcontrôleur, avec une sortie numérique par touche ? (voie C,
   piste principale depuis l'étape 4 : c'est le panneau qui pilote les voyants)
@@ -71,10 +71,10 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
 - [ ] Corriger `tools/analyse.py auto` : il retient un UART à 2 400 bauds et rate la distance d'impulsion (T = 750 µs, « 1 » = 5 T, en-tête 9 + 4,5 ms)
 - [x] Panneau ouvert (05/12 : SinOne SC92F8371M, tactile intégré, ressorts-électrodes ; photos `etape6-panneau-*.jpg`)
 - [-] Essai gratuit de la voie C au banc : non fait, voie C écartée par l'utilisateur le 05/12
-- [ ] Préparation de la voie E : relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`, outils Windows essayés
+- [-] Préparation de la voie E : relevé électrique des voyants à l'analyseur, cartographie des broches de `IC1`, outils Windows essayés : renvoyée à la phase 7a ([AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) §7, essais 1, 2 et 4)
 - [ ] Achats (spec §6.9) : SC-Link, support SOP-16, adaptateurs, PhotoMOS (autres projets), condensateurs sur AliExpress ; 5 SC92F8371M16U chez LCSC (absentes d'AliExpress)
-- [ ] Architecture choisie : E pressentie (C écartée le 05/12, D en réserve) ; à confirmer après la préparation
-- [ ] Avenant d'injection écrit
+- [x] Architecture choisie : E (C écartée le 05/12, D en réserve), décrite dans [AVENANT-VOIE-E.md](../../AVENANT-VOIE-E.md) (07/12)
+- [x] Avenant écrit : l'avenant « voie E » (07/12) remplace l'avenant d'injection ; relecture de l'utilisateur à faire (RECONNAISSANCE.md, sortie de l'étape 6)
 
 ### Tâche 11 : Étape 7 : premier essai d'injection
 
@@ -85,8 +85,8 @@ tension : hotte débranchée, et 5 minutes d'attente avant d'ouvrir.
   (FABRICATION.md §6.7, « Pose du 02/12/2026 »)
 - [x] Banc d'injection rejoué avec l'étage soudé (BANC.md §9) : 10 / 10 injections relues
   (écart max 4 µs), 10 / 10 collisions, après réparation d'un pont froid (02/12)
-- [ ] Avant toute injection : vérifier que l'étage ne force pas contre une sortie qui pousse `D` vers le haut (3c du 04/12 : push-pull probable) ; savoir qui pousse (étape 4 : panneau seul) et quelle résistance freine (`R1` 1 kΩ en série ?) ; injecter du côté qui ne pousse pas (`J1` ouvert) si besoin
-- [ ] Injection 20 sur 20, voyants qui suivent
+- [-] Remplacé par la voie E : l'essai 3 de l'avenant (phase 7a) reprend cette vérification. Avant toute injection : vérifier que l'étage ne force pas contre une sortie qui pousse `D` vers le haut (3c du 04/12 : push-pull probable) ; savoir qui pousse (étape 4 : panneau seul) et quelle résistance freine (`R1` 1 kΩ en série ?) ; injecter du côté qui ne pousse pas (`J1` ouvert) si besoin
+- [-] Injection 20 sur 20, voyants qui suivent : sans objet avec la voie E (le panneau reprogrammé tient les voyants)
 
 ### Tâche 12 : Mesure M1 pour le produit : radio comparative, hotte débranchée
 

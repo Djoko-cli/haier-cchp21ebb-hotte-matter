@@ -766,11 +766,15 @@ Règle de choix (§4 de la spec) :
 
 **Sortie :**
 - [x] `docs/PROTOCOL.md` est rédigé (05/12) ;
-- [ ] le choix est argumenté ci-dessus ;
-- [ ] l'avenant est écrit (lien : ____) ;
+- [x] le choix est argumenté ci-dessus, et pour E dans [AVENANT-VOIE-E.md](AVENANT-VOIE-E.md) §1 (07/12) ;
+- [x] l'avenant est écrit (lien : [AVENANT-VOIE-E.md](AVENANT-VOIE-E.md), 07/12 ; il remplace l'avenant d'injection ci-dessus, dont les durées se fixent à son essai 3) ;
 - [ ] l'avenant est relu par l'utilisateur (date : ____).
 
 ## Étape 7 : premier essai d'injection
+
+> **Remplacée par la voie E (07/12/2026).** Le panneau étant reprogrammé, cette
+> étape n'a plus lieu. À sa place : l'essai 3 de [AVENANT-VOIE-E.md](AVENANT-VOIE-E.md)
+> §7, la sonde à la place du panneau devant la carte seule.
 
 **En présence de l'utilisateur** (règle 11), sous tension, sonde sur batterie. L'utilisateur se
 tient à portée de la fiche, voit le panneau, et débranche au moindre doute.
