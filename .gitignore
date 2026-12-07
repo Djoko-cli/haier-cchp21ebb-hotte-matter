@@ -15,3 +15,15 @@ src/produit/codes_appairage.h
 
 # Exports du plateau (STL, 3MF), regenerables depuis cao/*.scad
 cao/sortie/
+
+# Produits de compilation du programme du panneau (SDCC, phase 7a)
+panneau/*.ihx
+panneau/*.hex
+panneau/*.lk
+panneau/*.map
+panneau/*.mem
+panneau/*.rel
+panneau/*.rst
+panneau/*.sym
+panneau/*.asm
+panneau/*.lst

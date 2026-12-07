@@ -316,17 +316,21 @@ reporté sur `main` après relecture et banc (voie courte de CLAUDE.md).
   P0.0, à 1 Hz) et `panneau/Makefile`
 - Modifier : `.gitignore` (produits de compilation de `panneau/`)
 
-- [ ] **Étape 1 :** `brew install sdcc`, puis `sdcc --version` ; noter la version.
-- [ ] **Étape 2 :** relever dans la fiche (`.superpowers/fiches/`, table des SFR)
+- [x] **Étape 1 :** `brew install sdcc`, puis `sdcc --version` ; noter la version.
+  Fait le 07/12 : SDCC 4.6.0 (avec sa dépendance `gputils`).
+- [x] **Étape 2 :** relever dans la fiche (`.superpowers/fiches/`, table des SFR)
   les adresses utiles au témoin : port P0, registre de mode de P0, tirage
   haut de P0 (`P0PH`, 9BH), `WDTCON` (CFH). Chaque adresse est citée avec sa
   page dans un commentaire de l'en-tête.
-- [ ] **Étape 3 :** `temoin.c` : P0.0 en sortie push-pull, bascule toutes les
+- [x] **Étape 3 :** `temoin.c` : P0.0 en sortie push-pull, bascule toutes les
   500 ms par une attente calibrée à 12 MHz (horloge choisie dans les options
-  au flashage, tâche 6).
-- [ ] **Étape 4 :** `make -C panneau` → `panneau/temoin.hex` produit, et la taille du
-  code (sortie de SDCC) sous 8 192 octets.
-- [ ] **Étape 5 :** commiter et pousser.
+  au flashage, tâche 6). Attente mesurée par le minuteur 0 (fSYS/12, dix
+  débordements de 50 ms), pas par une boucle : sa durée ne dépend pas du code
+  produit.
+- [x] **Étape 4 :** `make -C panneau` → `panneau/temoin.hex` produit, et la taille du
+  code (sortie de SDCC) sous 8 192 octets. Constaté le 07/12 : 226 octets
+  (`temoin.mem`) ; adresses des registres relues dans `temoin.asm`.
+- [x] **Étape 5 :** commiter et pousser.
 
 ### Tâche 6 : Essai témoin du SC-Link (essai 4, à l'arrivée des colis)
 
