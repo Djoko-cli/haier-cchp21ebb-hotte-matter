@@ -337,9 +337,13 @@ reporté sur `main` après relecture et banc (voie courte de CLAUDE.md).
 **Consomme :** `panneau/temoin.hex` (tâche 5). Téléchargement de SOC PRO51 :
 demander l'accord de Djoko (nom, source, taille).
 
-- [ ] **Étape 1 :** SOC PRO51 installé dans la VM Windows du Mac ; le SC-Link
+- [x] **Étape 1 :** SOC PRO51 installé dans la VM Windows du Mac ; le SC-Link
   branché à la VM ; SOC PRO51 le voit : oui / non. Non : MacBook Air sous
   Windows 10, même essai (Q48).
+  Fait le 19/12 avec SOC Programming Tool Enhance v1.85, successeur de SOC
+  PRO51 recommandé par SinOne : « SC LINK has connected » dans la VM
+  (VMware Fusion), Q48 : oui. Firmware du SC-Link mis à jour en V3.40
+  (branché touche KEY enfoncée) ; la SC92F8371 figure dans la liste des puces.
 - [ ] **Étape 2 :** une puce vierge dans le support à clapet, sur la breadboard ;
   câblage : VCC → broche 1, CLK → broche 5, DIO → broche 6, GND → broche 3 ;
   LED et 1 kΩ entre la broche 16 et la masse. Tension fournie par le SC-Link :
