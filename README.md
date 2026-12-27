@@ -144,6 +144,17 @@ platform (Arduino-ESP32 3.3.12 via pioarduino), same companion protocol. The
 code reused here comes from its commit
 [`c58a506`](https://github.com/Djoko-cli/benq-screenbar-halo-matter/tree/c58a506).
 
+## License
+
+| What | License |
+|---|---|
+| Everything not listed below | [MIT](LICENSE) |
+| Shells, boards and wiring: `cao/`, `docs/fabrication/`, `docs/FABRICATION.md`, `docs/WIRING.md` | [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt), see [cao/NOTICE.md](cao/NOTICE.md) |
+
+MIT: anyone may use, modify and sell the code, provided the copyright and license notice is kept.
+CERN-OHL-W: anyone may make and sell the object, provided the buyer gets the plans or their address, and
+changes to the plans are published. The project's name and logo are not covered.
+
 ---
 
 [English](#haier-cchp21ebb-cooker-hood--matter-over-thread) · **Français**
@@ -292,3 +303,14 @@ une BenQ ScreenBar Halo pilotée en Matter sur Thread par un ESP32-C6. Même
 plateforme (Arduino-ESP32 3.3.12 via pioarduino), même protocole compagnon. Le
 code repris ici vient de son commit
 [`c58a506`](https://github.com/Djoko-cli/benq-screenbar-halo-matter/tree/c58a506).
+
+## Licence
+
+| Quoi | Licence |
+|---|---|
+| Tout ce qui n'est pas cité ci-dessous | [MIT](LICENSE) |
+| Coques, cartes et câblage : `cao/`, `docs/fabrication/`, `docs/FABRICATION.md`, `docs/WIRING.md` | [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt), voir [cao/NOTICE.md](cao/NOTICE.md) |
+
+MIT : chacun peut utiliser, modifier et vendre le code, à condition de garder la mention d'auteur et de
+licence. CERN-OHL-W : chacun peut fabriquer et vendre l'objet, à condition de donner à l'acheteur les plans
+ou leur adresse, et de publier les modifications des plans. Le nom et le logo du projet n'en font pas partie.
